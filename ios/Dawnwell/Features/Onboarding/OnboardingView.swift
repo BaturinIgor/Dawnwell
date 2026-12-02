@@ -30,6 +30,9 @@ struct OnboardingView: View {
             .padding(Metrics.gutter)
         }
         .scrollDismissesKeyboard(.interactively)
+        .onChange(of: step) { _, now in
+            if now > 0 { Analytics.send(.onboardingStep, ["step": "\(now)"]) }
+        }
         .background(Palette.bg)
     }
 

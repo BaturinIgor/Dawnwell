@@ -52,6 +52,9 @@ struct MainTabs: View {
     var body: some View {
         tabs
             .sheet(item: $offer) { PaywallView(source: $0) }
+            .onChange(of: router.tab, initial: true) { _, tab in
+                Analytics.send(.screenView, ["screen_name": Analytics.screenName(tab: tab)])
+            }
             .task(id: scenePhase) {
                 if scenePhase == .active { await offerPlusIfDue() }
             }

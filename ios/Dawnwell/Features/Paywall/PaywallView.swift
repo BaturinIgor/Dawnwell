@@ -54,9 +54,11 @@ struct PaywallView: View {
                     Button {
                         guard let p = selected else { return }
                         busy = true
+                        let withTrial = trialOffered
                         Task {
                             if await store.buy(p) {
                                 Analytics.send(.purchaseCompleted, ["plan": "\(plan)", "source": source.rawValue])
+                                if withTrial { Analytics.send(.trialStarted, ["plan": "\(plan)", "source": source.rawValue]) }
                                 dismiss()
                             }
                             busy = false
@@ -98,7 +100,10 @@ struct PaywallView: View {
             .onAppear { Analytics.send(.paywallShown, ["source": source.rawValue]) }
             .onDisappear {
                 // Closed without buying: no rating request for a while after this.
-                if !store.isPlus { UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: ReviewPrompt.paywallClosedKey) }
+                if !store.isPlus {
+                    UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: ReviewPrompt.paywallClosedKey)
+                    Analytics.send(.paywallDismissed, ["source": source.rawValue])
+                }
             }
             .task { await store.load() }
         }

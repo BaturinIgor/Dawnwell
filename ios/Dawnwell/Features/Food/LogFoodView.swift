@@ -85,6 +85,7 @@ struct LogFoodView: View {
                     Spacer()
                     Button("Add") {
                         Repository(context: context).addFoods(chosen, custom: custom, meal: meal, day: day)
+                        Analytics.send(.entryAdded, ["section": "meals"])
                         dismiss()
                     }
                     .buttonStyle(FilledButtonStyle())

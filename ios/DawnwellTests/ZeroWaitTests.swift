@@ -114,6 +114,19 @@ final class AnalyticsTests: XCTestCase {
         }
     }
 
+    func testTabScreenNames() {
+        XCTAssertEqual((0..<4).map { Analytics.screenName(tab: $0) }, ["today", "progress", "report", "learn"])
+        XCTAssertEqual(Analytics.screenName(tab: 9), "other")
+    }
+
+    /// 1.2 adds these; DevDash and GA4 reports read them by name.
+    func testNewEventNames() {
+        let names = Set(Analytics.Event.allCases.map(\.rawValue))
+        for n in ["onboarding_step", "entry_added", "paywall_dismissed", "trial_started", "screen_view", "review_prompted"] {
+            XCTAssertTrue(names.contains(n), n)
+        }
+    }
+
     /// Signal names are about steps in the app, never about what the user logged.
     func testEventNamesCarryNoHealthWords() {
         let banned = ["dose", "weight", "symptom", "food", "protein", "medication", "nausea", "mg"]
