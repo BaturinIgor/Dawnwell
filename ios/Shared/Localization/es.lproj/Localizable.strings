@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "¿Puedo tomarla más tarde los fines de semana?";
 "Rate Dawnwell" = "Valora Dawnwell";
 "A review helps other people on GLP-1 tablets find the app" = "Una reseña ayuda a otras personas que toman GLP-1 en comprimidos a encontrar la app";
+"Log my tablet" = "Registrar mi comprimido";
+"Marks today's tablet as taken and starts the wait timer." = "Marca el comprimido de hoy como tomado e inicia el temporizador de espera.";
+"Add protein" = "Añadir proteína";
+"Adds grams of protein to today." = "Añade gramos de proteína a hoy.";
+"Grams" = "Gramos";
+"How many grams of protein?" = "¿Cuántos gramos de proteína?";
+"Log tablet" = "Registrar comprimido";
+"Logged. You can eat at %@." = "Registrado. Puedes comer a las %@.";
+"Logged. Have a good day." = "Registrado. Que tengas un buen día.";
+"Already logged today at %@." = "Ya registrado hoy a las %@.";
+"Already logged today." = "Ya registrado hoy.";
+"Open Dawnwell to set up your tablet first." = "Abre Dawnwell para configurar tu comprimido primero.";
+"Added %lld g. %lld of %lld g today." = "Añadidos %lld g. Hoy %lld de %lld g.";

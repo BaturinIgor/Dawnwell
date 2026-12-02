@@ -13,9 +13,6 @@ final class NotificationActions: NSObject, UNUserNotificationCenterDelegate {
     /// Stored on the phone only, like the analytics switch. On by default.
     static let weeklyKey = "remindWeekly"
 
-    /// Set by the app at launch. A tap on "I took it" can start the app in the background, before any view.
-    @MainActor var container: ModelContainer?
-
     static var remindWeekly: Bool {
         UserDefaults.standard.object(forKey: weeklyKey) as? Bool ?? true
     }
@@ -39,23 +36,11 @@ final class NotificationActions: NSObject, UNUserNotificationCenterDelegate {
         let route = response.notification.request.content.userInfo[Self.routeKey] as? String
         await MainActor.run {
             if action == Self.tookIt {
-                self.logTaken()
+                _ = QuickLog.tablet(from: .notification)
             } else if action == UNNotificationDefaultActionIdentifier, let route {
                 AppRouter.shared.open(route)
             }
         }
-    }
-
-    @MainActor
-    private func logTaken() {
-        guard let container else { return }
-        let repo = Repository(context: container.mainContext)
-        let now = Date()
-        guard repo.logTabletTaken(at: now) else { return }
-        let p = repo.profile()
-        WaitActivityController.start(takenAt: now, waitMinutes: p.waitMinutes, medication: p.medication.label)
-        Analytics.send(.tabletTaken, ["from": "notification"])
-        Task { await ReminderScheduler.sync(repo: repo) }
     }
 }
 

@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "Mag ik hem in het weekend later innemen?";
 "Rate Dawnwell" = "Beoordeel Dawnwell";
 "A review helps other people on GLP-1 tablets find the app" = "Een review helpt anderen die GLP-1-tabletten gebruiken de app te vinden";
+"Log my tablet" = "Mijn tablet noteren";
+"Marks today's tablet as taken and starts the wait timer." = "Markeert de tablet van vandaag als ingenomen en start de wachttimer.";
+"Add protein" = "Eiwit toevoegen";
+"Adds grams of protein to today." = "Voegt gram eiwit toe aan vandaag.";
+"Grams" = "Gram";
+"How many grams of protein?" = "Hoeveel gram eiwit?";
+"Log tablet" = "Tablet noteren";
+"Logged. You can eat at %@." = "Genoteerd. Je kunt om %@ eten.";
+"Logged. Have a good day." = "Genoteerd. Fijne dag.";
+"Already logged today at %@." = "Vandaag al genoteerd om %@.";
+"Already logged today." = "Vandaag al genoteerd.";
+"Open Dawnwell to set up your tablet first." = "Open eerst Dawnwell om je tablet in te stellen.";
+"Added %lld g. %lld of %lld g today." = "%lld g toegevoegd. Vandaag %lld van %lld g.";

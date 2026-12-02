@@ -467,5 +467,25 @@
  "Weight, %@": "Peso, %@",
  "Is it OK to take it later on weekends?": "Posso tomá-lo mais tarde ao fim de semana?",
  "Rate Dawnwell": "Avaliar o Dawnwell",
- "A review helps other people on GLP-1 tablets find the app": "Uma avaliação ajuda outras pessoas que tomam GLP-1 em comprimidos a encontrar a app"
+ "A review helps other people on GLP-1 tablets find the app": "Uma avaliação ajuda outras pessoas que tomam GLP-1 em comprimidos a encontrar a app",
+ "Log my tablet": "Registar o meu comprimido",
+ "Marks today's tablet as taken and starts the wait timer.": "Marca o comprimido de hoje como tomado e inicia o temporizador de espera.",
+ "Add protein": "Adicionar proteína",
+ "Adds grams of protein to today.": "Adiciona gramas de proteína a hoje.",
+ "Grams": "Gramas",
+ "How many grams of protein?": "Quantos gramas de proteína?",
+ "Log tablet": "Registar comprimido",
+ "Logged. You can eat at %@.": "Registado. Pode comer às %@.",
+ "Logged. Have a good day.": "Registado. Tenha um bom dia.",
+ "Already logged today at %@.": "Já registado hoje às %@.",
+ "Already logged today.": "Já registado hoje.",
+ "Open Dawnwell to set up your tablet first.": "Abra a Dawnwell para configurar o seu comprimido primeiro.",
+ "Added %lld g. %lld of %lld g today.": "%lld g adicionados. Hoje %lld de %lld g.",
+ "_AppShortcuts": {
+  "Log my tablet in ${applicationName}": "Regista o meu comprimido na ${applicationName}",
+  "I took my tablet in ${applicationName}": "Tomei o meu comprimido na ${applicationName}",
+  "${applicationName} I took my tablet": "${applicationName} tomei o meu comprimido",
+  "Add protein in ${applicationName}": "Adiciona proteína na ${applicationName}",
+  "Log protein in ${applicationName}": "Regista proteína na ${applicationName}"
+ }
 }

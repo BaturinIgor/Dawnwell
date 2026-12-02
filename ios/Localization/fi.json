@@ -467,5 +467,25 @@
  "Weight, %@": "Paino, %@",
  "Is it OK to take it later on weekends?": "Voinko ottaa sen viikonloppuisin myöhemmin?",
  "Rate Dawnwell": "Arvioi Dawnwell",
- "A review helps other people on GLP-1 tablets find the app": "Arvio auttaa muita GLP-1-tabletteja käyttäviä löytämään sovelluksen"
+ "A review helps other people on GLP-1 tablets find the app": "Arvio auttaa muita GLP-1-tabletteja käyttäviä löytämään sovelluksen",
+ "Log my tablet": "Kirjaa tablettini",
+ "Marks today's tablet as taken and starts the wait timer.": "Merkitsee tämän päivän tabletin otetuksi ja käynnistää odotusajastimen.",
+ "Add protein": "Lisää proteiinia",
+ "Adds grams of protein to today.": "Lisää grammoja proteiinia tälle päivälle.",
+ "Grams": "Grammat",
+ "How many grams of protein?": "Montako grammaa proteiinia?",
+ "Log tablet": "Kirjaa tabletti",
+ "Logged. You can eat at %@.": "Kirjattu. Voit syödä klo %@.",
+ "Logged. Have a good day.": "Kirjattu. Hyvää päivänjatkoa.",
+ "Already logged today at %@.": "Kirjattu jo tänään klo %@.",
+ "Already logged today.": "Kirjattu jo tänään.",
+ "Open Dawnwell to set up your tablet first.": "Avaa ensin Dawnwell ja määritä tablettisi.",
+ "Added %lld g. %lld of %lld g today.": "Lisätty %lld g. Tänään %lld / %lld g.",
+ "_AppShortcuts": {
+  "Log my tablet in ${applicationName}": "Kirjaa tablettini ${applicationName}-sovelluksessa",
+  "I took my tablet in ${applicationName}": "Otin tablettini ${applicationName}-sovelluksessa",
+  "${applicationName} I took my tablet": "${applicationName} otin tablettini",
+  "Add protein in ${applicationName}": "Lisää proteiinia ${applicationName}-sovelluksessa",
+  "Log protein in ${applicationName}": "Kirjaa proteiinia ${applicationName}-sovelluksessa"
+ }
 }

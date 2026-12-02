@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "Is it OK to take it later on weekends?";
 "Rate Dawnwell" = "Rate Dawnwell";
 "A review helps other people on GLP-1 tablets find the app" = "A review helps other people on GLP-1 tablets find the app";
+"Log my tablet" = "Log my tablet";
+"Marks today's tablet as taken and starts the wait timer." = "Marks today's tablet as taken and starts the wait timer.";
+"Add protein" = "Add protein";
+"Adds grams of protein to today." = "Adds grams of protein to today.";
+"Grams" = "Grams";
+"How many grams of protein?" = "How many grams of protein?";
+"Log tablet" = "Log tablet";
+"Logged. You can eat at %@." = "Logged. You can eat at %@.";
+"Logged. Have a good day." = "Logged. Have a good day.";
+"Already logged today at %@." = "Already logged today at %@.";
+"Already logged today." = "Already logged today.";
+"Open Dawnwell to set up your tablet first." = "Open Dawnwell to set up your tablet first.";
+"Added %lld g. %lld of %lld g today." = "Added %lld g. %lld of %lld g today.";

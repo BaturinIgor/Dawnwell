@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "Можно ли по выходным принимать её позже?";
 "Rate Dawnwell" = "Оценить Dawnwell";
 "A review helps other people on GLP-1 tablets find the app" = "Отзыв помогает другим, кто принимает GLP-1 в таблетках, найти приложение";
+"Log my tablet" = "Отметить таблетку";
+"Marks today's tablet as taken and starts the wait timer." = "Отмечает сегодняшнюю таблетку и запускает таймер ожидания.";
+"Add protein" = "Добавить белок";
+"Adds grams of protein to today." = "Добавляет граммы белка к сегодняшнему дню.";
+"Grams" = "Граммы";
+"How many grams of protein?" = "Сколько граммов белка?";
+"Log tablet" = "Отметить таблетку";
+"Logged. You can eat at %@." = "Отмечено. Есть можно в %@.";
+"Logged. Have a good day." = "Отмечено. Хорошего дня.";
+"Already logged today at %@." = "Уже отмечено сегодня в %@.";
+"Already logged today." = "Уже отмечено сегодня.";
+"Open Dawnwell to set up your tablet first." = "Сначала откройте Dawnwell и настройте таблетку.";
+"Added %lld g. %lld of %lld g today." = "Добавлено %lld г. Сегодня %lld из %lld г.";
