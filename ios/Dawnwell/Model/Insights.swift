@@ -106,7 +106,7 @@ struct Insights: Equatable {
 
         // Foods.
         let daysByFood = Dictionary(grouping: foods, by: \.name).mapValues { Set($0.map(\.day)) }
-        for kind in kinds where [.nausea, .heartburn, .constipation].contains(kind) {
+        for kind in kinds where [.nausea, .heartburn, .constipation, .diarrhea, .vomiting, .bloating].contains(kind) {
             var best: [(Double, Finding)] = []
             // Sorted, so ties come out the same every time.
             for (name, eaten) in daysByFood.sorted(by: { $0.key < $1.key }) {

@@ -173,4 +173,35 @@ final class ScenarioUITests: XCTestCase {
             .waitForExistence(timeout: 10), "the app does not show the tablet from the widget")
         snap("9-app-after-widget")
     }
+
+    /// 1.2 screens on demo data with Plus: label rules, next dose step, Share Dawnwell, report since a day.
+    func testNewScreensWithPlus() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "-design", "-design-plus", "-design-screen", "medication",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["From the label"].waitForExistence(timeout: 10))
+        let step = app.staticTexts["Next dose step"]
+        for _ in 0..<8 where !(step.exists && step.isHittable) { app.swipeUp() }
+        snap("10-medication-next-step")
+        step.tap()
+        XCTAssertTrue(app.textFields["New dose, e.g. 14 mg"].waitForExistence(timeout: 5))
+        app.textFields["New dose, e.g. 14 mg"].tap()
+        app.textFields["New dose, e.g. 14 mg"].typeText("14 mg")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Next dose step: 14 mg"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Share Dawnwell"].exists)
+        snap("11-medication-bottom")
+
+        app.terminate()
+        app.launchArguments = ["-demo", "-design", "-design-plus", "-design-tab", "2",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let since = app.buttons["Since…"]
+        XCTAssertTrue(since.waitForExistence(timeout: 10))
+        since.tap()
+        XCTAssertTrue(app.staticTexts["Last 60 days"].waitForExistence(timeout: 5), "default custom period")
+        snap("12-report-since")
+    }
 }

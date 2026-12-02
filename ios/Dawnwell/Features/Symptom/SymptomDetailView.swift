@@ -89,6 +89,10 @@ struct SymptomDetailView: View {
         case .heartburn: return String(localized: "How strong is the heartburn?")
         case .fatigue: return String(localized: "How strong is the tiredness?")
         case .noAppetite: return String(localized: "How strong is the loss of appetite?")
+        case .diarrhea: return String(localized: "How strong is the diarrhea?")
+        case .vomiting: return String(localized: "How strong is the vomiting?")
+        case .bloating: return String(localized: "How strong is the bloating?")
+        case .headache: return String(localized: "How strong is the headache?")
         case .good: return String(localized: "How good do you feel?")
         }
     }

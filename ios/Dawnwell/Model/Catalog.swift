@@ -59,6 +59,10 @@ enum SymptomKind: String, CaseIterable, Identifiable, Codable {
     case heartburn
     case fatigue
     case noAppetite = "no-appetite"
+    case diarrhea
+    case vomiting
+    case bloating
+    case headache
     case good
 
     var id: String { rawValue }
@@ -70,6 +74,10 @@ enum SymptomKind: String, CaseIterable, Identifiable, Codable {
         case .heartburn: return String(localized: "Heartburn")
         case .fatigue: return String(localized: "Tired")
         case .noAppetite: return String(localized: "No appetite")
+        case .diarrhea: return String(localized: "Diarrhea")
+        case .vomiting: return String(localized: "Vomiting")
+        case .bloating: return String(localized: "Bloating")
+        case .headache: return String(localized: "Headache")
         case .good: return String(localized: "Feeling good")
         }
     }

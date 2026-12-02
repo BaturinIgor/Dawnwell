@@ -16,6 +16,11 @@ final class NotificationActions: NSObject, UNUserNotificationCenterDelegate {
     static var remindWeekly: Bool {
         UserDefaults.standard.object(forKey: weeklyKey) as? Bool ?? true
     }
+    /// The check-in after two quiet days. On by default, phone only.
+    static let checkInKey = "remindCheckIn"
+    static var remindCheckIn: Bool {
+        UserDefaults.standard.object(forKey: checkInKey) as? Bool ?? true
+    }
 
     @MainActor
     func register() {

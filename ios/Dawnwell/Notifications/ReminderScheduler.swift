@@ -17,7 +17,9 @@ enum ReminderScheduler {
             remindRefill: p.remindRefill, doseHour: p.doseHour, doseMinute: p.doseMinute, waitMinutes: p.waitMinutes,
             proteinTarget: p.proteinTarget, tabletsLeft: p.tabletsLeft, loggedDays: logged,
             takenAtToday: todayLog?.takenAt, proteinToday: repo.foods(today).reduce(0) { $0 + $1.protein },
-            remindWeekly: NotificationActions.remindWeekly)
+            remindWeekly: NotificationActions.remindWeekly, remindCheckIn: NotificationActions.remindCheckIn,
+            doseStepDay: PlusStore.shared.isPlus ? UserDefaults.standard.string(forKey: Plus.DoseStep.dayKey) : nil,
+            doseStepLabel: UserDefaults.standard.string(forKey: Plus.DoseStep.labelKey) ?? "")
     }
 
     static func sync(repo: Repository) async {
