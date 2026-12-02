@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 struct RootView: View {
     @Environment(\.modelContext) private var context
@@ -67,8 +68,13 @@ struct MainTabs: View {
         let shown = Plus.SoftOffer.decode(softOfferShown)
         guard let due = Plus.SoftOffer.due(startedOn: start, now: Date(), isPlus: store.isPlus,
                                            trialEligible: store.trialEligible, shown: shown) else { return }
-        // Let the first screen settle before the sheet comes up.
+        // Let the first screen settle, and let the notification permission question (asked right after
+        // onboarding) be answered first: reminders matter more than Plus, and two prompts at once lose both.
         try? await Task.sleep(for: .seconds(1.5))
+        for _ in 0..<30 where await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined {
+            try? await Task.sleep(for: .seconds(0.5))
+        }
+        try? await Task.sleep(for: .seconds(0.5))
         guard !Task.isCancelled, !store.isPlus else { return }
         softOfferShown = Plus.SoftOffer.encode(shown.union([due.rawValue]))
         offer = due
