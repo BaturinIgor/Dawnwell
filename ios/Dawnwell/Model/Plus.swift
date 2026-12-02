@@ -51,8 +51,35 @@ enum Plus {
     enum Source: String, Identifiable {
         case insights, weekSummary = "week_summary", doseHistory = "dose_history", reportPDF = "report_pdf"
         case report90 = "report_90", csvExport = "csv_export", design
+        /// Offered unasked: right after onboarding, and once on day 3–5 (see `SoftOffer`).
+        case afterOnboarding = "after_onboarding", earlyDays = "early_days"
 
         var id: String { rawValue }
+    }
+
+    /// Plus offered without the user asking, at most twice: on the day they start (right after onboarding)
+    /// and once more on day 3–5, when they have a few days of logs to see the value in.
+    /// Only while the free week is still on offer for their Apple ID, and never to someone who already has Plus.
+    enum SoftOffer {
+        static let shownKey = "softOfferShown"
+        /// Days since the start (day 1 is the start day) when the second offer may come up.
+        static let earlyDays = 3...5
+
+        /// Which offer is due now, if any. `shown` holds the sources already offered on this device.
+        static func due(startedOn start: Date, now: Date, isPlus: Bool, trialEligible: Bool,
+                        shown: Set<String>, calendar: Calendar = .current) -> Source? {
+            guard !isPlus, trialEligible else { return nil }
+            let from = calendar.startOfDay(for: start), to = calendar.startOfDay(for: now)
+            guard let days = calendar.dateComponents([.day], from: from, to: to).day else { return nil }
+            let day = days + 1
+            if day == 1 { return shown.contains(Source.afterOnboarding.rawValue) ? nil : .afterOnboarding }
+            if earlyDays.contains(day) { return shown.contains(Source.earlyDays.rawValue) ? nil : .earlyDays }
+            return nil
+        }
+
+        /// The shown set is kept as one comma-separated string in UserDefaults.
+        static func decode(_ raw: String) -> Set<String> { Set(raw.split(separator: ",").map(String.init)) }
+        static func encode(_ shown: Set<String>) -> String { shown.sorted().joined(separator: ",") }
     }
 
     /// How much cheaper a year is than 12 months, in whole percent.

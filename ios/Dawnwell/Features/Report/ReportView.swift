@@ -12,6 +12,8 @@ struct ReportView: View {
     @State private var store = PlusStore.shared
     @State private var health = HealthWeight.shared
     @State private var paywall: Plus.Source?
+    /// A shared report is a good moment to ask for a rating, next time the tablet is marked.
+    @AppStorage(ReviewPrompt.reportSharedKey) private var reportShared = false
     @State private var pdfURL: URL?
     /// 30 days for everyone, 90 with Plus.
     @State private var period = VisitSummary.span
@@ -88,11 +90,11 @@ struct ReportView: View {
                         Text("Share summary")
                     }
                     .buttonStyle(FilledButtonStyle())
-                    .simultaneousGesture(TapGesture().onEnded { Analytics.send(.reportShared, ["format": "text"]) })
+                    .simultaneousGesture(TapGesture().onEnded { Analytics.send(.reportShared, ["format": "text"]); reportShared = true })
                     if store.isPlus, let url = pdfURL {
                         ShareLink(item: url) { Label("Share as PDF", systemImage: "doc.richtext") }
                             .buttonStyle(FilledButtonStyle(kind: .secondary))
-                            .simultaneousGesture(TapGesture().onEnded { Analytics.send(.reportShared, ["format": "pdf"]) })
+                            .simultaneousGesture(TapGesture().onEnded { Analytics.send(.reportShared, ["format": "pdf"]); reportShared = true })
                     } else if !store.isPlus {
                         Button { paywall = .reportPDF } label: {
                             Label("Share as PDF · Plus", systemImage: "lock.fill")

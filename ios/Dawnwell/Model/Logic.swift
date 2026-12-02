@@ -67,14 +67,32 @@ enum Logic {
     }
 }
 
-/// When to ask for an App Store rating: after a week of logged tablets, once per app version.
+/// When to ask for an App Store rating. Asked right after "I took it", a good moment, once per app version,
+/// when the user has a week of tablets in a row or has shared a visit report since the last ask.
+/// Never on a day with a strong symptom, and never just after they closed the paywall.
 /// Apple limits how often the sheet really shows, so this only decides when it is worth asking.
 enum ReviewPrompt {
     static let streakNeeded = 7
+    /// "Strong" and "Severe" on the 1–5 scale.
+    static let severeAt = 4
+    /// How long after the paywall is closed not to ask.
+    static let quietAfterPaywall: TimeInterval = 10 * 60
     static let lastAskedKey = "reviewPromptLastAskedVersion"
+    /// Set when a visit report is shared, cleared when we ask.
+    static let reportSharedKey = "reviewPromptReportShared"
+    static let paywallClosedKey = "reviewPromptPaywallClosedAt"
+    /// Opens the App Store's write-a-review page. Not limited by Apple, so the settings row always works.
+    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6836491975?action=write-review")!
 
-    static func shouldAsk(streak: Int, lastAskedVersion: String?, currentVersion: String) -> Bool {
-        streak >= streakNeeded && lastAskedVersion != currentVersion
+    enum Reason: String { case streak, reportShared = "report_shared" }
+
+    static func reason(streak: Int, reportShared: Bool, lastAskedVersion: String?, currentVersion: String,
+                       worstSymptomToday: Int, paywallClosedAt: Date?, now: Date = Date()) -> Reason? {
+        guard lastAskedVersion != currentVersion, worstSymptomToday < severeAt else { return nil }
+        if let closed = paywallClosedAt, now.timeIntervalSince(closed) < quietAfterPaywall, now >= closed { return nil }
+        if streak >= streakNeeded { return .streak }
+        if reportShared { return .reportShared }
+        return nil
     }
 
     static var currentVersion: String {

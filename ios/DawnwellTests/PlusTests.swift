@@ -15,6 +15,47 @@ final class PlusTests: XCTestCase {
         XCTAssertEqual(Plus.buyTitle(hasFreeTrial: false, eligibleForTrial: true, price: "$4.99"), "Subscribe for $4.99")
     }
 
+    // MARK: Soft offer
+
+    private var utc: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }
+
+    private func day(_ n: Int, hour: Int = 9) -> Date {
+        utc.date(from: DateComponents(year: 2026, month: 12, day: n, hour: hour))!
+    }
+
+    private func due(_ now: Date, isPlus: Bool = false, trial: Bool = true, shown: Set<String> = []) -> Plus.Source? {
+        Plus.SoftOffer.due(startedOn: day(1, hour: 22), now: now, isPlus: isPlus, trialEligible: trial, shown: shown, calendar: utc)
+    }
+
+    func testSoftOfferRightAfterOnboarding() {
+        XCTAssertEqual(due(day(1, hour: 23)), .afterOnboarding)
+        XCTAssertNil(due(day(1, hour: 23), shown: ["after_onboarding"]))
+    }
+
+    func testSoftOfferOnceOnDaysThreeToFive() {
+        XCTAssertNil(due(day(2)), "day 2 is too early")
+        XCTAssertEqual(due(day(3)), .earlyDays)
+        XCTAssertEqual(due(day(5, hour: 23)), .earlyDays)
+        XCTAssertNil(due(day(4), shown: ["early_days"]))
+        XCTAssertNil(due(day(6)), "missed the window, not offered later")
+    }
+
+    func testSoftOfferNeverForPlusOrWithoutFreeWeek() {
+        XCTAssertNil(due(day(1, hour: 23), isPlus: true))
+        XCTAssertNil(due(day(3), trial: false))
+    }
+
+    func testSoftOfferShownRoundTrip() {
+        let set: Set<String> = ["early_days", "after_onboarding"]
+        XCTAssertEqual(Plus.SoftOffer.encode(set), "after_onboarding,early_days")
+        XCTAssertEqual(Plus.SoftOffer.decode(Plus.SoftOffer.encode(set)), set)
+        XCTAssertEqual(Plus.SoftOffer.decode(""), [])
+    }
+
     func testBothPlansShareOneSubscriptionGroup() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("StoreKit/Dawnwell.storekit")

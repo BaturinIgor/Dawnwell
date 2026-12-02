@@ -96,6 +96,10 @@ struct PaywallView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Not now") { dismiss() } }
             }
             .onAppear { Analytics.send(.paywallShown, ["source": source.rawValue]) }
+            .onDisappear {
+                // Closed without buying: no rating request for a while after this.
+                if !store.isPlus { UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: ReviewPrompt.paywallClosedKey) }
+            }
             .task { await store.load() }
         }
     }

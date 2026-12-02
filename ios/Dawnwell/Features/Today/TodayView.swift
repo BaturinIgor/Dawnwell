@@ -6,6 +6,8 @@ struct TodayView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.requestReview) private var requestReview
     @AppStorage(ReviewPrompt.lastAskedKey) private var reviewAskedVersion = ""
+    @AppStorage(ReviewPrompt.reportSharedKey) private var reportShared = false
+    @AppStorage(ReviewPrompt.paywallClosedKey) private var paywallClosedAt = 0.0
     @Query(sort: \Profile.createdAt) private var profiles: [Profile]
     @Query private var days: [DayLog]
     @Query private var foods: [FoodEntry]
@@ -210,8 +212,14 @@ struct TodayView: View {
         guard !Persistence.isSandboxed else { return }
         let streak = Logic.streak(takenDays: Set(days.filter { $0.takenAt != nil }.map(\.day)).union([key]))
         let version = ReviewPrompt.currentVersion
-        guard ReviewPrompt.shouldAsk(streak: streak, lastAskedVersion: reviewAskedVersion, currentVersion: version) else { return }
+        guard let reason = ReviewPrompt.reason(
+            streak: streak, reportShared: reportShared, lastAskedVersion: reviewAskedVersion, currentVersion: version,
+            worstSymptomToday: symptoms.map(\.severity).max() ?? 0,
+            paywallClosedAt: paywallClosedAt > 0 ? Date(timeIntervalSince1970: paywallClosedAt) : nil
+        ) else { return }
         reviewAskedVersion = version
+        reportShared = false
+        Analytics.send(.reviewPrompted, ["reason": reason.rawValue])
         Task {
             // Let the card settle into the wait timer first.
             try? await Task.sleep(for: .seconds(2))
