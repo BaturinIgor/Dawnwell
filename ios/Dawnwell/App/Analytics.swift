@@ -19,6 +19,7 @@ enum Analytics {
         case purchaseCompleted = "purchase_completed"
         case purchaseRestored = "purchase_restored"
         case reportShared = "report_shared"
+        case reviewPrompted = "review_prompted"
     }
 
     private static var configured = false

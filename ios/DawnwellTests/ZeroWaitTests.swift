@@ -58,11 +58,38 @@ final class ZeroWaitTests: XCTestCase {
 }
 
 final class ReviewPromptTests: XCTestCase {
+    private func reason(streak: Int = 0, shared: Bool = false, last: String? = nil, worst: Int = 0,
+                        closed: Date? = nil, now: Date = Date(timeIntervalSince1970: 1_000_000)) -> ReviewPrompt.Reason? {
+        ReviewPrompt.reason(streak: streak, reportShared: shared, lastAskedVersion: last, currentVersion: "1.2.0",
+                            worstSymptomToday: worst, paywallClosedAt: closed, now: now)
+    }
+
     func testAsksAfterAWeekOncePerVersion() {
-        XCTAssertFalse(ReviewPrompt.shouldAsk(streak: 6, lastAskedVersion: nil, currentVersion: "1.0.1"))
-        XCTAssertTrue(ReviewPrompt.shouldAsk(streak: 7, lastAskedVersion: nil, currentVersion: "1.0.1"))
-        XCTAssertTrue(ReviewPrompt.shouldAsk(streak: 30, lastAskedVersion: "1.0.0", currentVersion: "1.0.1"))
-        XCTAssertFalse(ReviewPrompt.shouldAsk(streak: 30, lastAskedVersion: "1.0.1", currentVersion: "1.0.1"))
+        XCTAssertNil(reason(streak: 6))
+        XCTAssertEqual(reason(streak: 7), .streak)
+        XCTAssertEqual(reason(streak: 30, last: "1.1.0"), .streak)
+        XCTAssertNil(reason(streak: 30, last: "1.2.0"))
+    }
+
+    func testAsksAfterASharedReport() {
+        XCTAssertEqual(reason(shared: true), .reportShared)
+        XCTAssertNil(reason(shared: true, last: "1.2.0"))
+    }
+
+    func testNeverOnAStrongSymptomDay() {
+        XCTAssertEqual(reason(streak: 7, worst: 3), .streak)
+        XCTAssertNil(reason(streak: 7, worst: 4))
+        XCTAssertNil(reason(shared: true, worst: 5))
+    }
+
+    func testNotRightAfterThePaywall() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        XCTAssertNil(reason(streak: 7, closed: now.addingTimeInterval(-60), now: now))
+        XCTAssertEqual(reason(streak: 7, closed: now.addingTimeInterval(-11 * 60), now: now), .streak)
+    }
+
+    func testWriteReviewLinkPointsAtTheApp() {
+        XCTAssertEqual(ReviewPrompt.writeReviewURL.absoluteString, "https://apps.apple.com/app/id6836491975?action=write-review")
     }
 }
 

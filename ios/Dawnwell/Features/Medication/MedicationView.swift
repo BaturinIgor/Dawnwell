@@ -57,6 +57,15 @@ struct MedicationView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    Link(destination: ReviewPrompt.writeReviewURL) {
+                        HStack {
+                            labelled("Rate Dawnwell", "A review helps other people on GLP-1 tablets find the app")
+                            Spacer()
+                            Image(systemName: "star").foregroundStyle(Palette.muted)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
                     Link(destination: Support.privacyPolicy) {
                         HStack {
                             labelled("Privacy policy", "Your data stays on your phone and in your iCloud")
