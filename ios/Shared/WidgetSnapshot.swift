@@ -1,17 +1,16 @@
 import Foundation
+import Security
 
 /// What the widgets and the Control Center button show, written by the app after every change.
 ///
-/// The store stays in the app's own container: widgets only ever read this small copy from the shared
-/// App Group. It holds no medicine name and no weight, so nothing sensitive sits outside the app.
+/// The store stays in the app's own container: widgets only ever read this small copy, kept in a keychain
+/// group the app and the widget extension share (an App Group would need registering by hand in the developer
+/// portal). It holds no medicine name and no weight, so nothing sensitive sits outside the app.
 /// Compiled into both the app and the widget extension.
 struct WidgetSnapshot: Codable, Equatable {
-    static let appGroup = "group.com.dawnwell.app"
-    /// A file, not shared UserDefaults: the widget process may keep defaults cached and miss the app's write.
-    static var fileURL: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?
-            .appendingPathComponent("widget-snapshot.json")
-    }
+    /// `$(AppIdentifierPrefix)com.dawnwell.app.shared` in both targets' entitlements.
+    static let keychainGroup = "46V47ZSX5V.com.dawnwell.app.shared"
+    static let keychainAccount = "widget-snapshot.v1"
 
     struct Week: Codable, Equatable {
         /// Days of the last 7 that count (since the user started).
@@ -85,18 +84,47 @@ struct WidgetSnapshot: Codable, Equatable {
 
     // MARK: Storage
 
-    static func load(from url: URL? = fileURL) -> WidgetSnapshot? {
-        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+    /// From the shared keychain, or from `url` (tests).
+    static func load(from url: URL? = nil) -> WidgetSnapshot? {
+        guard let data = url.map({ try? Data(contentsOf: $0) }) ?? Keychain.read() else { return nil }
         return try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
     }
 
     /// Returns true when something changed, so callers only reload widgets when needed.
     @discardableResult
-    func save(to url: URL? = fileURL) -> Bool {
-        guard let url else { return false }
+    func save(to url: URL? = nil) -> Bool {
         var old = Self.load(from: url)
         old?.updatedAt = updatedAt
         guard old != self, let data = try? JSONEncoder().encode(self) else { return false }
-        return (try? data.write(to: url, options: .atomic)) != nil
+        if let url { return (try? data.write(to: url, options: .atomic)) != nil }
+        return Keychain.write(data)
+    }
+
+    /// One generic-password item. Readable after the first unlock, so Lock Screen widgets work; this device only.
+    enum Keychain {
+        private static var query: [String: Any] {
+            [kSecClass as String: kSecClassGenericPassword,
+             kSecAttrService as String: "com.dawnwell.app.widgets",
+             kSecAttrAccount as String: keychainAccount,
+             kSecAttrAccessGroup as String: keychainGroup]
+        }
+
+        static func read() -> Data? {
+            var q = query
+            q[kSecReturnData as String] = true
+            q[kSecMatchLimit as String] = kSecMatchLimitOne
+            var out: CFTypeRef?
+            return SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess ? out as? Data : nil
+        }
+
+        static func write(_ data: Data) -> Bool {
+            let attrs: [String: Any] = [kSecValueData as String: data,
+                                        kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+            let status = SecItemUpdate(query as CFDictionary, attrs as CFDictionary)
+            if status == errSecItemNotFound {
+                return SecItemAdd(query.merging(attrs) { $1 } as CFDictionary, nil) == errSecSuccess
+            }
+            return status == errSecSuccess
+        }
     }
 }
