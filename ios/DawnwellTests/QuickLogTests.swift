@@ -64,6 +64,17 @@ final class QuickLogTests: XCTestCase {
         XCTAssertEqual(repo.foods(DayKey.today()).map(\.name), ["Protein", "Protein"])
     }
 
+    /// The intents Siri runs, end to end on the store.
+    func testIntentsWriteToTheStore() async throws {
+        onboard(protein: 100)
+        _ = try await LogTabletIntent().perform()
+        XCTAssertNotNil(repo.existingDay(DayKey.today())?.takenAt)
+        var protein = AddProteinIntent()
+        protein.grams = 25
+        _ = try await protein.perform()
+        XCTAssertEqual(repo.foods(DayKey.today()).reduce(0) { $0 + $1.protein }, 25)
+    }
+
     func testWhatSiriSays() {
         XCTAssertEqual(QuickLogText.tablet(.logged(canEatAt: nil)), "Logged. Have a good day.")
         XCTAssertTrue(QuickLogText.tablet(.logged(canEatAt: Date())).hasPrefix("Logged. You can eat at "))
