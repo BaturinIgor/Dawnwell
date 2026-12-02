@@ -453,5 +453,25 @@
  "Weight, %@": "體重，%@",
  "Is it OK to take it later on weekends?": "週末可以晚點服用嗎？",
  "Rate Dawnwell": "為 Dawnwell 評分",
- "A review helps other people on GLP-1 tablets find the app": "你的評價能幫助其他服用 GLP-1 錠劑的人找到這款 App"
+ "A review helps other people on GLP-1 tablets find the app": "你的評價能幫助其他服用 GLP-1 錠劑的人找到這款 App",
+ "Log my tablet": "記錄我的藥錠",
+ "Marks today's tablet as taken and starts the wait timer.": "將今天的藥錠標示為已服用，並開始等待計時。",
+ "Add protein": "加入蛋白質",
+ "Adds grams of protein to today.": "為今天加入蛋白質克數。",
+ "Grams": "克",
+ "How many grams of protein?": "多少克蛋白質？",
+ "Log tablet": "記錄藥錠",
+ "Logged. You can eat at %@.": "已記錄。%@可以進食。",
+ "Logged. Have a good day.": "已記錄。祝你今天愉快。",
+ "Already logged today at %@.": "今天已在%@記錄。",
+ "Already logged today.": "今天已記錄。",
+ "Open Dawnwell to set up your tablet first.": "請先打開 Dawnwell 設定你的藥錠。",
+ "Added %lld g. %lld of %lld g today.": "已加入 %lld 克。今天 %lld / %lld 克。",
+ "_AppShortcuts": {
+  "Log my tablet in ${applicationName}": "在${applicationName}中記錄我的藥錠",
+  "I took my tablet in ${applicationName}": "我在${applicationName}中吃了藥錠",
+  "${applicationName} I took my tablet": "${applicationName}我吃了藥錠",
+  "Add protein in ${applicationName}": "在${applicationName}中加入蛋白質",
+  "Log protein in ${applicationName}": "在${applicationName}中記錄蛋白質"
+ }
 }

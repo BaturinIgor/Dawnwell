@@ -7,7 +7,8 @@ Usage: ios/scripts/localize.py            write the files
 Each JSON file maps an English key to its translation. A plural key maps to an object:
   {"format": "%#@n@ · %@", "one": "%lld item", "other": "%lld items"}
 "format" is optional (default "%#@n@"); the categories follow CLDR for the language.
-The key "_InfoPlist" holds Info.plist strings, written to the app target only.
+The key "_InfoPlist" holds Info.plist strings and "_AppShortcuts" the Siri phrases (keys use ${applicationName});
+both are written to the app target only.
 """
 import json, os, plistlib, re, sys
 
@@ -16,6 +17,8 @@ IOS = os.path.join(HERE, "..")
 SRC = os.path.join(IOS, "Localization")
 SHARED_OUT = os.path.join(IOS, "Shared", "Localization")
 APP_OUT = os.path.join(IOS, "Dawnwell", "Resources")
+# Keys that hold other files' strings, not Localizable.strings.
+SPECIAL = {"_InfoPlist", "_AppShortcuts"}
 
 LANGS = ["en", "de", "fr", "es", "it", "pt-BR", "pt-PT", "nl", "sv", "da", "nb", "fi",
          "pl", "ru", "tr", "ja", "ko", "zh-Hans", "zh-Hant"]
@@ -62,7 +65,7 @@ def problems():
     for lang in LANGS:
         data = load(lang)
         for key, value in en.items():
-            if key == "_InfoPlist":
+            if key in SPECIAL:
                 continue
             if key not in data:
                 out.append(f"{lang}: missing {key!r}")
@@ -91,6 +94,11 @@ def problems():
                 out.append(f"{lang}: extra key {key!r}")
         if set(en.get("_InfoPlist", {})) != set(data.get("_InfoPlist", {})):
             out.append(f"{lang}: Info.plist strings differ from English")
+        if set(en.get("_AppShortcuts", {})) != set(data.get("_AppShortcuts", {})):
+            out.append(f"{lang}: Siri phrases differ from English")
+        for key, value in data.get("_AppShortcuts", {}).items():
+            if "${applicationName}" not in value:
+                out.append(f"{lang}: Siri phrase {key!r} must say ${{applicationName}}")
     return out
 
 
@@ -122,18 +130,20 @@ def outputs():
     for lang in LANGS:
         data = load(lang)
         plain = [(k, v) for k, v in data.items() if isinstance(v, str)]
-        plural = [(k, v) for k, v in data.items() if isinstance(v, dict) and k != "_InfoPlist"]
+        plural = [(k, v) for k, v in data.items() if isinstance(v, dict) and k not in SPECIAL]
         d = os.path.join(SHARED_OUT, f"{lang}.lproj")
         files[os.path.join(d, "Localizable.strings")] = strings_file(plain).encode("utf-8")
         files[os.path.join(d, "Localizable.stringsdict")] = stringsdict(plural, lang)
         info = sorted(data.get("_InfoPlist", {}).items())
         files[os.path.join(APP_OUT, f"{lang}.lproj", "InfoPlist.strings")] = strings_file(info).encode("utf-8")
+        phrases = sorted(data.get("_AppShortcuts", {}).items())
+        files[os.path.join(APP_OUT, f"{lang}.lproj", "AppShortcuts.strings")] = strings_file(phrases).encode("utf-8")
     return files
 
 
 def read_strings_keys(lang):
     """Keys of a language, as the app will look them up."""
-    return {k for k in load(lang) if k != "_InfoPlist"}
+    return {k for k in load(lang) if k not in SPECIAL}
 
 
 def main():

@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "週末は遅めに飲んでも大丈夫ですか？";
 "Rate Dawnwell" = "Dawnwellを評価";
 "A review helps other people on GLP-1 tablets find the app" = "レビューは、GLP-1の錠剤を飲んでいるほかの人がアプリを見つける助けになります";
+"Log my tablet" = "錠剤を記録";
+"Marks today's tablet as taken and starts the wait timer." = "今日の錠剤を服用済みにして、待ち時間タイマーを開始します。";
+"Add protein" = "タンパク質を追加";
+"Adds grams of protein to today." = "今日のタンパク質をグラムで追加します。";
+"Grams" = "グラム";
+"How many grams of protein?" = "タンパク質は何グラムですか？";
+"Log tablet" = "錠剤を記録";
+"Logged. You can eat at %@." = "記録しました。%@から食事できます。";
+"Logged. Have a good day." = "記録しました。よい一日を。";
+"Already logged today at %@." = "今日は%@にすでに記録済みです。";
+"Already logged today." = "今日はすでに記録済みです。";
+"Open Dawnwell to set up your tablet first." = "先にDawnwellを開いて錠剤を設定してください。";
+"Added %lld g. %lld of %lld g today." = "%lld gを追加しました。今日は%lld / %lld gです。";

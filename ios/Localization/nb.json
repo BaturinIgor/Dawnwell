@@ -467,5 +467,25 @@
  "Weight, %@": "Vekt, %@",
  "Is it OK to take it later on weekends?": "Er det greit å ta den senere i helgene?",
  "Rate Dawnwell": "Vurder Dawnwell",
- "A review helps other people on GLP-1 tablets find the app": "En anmeldelse hjelper andre som bruker GLP-1-tabletter med å finne appen"
+ "A review helps other people on GLP-1 tablets find the app": "En anmeldelse hjelper andre som bruker GLP-1-tabletter med å finne appen",
+ "Log my tablet": "Registrer tabletten min",
+ "Marks today's tablet as taken and starts the wait timer.": "Markerer dagens tablett som tatt og starter ventetimeren.",
+ "Add protein": "Legg til protein",
+ "Adds grams of protein to today.": "Legger til gram protein for i dag.",
+ "Grams": "Gram",
+ "How many grams of protein?": "Hvor mange gram protein?",
+ "Log tablet": "Registrer tablett",
+ "Logged. You can eat at %@.": "Registrert. Du kan spise kl. %@.",
+ "Logged. Have a good day.": "Registrert. Ha en fin dag.",
+ "Already logged today at %@.": "Allerede registrert i dag kl. %@.",
+ "Already logged today.": "Allerede registrert i dag.",
+ "Open Dawnwell to set up your tablet first.": "Åpne Dawnwell for å sette opp tabletten først.",
+ "Added %lld g. %lld of %lld g today.": "%lld g lagt til. %lld av %lld g i dag.",
+ "_AppShortcuts": {
+  "Log my tablet in ${applicationName}": "Registrer tabletten min i ${applicationName}",
+  "I took my tablet in ${applicationName}": "Jeg har tatt tabletten min i ${applicationName}",
+  "${applicationName} I took my tablet": "${applicationName} jeg har tatt tabletten min",
+  "Add protein in ${applicationName}": "Legg til protein i ${applicationName}",
+  "Log protein in ${applicationName}": "Registrer protein i ${applicationName}"
+ }
 }

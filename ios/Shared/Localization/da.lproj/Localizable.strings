@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "Er det i orden at tage den senere i weekenden?";
 "Rate Dawnwell" = "Bedøm Dawnwell";
 "A review helps other people on GLP-1 tablets find the app" = "En anmeldelse hjælper andre på GLP-1-tabletter med at finde appen";
+"Log my tablet" = "Registrér min tablet";
+"Marks today's tablet as taken and starts the wait timer." = "Markerer dagens tablet som taget og starter ventetimeren.";
+"Add protein" = "Tilføj protein";
+"Adds grams of protein to today." = "Tilføjer gram protein til i dag.";
+"Grams" = "Gram";
+"How many grams of protein?" = "Hvor mange gram protein?";
+"Log tablet" = "Registrér tablet";
+"Logged. You can eat at %@." = "Registreret. Du kan spise kl. %@.";
+"Logged. Have a good day." = "Registreret. Hav en god dag.";
+"Already logged today at %@." = "Allerede registreret i dag kl. %@.";
+"Already logged today." = "Allerede registreret i dag.";
+"Open Dawnwell to set up your tablet first." = "Åbn Dawnwell for at indstille din tablet først.";
+"Added %lld g. %lld of %lld g today." = "%lld g tilføjet. %lld af %lld g i dag.";

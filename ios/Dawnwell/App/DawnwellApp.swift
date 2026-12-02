@@ -26,7 +26,7 @@ struct DawnwellApp: App {
         }
         Analytics.start()
         if !Persistence.isSandboxed {
-            NotificationActions.shared.container = container
+            QuickLog.container = container
             NotificationActions.shared.register()
         }
     }

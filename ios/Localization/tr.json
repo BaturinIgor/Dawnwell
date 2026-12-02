@@ -467,5 +467,25 @@
  "Weight, %@": "Kilo, %@",
  "Is it OK to take it later on weekends?": "Hafta sonları daha geç alabilir miyim?",
  "Rate Dawnwell": "Dawnwell’i değerlendir",
- "A review helps other people on GLP-1 tablets find the app": "Bir değerlendirme, GLP-1 tablet kullanan diğer kişilerin uygulamayı bulmasına yardımcı olur"
+ "A review helps other people on GLP-1 tablets find the app": "Bir değerlendirme, GLP-1 tablet kullanan diğer kişilerin uygulamayı bulmasına yardımcı olur",
+ "Log my tablet": "Tabletimi kaydet",
+ "Marks today's tablet as taken and starts the wait timer.": "Bugünün tabletini alındı olarak işaretler ve bekleme zamanlayıcısını başlatır.",
+ "Add protein": "Protein ekle",
+ "Adds grams of protein to today.": "Bugüne gram cinsinden protein ekler.",
+ "Grams": "Gram",
+ "How many grams of protein?": "Kaç gram protein?",
+ "Log tablet": "Tableti kaydet",
+ "Logged. You can eat at %@.": "Kaydedildi. %@ itibarıyla yemek yiyebilirsin.",
+ "Logged. Have a good day.": "Kaydedildi. İyi günler.",
+ "Already logged today at %@.": "Bugün zaten %@ saatinde kaydedildi.",
+ "Already logged today.": "Bugün zaten kaydedildi.",
+ "Open Dawnwell to set up your tablet first.": "Önce Dawnwell’i açıp tabletini ayarla.",
+ "Added %lld g. %lld of %lld g today.": "%lld g eklendi. Bugün %lld / %lld g.",
+ "_AppShortcuts": {
+  "Log my tablet in ${applicationName}": "${applicationName} uygulamasında tabletimi kaydet",
+  "I took my tablet in ${applicationName}": "${applicationName} uygulamasında tabletimi aldım",
+  "${applicationName} I took my tablet": "${applicationName} tabletimi aldım",
+  "Add protein in ${applicationName}": "${applicationName} uygulamasında protein ekle",
+  "Log protein in ${applicationName}": "${applicationName} uygulamasında protein kaydet"
+ }
 }

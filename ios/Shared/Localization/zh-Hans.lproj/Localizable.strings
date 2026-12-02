@@ -404,3 +404,16 @@
 "Is it OK to take it later on weekends?" = "周末可以晚点服用吗？";
 "Rate Dawnwell" = "为 Dawnwell 评分";
 "A review helps other people on GLP-1 tablets find the app" = "你的评价能帮助其他服用 GLP-1 片剂的人找到这款 App";
+"Log my tablet" = "记录我的药片";
+"Marks today's tablet as taken and starts the wait timer." = "将今天的药片标记为已服用，并开始等待计时。";
+"Add protein" = "添加蛋白质";
+"Adds grams of protein to today." = "为今天添加蛋白质克数。";
+"Grams" = "克";
+"How many grams of protein?" = "多少克蛋白质？";
+"Log tablet" = "记录药片";
+"Logged. You can eat at %@." = "已记录。%@可以进食。";
+"Logged. Have a good day." = "已记录。祝你今天愉快。";
+"Already logged today at %@." = "今天已在%@记录。";
+"Already logged today." = "今天已记录。";
+"Open Dawnwell to set up your tablet first." = "请先打开 Dawnwell 设置你的药片。";
+"Added %lld g. %lld of %lld g today." = "已添加 %lld 克。今天 %lld / %lld 克。";
