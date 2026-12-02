@@ -417,3 +417,16 @@
 "Already logged today." = "Allerede registrert i dag.";
 "Open Dawnwell to set up your tablet first." = "Åpne Dawnwell for å sette opp tabletten først.";
 "Added %lld g. %lld of %lld g today." = "%lld g lagt til. %lld av %lld g i dag.";
+"Empty-stomach wait" = "Fastende ventetid";
+"I took my tablet" = "Jeg har tatt tabletten";
+"Not logged yet" = "Ikke registrert ennå";
+"Open Dawnwell to set up your tablet." = "Åpne Dawnwell for å sette opp tabletten din.";
+"Protein %lld of %lld g" = "Protein %lld av %lld g";
+"Tablet not logged yet" = "Tabletten er ikke registrert ennå";
+"Tap to see Plus." = "Trykk for å se Plus.";
+"Your week at a glance: tablet, protein and water." = "Uken din på et blikk: tablett, protein og vann.";
+"Your tablet, the wait and protein for today." = "Tabletten din, ventetiden og protein for i dag.";
+"Tablet, protein and water over the last 7 days. Part of Dawnwell Plus." = "Tablett, protein og vann de siste 7 dagene. En del av Dawnwell Plus.";
+"Log today's tablet without opening Dawnwell." = "Registrer dagens tablett uten å åpne Dawnwell.";
+"Logs today's tablet and starts the empty-stomach wait." = "Registrerer dagens tablett og starter den fastende ventetiden.";
+"Source" = "Kilde";

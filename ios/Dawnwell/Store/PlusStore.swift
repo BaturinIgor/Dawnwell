@@ -49,6 +49,7 @@ final class PlusStore {
                 active = true
             }
         }
+        if isPlus != active { WidgetSync.refreshSoon() }
         isPlus = active
     }
 

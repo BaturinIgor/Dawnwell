@@ -6,13 +6,30 @@ import WidgetKit
 struct DawnwellWidgets: WidgetBundle {
     var body: some Widget {
         WaitLiveActivity()
+        TodayWidget()
+        WeekWidget()
+        if #available(iOS 18.0, *) { TabletControl() }
     }
 }
 
-/// Colors from the "Morning" palette. The widget can't see the app's theme file.
-private enum Ink {
+/// Colors from the "Morning" palette (PaletteHex in Theme.swift). The widget can't see the app's theme file.
+enum Ink {
     static let accent = Color(red: 15 / 255, green: 107 / 255, blue: 92 / 255)
     static let mint = Color(red: 92 / 255, green: 200 / 255, blue: 174 / 255)
+    static let card = pair(0xFFFFFF, 0x1C2320)
+    static let ink = pair(0x16201B, 0xE9EEEA)
+    static let muted = pair(0x56615A, 0x98A39C)
+    static let accentText = pair(0x0F6B5C, 0x5CC8AE)
+    static let accentSoft = pair(0xE6F1EE, 0x173A32)
+    static let warm = pair(0xE07B39, 0xE88A4C)
+
+    private static func pair(_ light: Int, _ dark: Int) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? rgb(dark) : rgb(light) })
+    }
+
+    private static func rgb(_ hex: Int) -> UIColor {
+        UIColor(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
+    }
 }
 
 struct WaitLiveActivity: Widget {

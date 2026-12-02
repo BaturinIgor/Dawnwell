@@ -487,5 +487,18 @@
   "${applicationName} I took my tablet": "${applicationName} tomei o meu comprimido",
   "Add protein in ${applicationName}": "Adiciona proteína na ${applicationName}",
   "Log protein in ${applicationName}": "Regista proteína na ${applicationName}"
- }
+ },
+ "Empty-stomach wait": "Espera em jejum",
+ "I took my tablet": "Tomei o comprimido",
+ "Not logged yet": "Ainda não registado",
+ "Open Dawnwell to set up your tablet.": "Abra o Dawnwell para configurar o seu comprimido.",
+ "Protein %lld of %lld g": "Proteína: %lld de %lld g",
+ "Tablet not logged yet": "Comprimido ainda não registado",
+ "Tap to see Plus.": "Toque para ver o Plus.",
+ "Your week at a glance: tablet, protein and water.": "A sua semana num relance: comprimido, proteína e água.",
+ "Your tablet, the wait and protein for today.": "O seu comprimido, a espera e a proteína de hoje.",
+ "Tablet, protein and water over the last 7 days. Part of Dawnwell Plus.": "Comprimido, proteína e água nos últimos 7 dias. Parte do Dawnwell Plus.",
+ "Log today's tablet without opening Dawnwell.": "Registe o comprimido de hoje sem abrir o Dawnwell.",
+ "Logs today's tablet and starts the empty-stomach wait.": "Regista o comprimido de hoje e inicia a espera em jejum.",
+ "Source": "Origem"
 }

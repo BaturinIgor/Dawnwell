@@ -38,6 +38,10 @@ targets:
         GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
         # Nothing is collected until Analytics.start() turns it on, and only if the user has not opted out.
         FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
+        # dawnwell://plus opens the paywall (from the week widget).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.dawnwell.app
+            CFBundleURLSchemes: [dawnwell]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dawnwell.app
@@ -72,6 +76,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Dawnwell
         TARGETED_DEVICE_FAMILY: "1"
         SKIP_INSTALL: YES
+        # Reads the widgets' copy of today that the app writes (WidgetSnapshot).
+        CODE_SIGN_ENTITLEMENTS: DawnwellWidgets/DawnwellWidgets.entitlements
   DawnwellTests:
     type: bundle.unit-test
     platform: iOS

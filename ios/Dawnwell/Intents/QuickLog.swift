@@ -1,8 +1,8 @@
 import Foundation
 import SwiftData
 
-/// Logging without opening a screen: the reminder's "I took it", Siri and Shortcuts (later widgets and
-/// Control Center). Everything runs in the app's process on the store the app itself opened.
+/// Logging without opening a screen: the reminder's "I took it", Siri and Shortcuts widgets and the
+/// Control Center button). Everything runs in the app's process on the store the app itself opened.
 @MainActor
 enum QuickLog {
     /// Set by the app at launch. Siri or a notification button can start the app in the background, before any view.
@@ -17,7 +17,7 @@ enum QuickLog {
     }
 
     /// Where a log came from, for the `from` parameter of tablet_taken / entry_added.
-    enum From: String { case notification, siri }
+    enum From: String { case notification, siri, widget, control }
 
     static func tablet(from: From, now: Date = Date()) -> Tablet {
         guard let container else { return .notSetUp }

@@ -487,5 +487,18 @@
   "${applicationName} I took my tablet": "${applicationName} jag har tagit min tablett",
   "Add protein in ${applicationName}": "Lägg till protein i ${applicationName}",
   "Log protein in ${applicationName}": "Logga protein i ${applicationName}"
- }
+ },
+ "Empty-stomach wait": "Fastande väntan",
+ "I took my tablet": "Jag har tagit tabletten",
+ "Not logged yet": "Inte loggad än",
+ "Open Dawnwell to set up your tablet.": "Öppna Dawnwell för att ställa in din tablett.",
+ "Protein %lld of %lld g": "Protein %lld av %lld g",
+ "Tablet not logged yet": "Tabletten inte loggad än",
+ "Tap to see Plus.": "Tryck för att se Plus.",
+ "Your week at a glance: tablet, protein and water.": "Din vecka i korthet: tablett, protein och vatten.",
+ "Your tablet, the wait and protein for today.": "Din tablett, väntan och protein för i dag.",
+ "Tablet, protein and water over the last 7 days. Part of Dawnwell Plus.": "Tablett, protein och vatten de senaste 7 dagarna. Ingår i Dawnwell Plus.",
+ "Log today's tablet without opening Dawnwell.": "Logga dagens tablett utan att öppna Dawnwell.",
+ "Logs today's tablet and starts the empty-stomach wait.": "Loggar dagens tablett och startar den fastande väntan.",
+ "Source": "Källa"
 }

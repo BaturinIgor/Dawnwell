@@ -19,6 +19,8 @@ struct RootView: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             // Plus is known before any screen asks, not only after the Report tab has been opened.
             if phase == .active { Task { await PlusStore.shared.refresh() } }
+            // A new day may have started while the app was away: the widgets' copy follows.
+            if phase != .inactive { WidgetSync.refresh() }
             // One local copy a day, taken when the app comes to the front.
             guard !Persistence.isSandboxed else { return }
             if phase == .active {
@@ -52,6 +54,11 @@ struct MainTabs: View {
     var body: some View {
         tabs
             .sheet(item: $offer) { PaywallView(source: $0) }
+            // dawnwell://plus from the week widget, for someone without Plus.
+            .onOpenURL { url in
+                guard url.scheme == "dawnwell", url.host == "plus", !PlusStore.shared.isPlus else { return }
+                offer = .weekWidget
+            }
             .onChange(of: router.tab, initial: true) { _, tab in
                 Analytics.send(.screenView, ["screen_name": Analytics.screenName(tab: tab)])
             }

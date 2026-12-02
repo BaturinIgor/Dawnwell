@@ -417,3 +417,16 @@
 "Already logged today." = "Уже отмечено сегодня.";
 "Open Dawnwell to set up your tablet first." = "Сначала откройте Dawnwell и настройте таблетку.";
 "Added %lld g. %lld of %lld g today." = "Добавлено %lld г. Сегодня %lld из %lld г.";
+"Empty-stomach wait" = "Ожидание натощак";
+"I took my tablet" = "Таблетка принята";
+"Not logged yet" = "Ещё не отмечено";
+"Open Dawnwell to set up your tablet." = "Откройте Dawnwell, чтобы настроить таблетку.";
+"Protein %lld of %lld g" = "Белок: %lld из %lld г";
+"Tablet not logged yet" = "Таблетка ещё не отмечена";
+"Tap to see Plus." = "Нажмите, чтобы посмотреть Plus.";
+"Your week at a glance: tablet, protein and water." = "Ваша неделя одним взглядом: таблетка, белок и вода.";
+"Your tablet, the wait and protein for today." = "Ваша таблетка, ожидание и белок за сегодня.";
+"Tablet, protein and water over the last 7 days. Part of Dawnwell Plus." = "Таблетка, белок и вода за последние 7 дней. Входит в Dawnwell Plus.";
+"Log today's tablet without opening Dawnwell." = "Отметьте сегодняшнюю таблетку, не открывая Dawnwell.";
+"Logs today's tablet and starts the empty-stomach wait." = "Отмечает сегодняшнюю таблетку и запускает ожидание натощак.";
+"Source" = "Источник";

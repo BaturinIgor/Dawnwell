@@ -487,5 +487,18 @@
   "${applicationName} I took my tablet": "${applicationName} tabletimi aldım",
   "Add protein in ${applicationName}": "${applicationName} uygulamasında protein ekle",
   "Log protein in ${applicationName}": "${applicationName} uygulamasında protein kaydet"
- }
+ },
+ "Empty-stomach wait": "Aç karnına bekleme",
+ "I took my tablet": "Tabletimi aldım",
+ "Not logged yet": "Henüz kaydedilmedi",
+ "Open Dawnwell to set up your tablet.": "Tabletini ayarlamak için Dawnwell’i aç.",
+ "Protein %lld of %lld g": "Protein %lld / %lld g",
+ "Tablet not logged yet": "Tablet henüz kaydedilmedi",
+ "Tap to see Plus.": "Plus’ı görmek için dokun.",
+ "Your week at a glance: tablet, protein and water.": "Haftan bir bakışta: tablet, protein ve su.",
+ "Your tablet, the wait and protein for today.": "Tabletin, bekleme süresi ve bugünkü protein.",
+ "Tablet, protein and water over the last 7 days. Part of Dawnwell Plus.": "Son 7 günde tablet, protein ve su. Dawnwell Plus’ın parçası.",
+ "Log today's tablet without opening Dawnwell.": "Dawnwell’i açmadan bugünkü tableti kaydet.",
+ "Logs today's tablet and starts the empty-stomach wait.": "Bugünkü tableti kaydeder ve aç karnına beklemeyi başlatır.",
+ "Source": "Kaynak"
 }

@@ -473,5 +473,18 @@
   "${applicationName} I took my tablet": "${applicationName}我吃了药片",
   "Add protein in ${applicationName}": "在${applicationName}中添加蛋白质",
   "Log protein in ${applicationName}": "在${applicationName}中记录蛋白质"
- }
+ },
+ "Empty-stomach wait": "空腹等待",
+ "I took my tablet": "我已服药",
+ "Not logged yet": "尚未记录",
+ "Open Dawnwell to set up your tablet.": "打开 Dawnwell 设置你的药片。",
+ "Protein %lld of %lld g": "蛋白质 %lld / %lld 克",
+ "Tablet not logged yet": "今天的药片尚未记录",
+ "Tap to see Plus.": "轻点查看 Plus。",
+ "Your week at a glance: tablet, protein and water.": "一眼看清你的一周：药片、蛋白质和饮水。",
+ "Your tablet, the wait and protein for today.": "今天的药片、等待时间和蛋白质。",
+ "Tablet, protein and water over the last 7 days. Part of Dawnwell Plus.": "过去 7 天的药片、蛋白质和饮水。Dawnwell Plus 功能。",
+ "Log today's tablet without opening Dawnwell.": "无需打开 Dawnwell 即可记录今天的药片。",
+ "Logs today's tablet and starts the empty-stomach wait.": "记录今天的药片并开始空腹等待。",
+ "Source": "来源"
 }

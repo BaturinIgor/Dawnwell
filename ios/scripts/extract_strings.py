@@ -25,7 +25,7 @@ INT_EXPRS = {
     "saving", "found", "s.proteinHitDays", "s.proteinTarget", "s.takenCount", "VisitSummary.span",
     "s.days", "s.worst", "count", "total", "day", "a.minutes", "d", "w", "daysTaken", "span",
     "daysSkipped", "p", "proteinTarget", "hits", "of", "otherHits", "otherOf", "with", "without", "need",
-    "logged", "summary.span", "days", "n", "added", "today",
+    "logged", "summary.span", "days", "n", "added", "today", "s.streak", "s.protein", "value",
 }
 # Literals the patterns catch that are not shown to anyone (SF Symbol names).
 NOT_TEXT = {"minus", "plus"}

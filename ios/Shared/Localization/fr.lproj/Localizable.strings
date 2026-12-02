@@ -417,3 +417,16 @@
 "Already logged today." = "Déjà noté aujourd’hui.";
 "Open Dawnwell to set up your tablet first." = "Ouvrez d’abord Dawnwell pour configurer votre comprimé.";
 "Added %lld g. %lld of %lld g today." = "%lld g ajoutés. %lld sur %lld g aujourd’hui.";
+"Empty-stomach wait" = "Attente à jeun";
+"I took my tablet" = "J’ai pris mon comprimé";
+"Not logged yet" = "Pas encore noté";
+"Open Dawnwell to set up your tablet." = "Ouvrez Dawnwell pour configurer votre comprimé.";
+"Protein %lld of %lld g" = "Protéines : %lld sur %lld g";
+"Tablet not logged yet" = "Comprimé pas encore noté";
+"Tap to see Plus." = "Touchez pour voir Plus.";
+"Your week at a glance: tablet, protein and water." = "Votre semaine en un coup d’œil : comprimé, protéines et eau.";
+"Your tablet, the wait and protein for today." = "Votre comprimé, l’attente et les protéines du jour.";
+"Tablet, protein and water over the last 7 days. Part of Dawnwell Plus." = "Comprimé, protéines et eau sur les 7 derniers jours. Inclus dans Dawnwell Plus.";
+"Log today's tablet without opening Dawnwell." = "Notez le comprimé du jour sans ouvrir Dawnwell.";
+"Logs today's tablet and starts the empty-stomach wait." = "Note le comprimé du jour et lance l’attente à jeun.";
+"Source" = "Source";

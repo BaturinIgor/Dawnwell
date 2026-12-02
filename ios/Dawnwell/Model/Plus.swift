@@ -52,7 +52,7 @@ enum Plus {
         case insights, weekSummary = "week_summary", doseHistory = "dose_history", reportPDF = "report_pdf"
         case report90 = "report_90", csvExport = "csv_export", design
         /// Offered unasked: right after onboarding, and once on day 3–5 (see `SoftOffer`).
-        case afterOnboarding = "after_onboarding", earlyDays = "early_days"
+        case weekWidget = "week_widget", afterOnboarding = "after_onboarding", earlyDays = "early_days"
 
         var id: String { rawValue }
     }
