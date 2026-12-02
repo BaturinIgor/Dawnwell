@@ -43,8 +43,35 @@ struct RootView: View {
 
 struct MainTabs: View {
     @State private var router = AppRouter.shared
+    @Environment(\.scenePhase) private var scenePhase
+    @Query(sort: \Profile.createdAt) private var profiles: [Profile]
+    @AppStorage(Plus.SoftOffer.shownKey) private var softOfferShown = ""
+    @State private var offer: Plus.Source?
 
     var body: some View {
+        tabs
+            .sheet(item: $offer) { PaywallView(source: $0) }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await offerPlusIfDue() }
+            }
+    }
+
+    /// The free week, offered unasked right after onboarding and once on day 3–5. See `Plus.SoftOffer`.
+    private func offerPlusIfDue() async {
+        guard !Persistence.isSandboxed, offer == nil, let start = profiles.first?.createdAt else { return }
+        let store = PlusStore.shared
+        if store.products.isEmpty { await store.load() }
+        let shown = Plus.SoftOffer.decode(softOfferShown)
+        guard let due = Plus.SoftOffer.due(startedOn: start, now: Date(), isPlus: store.isPlus,
+                                           trialEligible: store.trialEligible, shown: shown) else { return }
+        // Let the first screen settle before the sheet comes up.
+        try? await Task.sleep(for: .seconds(1.5))
+        guard !Task.isCancelled, !store.isPlus else { return }
+        softOfferShown = Plus.SoftOffer.encode(shown.union([due.rawValue]))
+        offer = due
+    }
+
+    private var tabs: some View {
         TabView(selection: $router.tab) {
             TodayView()
                 .tabItem { Label("Today", systemImage: "sun.max") }
