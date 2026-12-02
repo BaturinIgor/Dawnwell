@@ -6,7 +6,7 @@ import StoreKit
 /// Anonymous usage through Google Analytics for Firebase: which steps people reach, never what they log.
 /// No health data ever goes in an event: no medication, dose, weight, food, symptom, note or time of a dose.
 /// No IDFA (FirebaseAnalyticsCore, no AdSupport); IDFV and ad signals are off in Info.plist.
-/// Nothing is sent without GoogleService-Info.plist (only the TestFlight / App Store build gets it),
+/// Only App Store installs send. Nothing is sent from TestFlight, without GoogleService-Info.plist,
 /// in tests and demo runs, in Debug builds, on the simulator, or after the user turns it off in "Your data".
 @MainActor
 enum Analytics {
@@ -22,6 +22,8 @@ enum Analytics {
     }
 
     private static var configured = false
+    /// Set once AppTransaction says this is an App Store install.
+    private static var isAppStore = false
 
     private static var configPath: String? { Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") }
 
@@ -45,35 +47,43 @@ enum Analytics {
               let options = FirebaseOptions(contentsOfFile: path) else { return }
         FirebaseApp.configure(options: options)
         configured = true
-        // Collection is off in Info.plist (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false) and only turned on here.
-        let enabled = isUserEnabled()
-        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
-        if enabled { setBuildType() }
+        // Collection is off in Info.plist (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false), but Firebase keeps the last
+        // setAnalyticsCollectionEnabled across launches, so it starts off and is turned on only for an App Store install.
+        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(false)
+        Task {
+            guard await isAppStoreInstall() else { return }
+            isAppStore = true
+            applyUserChoice()
+        }
     }
 
     /// The switch in "Your data".
     static func setEnabled(_ enabled: Bool) {
         UserDefaults.standard.set(!enabled, forKey: optOutKey)
-        guard configured else { return }
-        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
-        if enabled { setBuildType() } else { FirebaseAnalytics.Analytics.resetAnalyticsData() }
+        guard configured, isAppStore else { return }
+        applyUserChoice()
+        if !enabled { FirebaseAnalytics.Analytics.resetAnalyticsData() }
     }
 
     /// `parameters` must never carry anything the user logged. Plan and format names are fine.
     static func send(_ event: Event, _ parameters: [String: String] = [:]) {
-        guard configured, isUserEnabled() else { return }
+        guard configured, isAppStore, isUserEnabled() else { return }
         FirebaseAnalytics.Analytics.logEvent(event.rawValue, parameters: parameters.isEmpty ? nil : parameters)
     }
 
-    /// user property build_type (testflight / appstore), so reports can leave out test installs.
-    private static func setBuildType() {
-        Task {
-            guard let result = try? await AppTransaction.shared else { return }
-            let environment: AppStore.Environment
-            switch result {
-            case .verified(let t), .unverified(let t, _): environment = t.environment
-            }
-            FirebaseAnalytics.Analytics.setUserProperty(environment == .production ? "appstore" : "testflight", forName: "build_type")
+    private static func applyUserChoice() {
+        let enabled = isUserEnabled()
+        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
+        if enabled { FirebaseAnalytics.Analytics.setUserProperty("appstore", forName: "build_type") }
+    }
+
+    /// Only an install from the App Store sends: TestFlight and Xcode builds stay out of the numbers.
+    /// If the App Store can't be asked (offline on the very first launch), nothing is sent that launch.
+    private static func isAppStoreInstall() async -> Bool {
+        if ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug") { return true }
+        guard let result = try? await AppTransaction.shared else { return false }
+        switch result {
+        case .verified(let t), .unverified(let t, _): return t.environment == .production
         }
     }
 }
