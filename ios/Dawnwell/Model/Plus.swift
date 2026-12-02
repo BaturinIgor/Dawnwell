@@ -43,16 +43,25 @@ enum Plus {
         String(localized: "Your week at a glance: tablet, protein, water and symptoms, next to the week before"),
         String(localized: "Symptoms around each dose change, with days on every dose"),
         String(localized: "Insights: which foods and habits line up with your symptoms"),
-        String(localized: "A clean PDF report and a 90-day summary for each visit"),
+        String(localized: "A clean PDF report for 90 days or since your last visit"),
+        String(localized: "A reminder on the day of your next dose step"),
         String(localized: "Export everything to a spreadsheet (CSV)"),
     ] }
+
+    /// The next dose step the prescriber planned (Plus). Kept on this phone only. Dawnwell reminds on the day;
+    /// it never suggests a dose or a date.
+    enum DoseStep {
+        static let dayKey = "doseStepDay"
+        static let labelKey = "doseStepLabel"
+    }
 
     /// Where the paywall was opened from. Sent with the paywall_shown event to see which way in sells.
     enum Source: String, Identifiable {
         case insights, weekSummary = "week_summary", doseHistory = "dose_history", reportPDF = "report_pdf"
         case report90 = "report_90", csvExport = "csv_export", design
+        case doseStep = "dose_step", reportCustom = "report_custom"
         /// Offered unasked: right after onboarding, and once on day 3–5 (see `SoftOffer`).
-        case afterOnboarding = "after_onboarding", earlyDays = "early_days"
+        case weekWidget = "week_widget", afterOnboarding = "after_onboarding", earlyDays = "early_days"
 
         var id: String { rawValue }
     }

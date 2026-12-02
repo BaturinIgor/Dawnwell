@@ -11,6 +11,14 @@ struct MedicationView: View {
     @State private var dose = ""
     @State private var packCount = ""
     @AppStorage(NotificationActions.weeklyKey) private var remindWeekly = true
+    @AppStorage(NotificationActions.checkInKey) private var remindCheckIn = true
+    @AppStorage(Plus.DoseStep.dayKey) private var stepDay = ""
+    @AppStorage(Plus.DoseStep.labelKey) private var stepLabel = ""
+    @State private var store = PlusStore.shared
+    @State private var paywall: Plus.Source?
+    @State private var editingStep = false
+    @State private var stepDate = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
+    @State private var stepDose = ""
 
     private var repo: Repository { Repository(context: context) }
 
@@ -34,9 +42,11 @@ struct MedicationView: View {
                     hero(p)
                     if editing { editor }
                     schedule(p)
+                    labelRules(p)
                     tablets(p)
                     reminders(p)
                     doseHistory
+                    nextStep
                     NavigationLink(value: "data") {
                         HStack {
                             labelled("Your data", "Backup file and copies on this phone")
@@ -66,6 +76,16 @@ struct MedicationView: View {
                         .card()
                     }
                     .buttonStyle(.plain)
+                    ShareLink(item: Support.appStore, message: Text(Support.shareMessage)) {
+                        HStack {
+                            labelled("Share Dawnwell", "Know someone on a GLP-1 tablet? Send them the app")
+                            Spacer()
+                            Image(systemName: "square.and.arrow.up").foregroundStyle(Palette.muted)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .simultaneousGesture(TapGesture().onEnded { Analytics.send(.appShared) })
                     Link(destination: Support.privacyPolicy) {
                         HStack {
                             labelled("Privacy policy", "Your data stays on your phone and in your iCloud")
@@ -85,6 +105,7 @@ struct MedicationView: View {
             }
         }
         .background(Palette.bg)
+        .sheet(item: $paywall) { PaywallView(source: $0) }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -166,6 +187,24 @@ struct MedicationView: View {
         .card()
     }
 
+    /// What the label says about taking this tablet. Only repeats the label.
+    private func labelRules(_ p: Profile) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("From the label").font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+            ForEach(LabelRules.lines(for: p.medication), id: \.self) { line in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: "checkmark.circle.fill").font(.footnote).foregroundStyle(Palette.accentText)
+                    Text(line).font(.subheadline).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Text("A summary of the US prescribing information. Your prescriber's instructions come first.")
+                .font(.footnote).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .accessibilityElement(children: .combine)
+    }
+
     private func tablets(_ p: Profile) -> some View {
         let low = (p.tabletsLeft ?? Int.max) <= Catalog.refillAt
         return VStack(alignment: .leading, spacing: 12) {
@@ -204,6 +243,8 @@ struct MedicationView: View {
                    Binding(get: { p.remindRefill }, set: { p.remindRefill = $0; repo.save() }))
             toggle("Your week", "Sunday at 6 PM, a look back at your week",
                    Binding(get: { remindWeekly }, set: { remindWeekly = $0; let r = repo; Task { await ReminderScheduler.sync(repo: r) } }))
+            toggle("Check-in", "Once, after two days without Dawnwell",
+                   Binding(get: { remindCheckIn }, set: { remindCheckIn = $0; let r = repo; Task { await ReminderScheduler.sync(repo: r) } }))
         }
         .card()
     }
@@ -228,6 +269,73 @@ struct MedicationView: View {
                 }
             }
             .card()
+        }
+    }
+
+    /// The next step the prescriber planned (Plus): a date and the dose they gave, with a reminder that day.
+    @ViewBuilder
+    private var nextStep: some View {
+        if !store.isPlus {
+            Button { paywall = .doseStep } label: {
+                HStack {
+                    labelled("Next dose step · Plus", "Add the date your prescriber gave you and get a reminder that day")
+                    Spacer()
+                    Image(systemName: "lock.fill").foregroundStyle(Palette.muted)
+                }
+                .card()
+            }
+            .buttonStyle(.plain)
+        } else if editingStep {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Next dose step").font(.system(size: 15, weight: .heavy))
+                DatePicker("Date from your prescriber", selection: $stepDate, in: Date()..., displayedComponents: .date)
+                TextField("New dose, e.g. 14 mg", text: $stepDose).fieldStyle()
+                Text("Dawnwell reminds you that morning. It never suggests a dose or a date.")
+                    .font(.footnote).foregroundStyle(Palette.muted)
+                HStack {
+                    Button("Cancel") { editingStep = false }.buttonStyle(FilledButtonStyle(kind: .secondary))
+                    Button("Save") {
+                        stepDay = DayKey.of(stepDate)
+                        stepLabel = stepDose.trimmingCharacters(in: .whitespaces)
+                        editingStep = false
+                        let r = repo; Task { await ReminderScheduler.sync(repo: r) }
+                    }
+                    .buttonStyle(FilledButtonStyle())
+                }
+            }
+            .card()
+        } else if let day = DayKey.date(stepDay) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    let date = day.formatted(.dateTime.month(.abbreviated).day())
+                    Group {
+                        if stepLabel.isEmpty { labelled("Next dose step", "Planned for \(date)") }
+                        else { labelled("Next dose step: \(stepLabel)", "Planned for \(date)") }
+                    }
+                    Spacer()
+                    Image(systemName: "calendar").foregroundStyle(Palette.accentText)
+                }
+                HStack(spacing: 20) {
+                    Button("Change") { stepDate = day; stepDose = stepLabel; editingStep = true }
+                    Button("Remove", role: .destructive) {
+                        stepDay = ""; stepLabel = ""
+                        let r = repo; Task { await ReminderScheduler.sync(repo: r) }
+                    }
+                }
+                .font(.subheadline.weight(.bold))
+                .frame(minHeight: 44)
+            }
+            .card()
+        } else {
+            Button { stepDose = ""; editingStep = true } label: {
+                HStack {
+                    labelled("Next dose step", "Add the date your prescriber gave you and get a reminder that day")
+                    Spacer()
+                    Image(systemName: "plus.circle").foregroundStyle(Palette.accentText)
+                }
+                .card()
+            }
+            .buttonStyle(.plain)
         }
     }
 

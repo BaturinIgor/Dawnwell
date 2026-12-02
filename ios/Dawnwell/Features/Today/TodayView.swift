@@ -12,6 +12,9 @@ struct TodayView: View {
     @Query private var days: [DayLog]
     @Query private var foods: [FoodEntry]
     @Query private var symptoms: [SymptomEntry]
+    @Query private var doseChanges: [DoseChange]
+    /// The start day of the 30 days the user already said "Got it" to.
+    @AppStorage("birthControlNoteSeen") private var birthControlSeen = ""
 
     private let key: String
     @State private var showFood = false
@@ -61,6 +64,11 @@ struct TodayView: View {
                         }
                     }
                     TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
+                    if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
+                                                              doseChanges: doseChanges.map(\.from)),
+                       birthControlSeen != note.from {
+                        birthControlCard(note)
+                    }
                     proteinCard(target: profile.proteinTarget)
                     HStack(spacing: 12) {
                         MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
@@ -176,6 +184,24 @@ struct TodayView: View {
             }
         }
         .card()
+    }
+
+    /// Foundayo's label: birth control pills may work less well for 30 days after the start and each dose increase.
+    private func birthControlCard(_ note: LabelRules.BirthControlNote) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Birth control pills", systemImage: "info.circle.fill")
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(Palette.sandInk)
+            Text("The Foundayo label says birth control pills may work less well for 30 days after you start and after each dose increase. If you use them, it advises a non-oral method or adding a barrier method, such as condoms, until \(note.until.formatted(.dateTime.month(.abbreviated).day())). Ask your prescriber.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Got it") { birthControlSeen = note.from }
+                .font(.subheadline.weight(.bold))
+                .frame(minHeight: 44)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(Palette.sand)
     }
 
     private var symptomsCard: some View {

@@ -112,4 +112,96 @@ final class ScenarioUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Taken at'")).firstMatch.waitForExistence(timeout: 5))
         snap("5-today")
     }
+
+    /// The Today widget on the Home Screen logs the tablet: fresh install, onboarding, add the widget,
+    /// tap "I took it" in the widget, and the app shows it as taken. SpringBoard is found by English labels,
+    /// so run it with the simulator in English.
+    func testWidgetLogsTheTablet() throws {
+        var app = launch()
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 15), "needs a fresh install")
+        app.buttons["Get started"].tap()
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.buttons["Finish setup"].waitForExistence(timeout: 5))
+        app.buttons["Finish setup"].tap()
+        allowAlerts(timeout: 10)
+        if app.buttons["Not now"].waitForExistence(timeout: 15) { app.buttons["Not now"].tap() }
+        XCTAssertTrue(tookButton(app).waitForExistence(timeout: 5), "tablet should not be logged yet")
+
+        // Add the small Today widget.
+        XCUIDevice.shared.press(.home)
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 1.6)
+        let edit = sb.buttons["Edit"]
+        if edit.waitForExistence(timeout: 5) { edit.tap() }
+        let addWidget = sb.buttons["Add Widget"]
+        XCTAssertTrue(addWidget.waitForExistence(timeout: 5), "no Add Widget\n" + sb.debugDescription)
+        addWidget.tap()
+        let search = sb.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("Dawnwell")
+        let result = sb.cells.matching(NSPredicate(format: "label CONTAINS 'Dawnwell'")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 5), "Dawnwell not in the widget gallery\n" + sb.debugDescription)
+        result.tap()
+        snap("6-widget-gallery")
+        // The label has a leading symbol: " Add Widget".
+        let add = sb.buttons.matching(NSPredicate(format: "label ENDSWITH 'Add Widget'")).firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+        if sb.buttons["Done"].waitForExistence(timeout: 3) { sb.buttons["Done"].tap() }
+        sleep(3)
+        snap("7-widget-pending")
+
+        // Tap "I took it" inside the widget.
+        let widgetButton = sb.buttons.matching(NSPredicate(format: "label CONTAINS 'I took it'")).firstMatch
+        XCTAssertTrue(widgetButton.waitForExistence(timeout: 10), "widget button not found\n" + sb.debugDescription)
+        widgetButton.tap()
+        // The widget itself must change: its button goes away and the wait shows.
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: widgetButton)
+        wait(for: [gone], timeout: 30)
+        XCTAssertTrue(sb.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Empty-stomach wait'")).firstMatch
+            .waitForExistence(timeout: 20), "widget did not switch to the wait")
+        // The Live Activity banner covers the top for a few seconds; then look twice to see the timer move.
+        sleep(6)
+        snap("8-widget-waiting")
+        sleep(3)
+        snap("8b-widget-waiting")
+
+        // The app agrees.
+        app = launch()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Taken at'")).firstMatch
+            .waitForExistence(timeout: 10), "the app does not show the tablet from the widget")
+        snap("9-app-after-widget")
+    }
+
+    /// 1.2 screens on demo data with Plus: label rules, next dose step, Share Dawnwell, report since a day.
+    func testNewScreensWithPlus() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demo", "-design", "-design-plus", "-design-screen", "medication",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["From the label"].waitForExistence(timeout: 10))
+        let step = app.staticTexts["Next dose step"]
+        for _ in 0..<8 where !(step.exists && step.isHittable) { app.swipeUp() }
+        snap("10-medication-next-step")
+        step.tap()
+        XCTAssertTrue(app.textFields["New dose, e.g. 14 mg"].waitForExistence(timeout: 5))
+        app.textFields["New dose, e.g. 14 mg"].tap()
+        app.textFields["New dose, e.g. 14 mg"].typeText("14 mg")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Next dose step: 14 mg"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Share Dawnwell"].exists)
+        snap("11-medication-bottom")
+
+        app.terminate()
+        app.launchArguments = ["-demo", "-design", "-design-plus", "-design-tab", "2",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let since = app.buttons["Since…"]
+        XCTAssertTrue(since.waitForExistence(timeout: 10))
+        since.tap()
+        XCTAssertTrue(app.staticTexts["Last 60 days"].waitForExistence(timeout: 5), "default custom period")
+        snap("12-report-since")
+    }
 }

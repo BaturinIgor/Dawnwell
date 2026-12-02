@@ -20,6 +20,8 @@ enum ReportPDF {
         }())
         let frame = page.insetBy(dx: margin, dy: margin)
         let setter = CTFramesetterCreateWithAttributedString(text)
+        let footer = String(localized: "Made with Dawnwell") + " · " + (Support.appStore.host ?? "") + Support.appStore.path
+        let footerStyle: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 9), .foregroundColor: UIColor.darkGray]
         return renderer.pdfData { ctx in
             var start = 0
             repeat {
@@ -33,6 +35,7 @@ enum ReportPDF {
                 let ctFrame = CTFramesetterCreateFrame(setter, CFRange(location: start, length: 0), path, nil)
                 CTFrameDraw(ctFrame, cg)
                 cg.restoreGState()
+                (footer as NSString).draw(at: CGPoint(x: margin, y: page.height - margin / 2 - 6), withAttributes: footerStyle)
                 let shown = CTFrameGetVisibleStringRange(ctFrame).length
                 if shown == 0 { break }
                 start += shown

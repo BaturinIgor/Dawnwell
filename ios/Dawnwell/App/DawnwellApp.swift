@@ -25,6 +25,7 @@ struct DawnwellApp: App {
             container = nil
         }
         Analytics.start()
+        WidgetSync.start(container: container)
         if !Persistence.isSandboxed {
             QuickLog.container = container
             NotificationActions.shared.register()

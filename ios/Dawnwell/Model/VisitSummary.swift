@@ -12,6 +12,14 @@ struct VisitSummary: Equatable {
     /// The free summary covers 30 days; Plus can choose 90.
     static let span = 30
     static let plusSpan = 90
+    /// The longest custom period (Plus).
+    static let maxSpan = 730
+
+    /// Days from `start` through `today`, both counted: the span of a report "since" a day.
+    static func days(since start: Date, today: Date = Date(), calendar: Calendar = .current) -> Int {
+        let n = calendar.dateComponents([.day], from: calendar.startOfDay(for: start), to: calendar.startOfDay(for: today)).day ?? 0
+        return min(maxSpan, max(1, n + 1))
+    }
 
     let span: Int
     let from: String

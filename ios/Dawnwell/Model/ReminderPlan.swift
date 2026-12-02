@@ -8,11 +8,13 @@ import Foundation
 /// - The protein check is skipped today when the target is already reached.
 /// - The refill reminder fires once, at 10 AM the next day, when few tablets are left.
 /// - The week summary nudge fires on Sunday at 6 PM.
+/// - One gentle check-in two days after the app was last used, at 7 PM. Using the app moves it, so it
+///   comes only after two quiet days, and only once.
 ///
 /// Wording only repeats what the user set from their label. It never suggests a dose.
 struct ReminderPlan: Equatable {
     struct Item: Equatable {
-        enum Kind: String { case tablet, waitOver, protein, refill, weekly }
+        enum Kind: String { case tablet, waitOver, protein, refill, weekly, checkIn, doseStep }
         let kind: Kind
         let id: String
         let at: Date
@@ -35,6 +37,10 @@ struct ReminderPlan: Equatable {
         var takenAtToday: Date?
         var proteinToday: Int
         var remindWeekly: Bool = false
+        var remindCheckIn: Bool = false
+        /// The planned dose step (Plus): its day key and the dose the prescriber gave, as the user typed it.
+        var doseStepDay: String? = nil
+        var doseStepLabel: String = ""
     }
 
     /// Days ahead to schedule. iOS keeps at most 64 pending requests; this stays well under.
@@ -42,6 +48,8 @@ struct ReminderPlan: Equatable {
     static let proteinHour = 15
     static let refillHour = 10
     static let weeklyHour = 18
+    static let checkInAfterDays = 2
+    static let checkInHour = 19
     /// Gregorian weekday number for Sunday.
     static let weeklyWeekday = 1
 
@@ -82,6 +90,20 @@ struct ReminderPlan: Equatable {
                 items.append(Item(kind: .waitOver, id: "wait-\(DayKey.of(taken, calendar: calendar))", at: end,
                                   title: String(localized: "Your wait is over"), body: String(localized: "You can eat, have coffee and take your other medicines now. Start with protein.")))
             }
+        }
+
+        if let key = i.doseStepDay, let day = DayKey.date(key, calendar: calendar),
+           let t = calendar.date(bySettingHour: i.doseHour, minute: i.doseMinute, second: 0, of: day), t > now {
+            let dose = i.doseStepLabel.trimmingCharacters(in: .whitespaces)
+            items.append(Item(kind: .doseStep, id: "dose-step-\(key)", at: t, title: String(localized: "Planned dose step"),
+                              body: dose.isEmpty
+                                ? String(localized: "Your prescriber planned a dose step from today. Update your dose in Dawnwell when you start it.")
+                                : String(localized: "Your prescriber planned \(dose) from today. Update your dose in Dawnwell when you start it.")))
+        }
+
+        if i.remindCheckIn, let t = at(checkInAfterDays, checkInHour, 0) {
+            items.append(Item(kind: .checkIn, id: "check-in", at: t, title: String(localized: "A quick check-in"),
+                              body: String(localized: "How have the last few days been? Log your tablet and how you feel in a few taps.")))
         }
 
         if i.remindRefill, let left = i.tabletsLeft, left <= Catalog.refillAt, let t = at(1, refillHour, 0) {

@@ -4,6 +4,11 @@ import Foundation
 enum Support {
     static let email = "dawnwell.app@gmail.com"
     static let privacyPolicy = URL(string: "https://baturinigor.github.io/Dawnwell/privacy")!
+    /// The App Store page, for "Share Dawnwell" and the PDF footer.
+    static let appStore = URL(string: "https://apps.apple.com/app/id6836491975")!
+    static var shareMessage: String {
+        String(localized: "I use Dawnwell for my GLP-1 tablet: the morning wait, protein, symptoms and a summary for my doctor.")
+    }
 
     /// A mailto link with the app version, iOS version and device model, so the first reply
     /// does not have to ask for them. Nothing about the user's health is added.

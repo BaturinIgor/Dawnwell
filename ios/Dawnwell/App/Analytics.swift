@@ -20,6 +20,8 @@ enum Analytics {
         case purchaseRestored = "purchase_restored"
         case reportShared = "report_shared"
         case reviewPrompted = "review_prompted"
+        /// "Share Dawnwell" in settings was tapped.
+        case appShared = "app_shared"
         /// Which onboarding step was reached ("step": 1, 2), to see where people stop.
         case onboardingStep = "onboarding_step"
         /// Something added to the day ("section": meals, water, feelings, scale). Never what or how much.

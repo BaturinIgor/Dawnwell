@@ -17,9 +17,12 @@ struct ReportView: View {
     @State private var pdfURL: URL?
     /// 30 days for everyone, 90 with Plus.
     @State private var period = VisitSummary.span
+    /// Plus: a report since a chosen day, such as the last visit. Kept on this phone.
+    @AppStorage("reportSince") private var since = 0.0
+    private static let custom = 0
 
     var body: some View {
-        let days = store.isPlus ? period : VisitSummary.span
+        let days = store.isPlus ? (period == Self.custom ? VisitSummary.days(since: sinceDate) : period) : VisitSummary.span
         let summary = VisitSummary.make(from: HealthImport.adding(health.entries, to: Repository(context: context).snapshot()), span: days)
         NavigationStack {
             ScrollView {
@@ -31,13 +34,20 @@ struct ReportView: View {
                     Picker("Period", selection: Binding(
                         get: { days },
                         set: { new in
-                            if new == VisitSummary.plusSpan && !store.isPlus { paywall = .report90 } else { period = new }
+                            if store.isPlus || new == VisitSummary.span { period = new }
+                            else { paywall = new == Self.custom ? .reportCustom : .report90 }
                         }
                     )) {
                         Text("30 days").tag(VisitSummary.span)
-                        Text("90 days · Plus").tag(VisitSummary.plusSpan)
+                        (store.isPlus ? Text("90 days") : Text("90 days · Plus")).tag(VisitSummary.plusSpan)
+                        (store.isPlus ? Text("Since…") : Text("Since… · Plus")).tag(Self.custom)
                     }
                     .pickerStyle(.segmented)
+                    if store.isPlus && period == Self.custom {
+                        DatePicker("Since", selection: Binding(get: { sinceDate }, set: { since = $0.timeIntervalSince1970 }),
+                                   in: ...Date(), displayedComponents: .date)
+                            .font(.subheadline.weight(.semibold))
+                    }
                     VStack(alignment: .leading, spacing: 12) {
                         Text(summary.medication).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.muted)
                         Group { if summary.dose.isEmpty { Text("Dose not set") } else { Text(Loc.doseDaily(summary.dose)) } }
@@ -117,6 +127,11 @@ struct ReportView: View {
                 pdfURL = store.isPlus ? try? ReportPDF.file(summary) : nil
             }
         }
+    }
+
+    /// The chosen start day; 60 days back until the user picks one.
+    private var sinceDate: Date {
+        since > 0 ? Date(timeIntervalSince1970: since) : Calendar.current.date(byAdding: .day, value: -59, to: Date()) ?? Date()
     }
 
     private func stat(_ value: String, _ label: LocalizedStringKey) -> some View {
