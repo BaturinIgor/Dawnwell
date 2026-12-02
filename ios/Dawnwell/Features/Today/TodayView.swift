@@ -66,6 +66,7 @@ struct TodayView: View {
                         MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
                                     less: "Less water", more: "More water") { delta in
                             repo.updateDay(key) { $0.water = max(0, $0.water + delta) }
+                            if delta > 0 { Analytics.send(.entryAdded, ["section": "water"]) }
                         }
                         MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
                                     less: "Less fiber", more: "More fiber", step: 5) { delta in
@@ -140,6 +141,7 @@ struct TodayView: View {
                 ForEach(Catalog.quickFoods) { f in
                     Button {
                         repo.addFood(f, meal: Meal.at(Date()), day: key)
+                        Analytics.send(.entryAdded, ["section": "meals"])
                     } label: {
                         HStack(spacing: 6) {
                             Text("+\(f.protein) g").font(.system(size: 14, weight: .heavy)).foregroundStyle(Palette.warmDark)
@@ -190,7 +192,9 @@ struct TodayView: View {
             FlowLayout {
                 ForEach(SymptomKind.allCases) { kind in
                     ChipView(label: kind.label, selected: symptoms.contains { $0.kind == kind }, warm: kind != .good) {
+                        let adding = !symptoms.contains { $0.kind == kind }
                         repo.toggleSymptom(kind, day: key)
+                        if adding { Analytics.send(.entryAdded, ["section": "feelings"]) }
                     }
                 }
             }
@@ -204,7 +208,7 @@ struct TodayView: View {
         let now = Date()
         guard repo.logTabletTaken(day: key, at: now) else { return }
         if let p = profile { WaitActivityController.start(takenAt: now, waitMinutes: p.waitMinutes, medication: p.medication.label) }
-        Analytics.send(.tabletTaken)
+        Analytics.send(.tabletTaken, ["from": "app"])
         askForReviewIfDue()
     }
 

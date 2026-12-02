@@ -20,6 +20,16 @@ enum Analytics {
         case purchaseRestored = "purchase_restored"
         case reportShared = "report_shared"
         case reviewPrompted = "review_prompted"
+        /// Which onboarding step was reached ("step": 1, 2), to see where people stop.
+        case onboardingStep = "onboarding_step"
+        /// Something added to the day ("section": meals, water, feelings, scale). Never what or how much.
+        case entryAdded = "entry_added"
+        /// The paywall closed without a purchase ("source").
+        case paywallDismissed = "paywall_dismissed"
+        /// A free week began ("plan", "source"). Sent with purchase_completed.
+        case trialStarted = "trial_started"
+        /// A tab opened ("screen_name"). Firebase's own screen event name.
+        case screenView = "screen_view"
     }
 
     private static var configured = false
@@ -64,6 +74,12 @@ enum Analytics {
         guard configured, isAppStore else { return }
         applyUserChoice()
         if !enabled { FirebaseAnalytics.Analytics.resetAnalyticsData() }
+    }
+
+    /// The screen_name sent for each tab.
+    nonisolated static let tabScreens = ["today", "progress", "report", "learn"]
+    nonisolated static func screenName(tab: Int) -> String {
+        tabScreens.indices.contains(tab) ? tabScreens[tab] : "other"
     }
 
     /// `parameters` must never carry anything the user logged. Plan and format names are fine.

@@ -64,6 +64,7 @@ struct SymptomDetailView: View {
 
                     Button("Save") {
                         Repository(context: context).saveSymptom(kind, severity: severity, triggers: triggers, note: note, day: day)
+                        Analytics.send(.entryAdded, ["section": "feelings"])
                         dismiss()
                     }
                     .buttonStyle(FilledButtonStyle())

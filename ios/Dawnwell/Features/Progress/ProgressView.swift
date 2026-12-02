@@ -302,6 +302,7 @@ struct ProgressScreen: View {
                 Button("Log") {
                     if let v = Logic.parsePositive(input) {
                         repo.logWeight(v)
+                        Analytics.send(.entryAdded, ["section": "scale"])
                         input = ""
                         focused = false
                     }
