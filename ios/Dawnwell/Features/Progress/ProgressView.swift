@@ -16,6 +16,7 @@ struct ProgressScreen: View {
     @State private var healthNote: String?
     @State private var store = PlusStore.shared
     @State private var paywall: Plus.Source?
+    @State private var pastDay: String?
     @FocusState private var focused: Bool
 
     private var repo: Repository { Repository(context: context) }
@@ -52,6 +53,9 @@ struct ProgressScreen: View {
             .background(Palette.bg)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $paywall) { PaywallView(source: $0) }
+            .sheet(item: Binding(get: { pastDay.map(PastDayRoute.init) }, set: { pastDay = $0?.id })) { r in
+                PastDaysView(jumpTo: r.id, source: "progress")
+            }
         }
     }
 
@@ -395,6 +399,7 @@ struct ProgressScreen: View {
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
                 ForEach(s.tabletGrid, id: \.day) { d in
+                    Button { if d.day < today { pastDay = d.day } } label: {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(color(d.mark))
                         .aspectRatio(1, contentMode: .fit)
@@ -403,10 +408,14 @@ struct ProgressScreen: View {
                                 RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Palette.ink, lineWidth: 2)
                             }
                         }
-                        .accessibilityElement()
-                        .accessibilityLabel(markLabel(d))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(d.day >= today)
+                    .accessibilityLabel(markLabel(d))
+                    .accessibilityHint(d.day < today ? Text("Opens this day to fill it in") : Text(verbatim: ""))
                 }
             }
+            Text("Tap a day to fill it in.").font(.caption).foregroundStyle(Palette.muted)
             HStack(spacing: 16) {
                 legend(Palette.accent, "Taken")
                 legend(Palette.warmMark, "Skipped")
@@ -480,3 +489,6 @@ struct ProgressScreen: View {
         DayKey.date(key).map { $0.formatted(.dateTime.weekday(.abbreviated)) } ?? key
     }
 }
+
+/// A past day opened from the tablet grid.
+private struct PastDayRoute: Identifiable { let id: String }

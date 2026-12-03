@@ -34,6 +34,22 @@
 			<string>%lld days of logs</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld day to fill in, up to yesterday.</string>
+			<key>other</key>
+			<string>%lld days to fill in, up to yesterday.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -192,6 +208,22 @@
 			<string>About %lld day left</string>
 			<key>other</key>
 			<string>About %lld days left</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Marked %lld day as taken. Change it if it was different.</string>
+			<key>other</key>
+			<string>Marked %lld days as taken. Change any day that was different.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>

@@ -15,6 +15,9 @@ struct TodayView: View {
     @Query private var doseChanges: [DoseChange]
     /// The start day of the 30 days the user already said "Got it" to.
     @AppStorage("birthControlNoteSeen") private var birthControlSeen = ""
+    @AppStorage(PastDays.dismissedKey) private var pastDaysDismissed = false
+    @Query private var weights: [WeightEntry]
+    @State private var showPastDays = false
 
     private let key: String
     @State private var showFood = false
@@ -41,6 +44,7 @@ struct TodayView: View {
                 }
                 .sheet(isPresented: $showFood) { LogFoodView(day: key) }
                 .sheet(item: $symptomDetail) { kind in SymptomDetailView(day: key, initial: kind) }
+                .sheet(isPresented: $showPastDays) { PastDaysView(source: "today") }
         }
     }
 
@@ -69,6 +73,7 @@ struct TodayView: View {
                        birthControlSeen != note.from {
                         birthControlCard(note)
                     }
+                    if offerPastDays { pastDaysCard }
                     proteinCard(target: profile.proteinTarget)
                     HStack(spacing: 12) {
                         MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
@@ -202,6 +207,36 @@ struct TodayView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(Palette.sand)
+    }
+
+    /// Shown until the user fills in something from before setup, or taps "Not now".
+    /// Reads the queried rows so it updates as soon as a past day is saved.
+    private var offerPastDays: Bool {
+        guard !pastDaysDismissed, profile?.onboarded == true, let created = profile?.createdAt else { return false }
+        let setup = DayKey.of(created)
+        let earlier = days.contains { $0.day < setup && ($0.takenAt != nil || $0.skipped) }
+            || weights.contains { $0.day < setup } || doseChanges.contains { $0.from < setup }
+        return !earlier
+    }
+
+    private var pastDaysCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Started before Dawnwell?", systemImage: "calendar.badge.clock")
+                .font(.system(size: 17, weight: .heavy))
+                .foregroundStyle(Palette.ink)
+            Text("Add your earlier weeks: tablet days, doses and weight. Your history and visit report will show the whole picture.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button("Later") { withAnimation { pastDaysDismissed = true } }
+                    .buttonStyle(FilledButtonStyle(kind: .secondary))
+                Button("Add earlier days") { showPastDays = true }
+                    .buttonStyle(FilledButtonStyle())
+                    .accessibilityIdentifier("past-days-today")
+            }
+        }
+        .card()
     }
 
     private var symptomsCard: some View {

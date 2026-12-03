@@ -34,6 +34,22 @@
 			<string>%lld päivän kirjaukset</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld päivä täytettävänä eiliseen asti.</string>
+			<key>other</key>
+			<string>%lld päivää täytettävänä eiliseen asti.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -192,6 +208,22 @@
 			<string>Noin %lld päivä jäljellä</string>
 			<key>other</key>
 			<string>Noin %lld päivää jäljellä</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld päivä merkitty otetuksi. Muuta, jos se meni toisin.</string>
+			<key>other</key>
+			<string>%lld päivää merkitty otetuiksi. Muuta päivät, jotka menivät toisin.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>

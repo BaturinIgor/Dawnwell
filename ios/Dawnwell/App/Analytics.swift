@@ -32,6 +32,14 @@ enum Analytics {
         case trialStarted = "trial_started"
         /// A tab opened ("screen_name"). Firebase's own screen event name.
         case screenView = "screen_view"
+        /// The earlier-days screen opened ("from": today, medication, progress).
+        case pastDaysOpened = "past_days_opened"
+        /// A step of it was reached ("step": doses, days), to see where people stop.
+        case pastDaysStep = "past_days_step"
+        /// "Yes, every day" was used. Never how many days.
+        case pastDaysAllTaken = "past_days_all_taken"
+        /// It was closed from the day-by-day step. Never which days or what was entered.
+        case pastDaysFinished = "past_days_finished"
     }
 
     private static var configured = false

@@ -42,6 +42,26 @@
 			<string>%lld дня записей</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld дня для заполнения, до вчерашнего.</string>
+			<key>many</key>
+			<string>%lld дней для заполнения, до вчерашнего.</string>
+			<key>one</key>
+			<string>%lld день для заполнения, до вчерашнего.</string>
+			<key>other</key>
+			<string>%lld дня для заполнения, до вчерашнего.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -240,6 +260,26 @@
 			<string>Осталось примерно %lld день</string>
 			<key>other</key>
 			<string>Осталось примерно %lld дня</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Отмечено %lld дня как принятые. Измените дни, когда было иначе.</string>
+			<key>many</key>
+			<string>Отмечено %lld дней как принятые. Измените дни, когда было иначе.</string>
+			<key>one</key>
+			<string>Отмечен %lld день как принятый. Измените, если было иначе.</string>
+			<key>other</key>
+			<string>Отмечено %lld дня как принятые. Измените дни, когда было иначе.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>

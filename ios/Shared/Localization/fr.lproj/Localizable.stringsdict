@@ -38,6 +38,24 @@
 			<string>%lld jours de suivi</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>%lld jours à compléter, jusqu'à hier.</string>
+			<key>one</key>
+			<string>%lld jour à compléter, jusqu'à hier.</string>
+			<key>other</key>
+			<string>%lld jours à compléter, jusqu'à hier.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -216,6 +234,24 @@
 			<string>Environ %lld jour restant</string>
 			<key>other</key>
 			<string>Environ %lld jours restants</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>%lld jours marqués comme pris. Modifiez ceux qui étaient différents.</string>
+			<key>one</key>
+			<string>%lld jour marqué comme pris. Modifiez-le s'il était différent.</string>
+			<key>other</key>
+			<string>%lld jours marqués comme pris. Modifiez ceux qui étaient différents.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>

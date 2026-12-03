@@ -34,6 +34,22 @@
 			<string>%lld dagar med loggar</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld dag att fylla i, till och med i går.</string>
+			<key>other</key>
+			<string>%lld dagar att fylla i, till och med i går.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -192,6 +208,22 @@
 			<string>Cirka %lld dag kvar</string>
 			<key>other</key>
 			<string>Cirka %lld dagar kvar</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld dag markerad som tagen. Ändra om det var annorlunda.</string>
+			<key>other</key>
+			<string>%lld dagar markerade som tagna. Ändra de dagar som var annorlunda.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>

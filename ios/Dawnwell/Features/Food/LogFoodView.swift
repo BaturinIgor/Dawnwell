@@ -84,7 +84,9 @@ struct LogFoodView: View {
                     }
                     Spacer()
                     Button("Add") {
-                        Repository(context: context).addFoods(chosen, custom: custom, meal: meal, day: day)
+                        // A past day's food is placed at that meal's usual time on that day.
+                        let at = day == DayKey.today() ? Date() : (PastDays.time(on: day, meal: meal) ?? Date())
+                        Repository(context: context).addFoods(chosen, custom: custom, meal: meal, day: day, at: at)
                         Analytics.send(.entryAdded, ["section": "meals"])
                         dismiss()
                     }

@@ -42,6 +42,26 @@
 			<string>%lld dnia zapisów</string>
 		</dict>
 	</dict>
+	<key>%lld days to fill in, up to yesterday.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld dni do uzupełnienia, do wczoraj.</string>
+			<key>many</key>
+			<string>%lld dni do uzupełnienia, do wczoraj.</string>
+			<key>one</key>
+			<string>%lld dzień do uzupełnienia, do wczoraj.</string>
+			<key>other</key>
+			<string>%lld dnia do uzupełnienia, do wczoraj.</string>
+		</dict>
+	</dict>
 	<key>%lld days without a tablet logged.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -240,6 +260,26 @@
 			<string>Zostało około %lld dnia</string>
 			<key>other</key>
 			<string>Zostało około %lld dnia</string>
+		</dict>
+	</dict>
+	<key>Marked %lld days as taken. Change any day that was different.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Zaznaczono %lld dni jako przyjęte. Zmień te, które były inne.</string>
+			<key>many</key>
+			<string>Zaznaczono %lld dni jako przyjęte. Zmień te, które były inne.</string>
+			<key>one</key>
+			<string>Zaznaczono %lld dzień jako przyjęty. Zmień, jeśli było inaczej.</string>
+			<key>other</key>
+			<string>Zaznaczono %lld dnia jako przyjęte. Zmień te, które były inne.</string>
 		</dict>
 	</dict>
 	<key>Showing %lld days from Apple Health.</key>
