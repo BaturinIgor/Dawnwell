@@ -45,7 +45,7 @@ enum PastDays {
 
     /// A day row with something logged in it; an empty row left by opening a day does not count.
     static func hasEntry(_ d: Snapshot.DayData) -> Bool {
-        if d.takenAt != nil || d.skipped || d.foodNoise != nil { return true }
+        if d.takenAt != nil || d.skipped || d.foodNoise != nil || (d.bowel ?? 0) > 0 { return true }
         return d.water > 0 || d.fiber > 0 || d.strength > 0
     }
 

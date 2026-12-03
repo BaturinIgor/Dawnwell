@@ -34,6 +34,8 @@ struct Snapshot: Codable, Equatable {
         var foodNoise: Int?
         var strength: Int
         var updatedAt: Date
+        /// Added in 1.3; older files have none.
+        var bowel: Int? = nil
     }
     struct FoodData: Codable, Equatable {
         var day: String
@@ -60,6 +62,13 @@ struct Snapshot: Codable, Equatable {
         var from: String
         var at: Date
     }
+    /// Added in 1.3. Centimetres.
+    struct MeasureData: Codable, Equatable {
+        var day: String
+        var kind: String
+        var value: Double
+        var at: Date
+    }
 
     var profile: ProfileData?
     var days: [DayData]
@@ -67,6 +76,8 @@ struct Snapshot: Codable, Equatable {
     var symptoms: [SymptomData]
     var weights: [WeightData]
     var doses: [DoseData]
+    /// Nil in files from before 1.3. Progress photos are not in backup files: they stay in the store and iCloud.
+    var measures: [MeasureData]? = nil
 
     var isEmpty: Bool { profile?.onboarded != true && days.isEmpty && weights.isEmpty }
 
@@ -79,7 +90,8 @@ struct Snapshot: Codable, Equatable {
 
 struct BackupFile: Codable {
     static let mark = "dawnwell-backup"
-    static let currentVersion = 2
+    /// 3 adds bowel movements and body measurements (1.3).
+    static let currentVersion = 3
 
     var format: String = BackupFile.mark
     var formatVersion: Int = BackupFile.currentVersion
@@ -131,7 +143,7 @@ extension Repository {
             },
             days: ((try? ctx.fetch(FetchDescriptor<DayLog>(sortBy: [SortDescriptor(\.day)]))) ?? []).map {
                 .init(day: $0.day, takenAt: $0.takenAt, skipped: $0.skipped, water: $0.water, fiber: $0.fiber,
-                      foodNoise: $0.foodNoise, strength: $0.strength, updatedAt: $0.updatedAt)
+                      foodNoise: $0.foodNoise, strength: $0.strength, updatedAt: $0.updatedAt, bowel: $0.bowel)
             },
             foods: ((try? ctx.fetch(FetchDescriptor<FoodEntry>(sortBy: [SortDescriptor(\.at)]))) ?? []).map {
                 .init(day: $0.day, name: $0.name, protein: $0.protein, meal: $0.mealRaw, at: $0.at)
@@ -144,7 +156,14 @@ extension Repository {
             },
             doses: ((try? ctx.fetch(FetchDescriptor<DoseChange>(sortBy: [SortDescriptor(\.at)]))) ?? []).map {
                 .init(label: $0.label, from: $0.from, at: $0.at)
-            }
+            },
+            // None yet is written as no list, like a file from before 1.3, so a restore keeps what is there.
+            measures: {
+                let all = ((try? ctx.fetch(FetchDescriptor<BodyMeasure>(sortBy: [SortDescriptor(\.at)]))) ?? []).map {
+                    Snapshot.MeasureData(day: $0.day, kind: $0.kindRaw, value: $0.value, at: $0.at)
+                }
+                return all.isEmpty ? nil : all
+            }()
         )
     }
 
@@ -167,6 +186,9 @@ extension Repository {
         try ctx.delete(model: SymptomEntry.self)
         try ctx.delete(model: WeightEntry.self)
         try ctx.delete(model: DoseChange.self)
+        // A file from before 1.3 has no measurements: keep the ones already here. Photos are never in a file
+        // and are never removed by a restore.
+        if s.measures != nil { try ctx.delete(model: BodyMeasure.self) }
         if let p = s.profile {
             let m = Profile()
             m.createdAt = p.createdAt
@@ -199,6 +221,7 @@ extension Repository {
             m.foodNoise = d.foodNoise
             m.strength = d.strength
             m.updatedAt = d.updatedAt
+            m.bowel = d.bowel
             ctx.insert(m)
         }
         for f in s.foods {
@@ -211,6 +234,9 @@ extension Repository {
         }
         for w in s.weights { ctx.insert(WeightEntry(day: w.day, value: w.value, at: w.at)) }
         for d in s.doses { ctx.insert(DoseChange(label: d.label, from: d.from, at: d.at)) }
+        for m in s.measures ?? [] {
+            ctx.insert(BodyMeasure(day: m.day, kind: BodyPart(rawValue: m.kind) ?? .waist, centimetres: m.value, at: m.at))
+        }
         try ctx.save()
     }
 }

@@ -131,14 +131,4 @@ enum SchemaV1: VersionedSchema {
     }
 }
 
-typealias Profile = SchemaV1.Profile
-typealias DayLog = SchemaV1.DayLog
-typealias FoodEntry = SchemaV1.FoodEntry
-typealias SymptomEntry = SchemaV1.SymptomEntry
-typealias WeightEntry = SchemaV1.WeightEntry
-typealias DoseChange = SchemaV1.DoseChange
-
-enum DawnwellMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
-}
+// The app's typealiases and migration plan live in SchemaV2.swift, next to the current shape.

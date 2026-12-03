@@ -42,6 +42,26 @@
 			<string>%lld dnia zapisów</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld dni bez wypróżnienia. Woda, błonnik i spacer często pomagają. Jeśli to trwa lub boli, skontaktuj się z lekarzem.</string>
+			<key>many</key>
+			<string>%lld dni bez wypróżnienia. Woda, błonnik i spacer często pomagają. Jeśli to trwa lub boli, skontaktuj się z lekarzem.</string>
+			<key>one</key>
+			<string>%lld dzień bez wypróżnienia. Woda, błonnik i spacer często pomagają. Jeśli to trwa lub boli, skontaktuj się z lekarzem.</string>
+			<key>other</key>
+			<string>%lld dnia bez wypróżnienia. Woda, błonnik i spacer często pomagają. Jeśli to trwa lub boli, skontaktuj się z lekarzem.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -262,6 +282,26 @@
 			<string>Zostało około %lld dnia</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Ostatnio %lld dni temu.</string>
+			<key>many</key>
+			<string>Ostatnio %lld dni temu.</string>
+			<key>one</key>
+			<string>Ostatnio %lld dzień temu.</string>
+			<key>other</key>
+			<string>Ostatnio %lld dnia temu.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -320,6 +360,26 @@
 			<string>%lld dzień</string>
 			<key>other</key>
 			<string>%lld dnia</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Możesz mieć do %lld przypomnień.</string>
+			<key>many</key>
+			<string>Możesz mieć do %lld przypomnień.</string>
+			<key>one</key>
+			<string>Możesz mieć do %lld przypomnienia.</string>
+			<key>other</key>
+			<string>Możesz mieć do %lld przypomnienia.</string>
 		</dict>
 	</dict>
 </dict>

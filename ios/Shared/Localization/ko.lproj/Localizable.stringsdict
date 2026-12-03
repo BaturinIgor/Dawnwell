@@ -30,6 +30,20 @@
 			<string>%lld일의 기록</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>마지막 배변 후 %lld일이 지났어요. 물, 식이섬유, 걷기가 도움이 되는 경우가 많아요. 계속되거나 아프면 의료진에게 연락하세요.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -184,6 +198,20 @@
 			<string>약 %lld일분 남음</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>마지막은 %lld일 전이에요.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -224,6 +252,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld일</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>알림은 최대 %lld개까지 만들 수 있어요.</string>
 		</dict>
 	</dict>
 </dict>

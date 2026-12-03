@@ -30,6 +30,7 @@ struct RootView: View {
                 Task { await HealthWeight.shared.refresh(unit: unit) }
             }
             if phase != .inactive { syncReminders() }
+            if phase == .background { Task { await HealthWriter.sync(repo: Repository(context: context)) } }
         }
         // Any saved change (tablet taken, food logged, settings) can change what to remind about.
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in

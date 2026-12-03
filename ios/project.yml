@@ -57,7 +57,7 @@ targets:
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_UIBackgroundModes: remote-notification
         INFOPLIST_KEY_NSHealthShareUsageDescription: "Dawnwell reads your weight from Apple Health so you don't have to type it twice. It never shares it."
-        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Dawnwell only reads your weight from Apple Health. It never writes anything to Apple Health."
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Dawnwell writes the weight, water and protein you log to Apple Health, only if you turn on “Send to Apple Health” in Your data."
         CODE_SIGN_ENTITLEMENTS: Dawnwell/Dawnwell.entitlements
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
         # Firebase through Swift Package Manager needs -ObjC.

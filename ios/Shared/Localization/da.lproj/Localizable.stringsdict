@@ -34,6 +34,22 @@
 			<string>%lld dage med registreringer</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld dag siden sidst. Vand, fibre og en gåtur hjælper ofte. Varer det ved eller gør det ondt, så kontakt din læge.</string>
+			<key>other</key>
+			<string>%lld dage siden sidst. Vand, fibre og en gåtur hjælper ofte. Varer det ved eller gør det ondt, så kontakt din læge.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -210,6 +226,22 @@
 			<string>Cirka %lld dage tilbage</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Sidst for %lld dag siden.</string>
+			<key>other</key>
+			<string>Sidst for %lld dage siden.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -256,6 +288,22 @@
 			<string>%lld dag</string>
 			<key>other</key>
 			<string>%lld dage</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Du kan have op til %lld påmindelse.</string>
+			<key>other</key>
+			<string>Du kan have op til %lld påmindelser.</string>
 		</dict>
 	</dict>
 </dict>

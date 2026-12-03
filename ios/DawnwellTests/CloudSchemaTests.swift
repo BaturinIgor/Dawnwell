@@ -6,7 +6,7 @@ final class CloudSchemaTests: XCTestCase {
     func testCoreDataSeesEveryModel() throws {
         let model = try XCTUnwrap(CloudSchema.managedObjectModel())
         let names = Set(model.entities.compactMap(\.name))
-        XCTAssertEqual(names, ["Profile", "DayLog", "FoodEntry", "SymptomEntry", "WeightEntry", "DoseChange"])
+        XCTAssertEqual(names, ["Profile", "DayLog", "FoodEntry", "SymptomEntry", "WeightEntry", "DoseChange", "BodyMeasure", "ProgressPhoto"])
     }
 
     func testModelIsSyncable() throws {

@@ -24,6 +24,30 @@ final class ReminderPlanTests: XCTestCase {
         ReminderPlan.make(i, now: now, calendar: cal).items.filter { $0.kind == kind }
     }
 
+    func testCustomRemindersDailyWeeklyAndOff() {
+        let water = CustomReminder(kind: .water, hour: 11, minute: 15, weekday: nil)
+        let weigh = CustomReminder(kind: .weighIn, hour: 7, minute: 0, weekday: 4)  // Wednesdays; Nov 18, 2026 is one
+        var off = CustomReminder(kind: .vitamins, hour: 9, minute: 0, weekday: nil)
+        off.on = false
+        let all = items(input { $0.remindTablet = false; $0.custom = [water, weigh, off] }, at: date(18, 10), .custom)
+        XCTAssertEqual(all.filter { $0.title == water.title }.count, ReminderPlan.daysAhead)
+        XCTAssertEqual(all.first?.at, date(18, 11, 15))
+        XCTAssertEqual(all.filter { $0.title == weigh.title }.map(\.at), [], "7:00 today has passed; next Wednesday is out of the week")
+        XCTAssertEqual(items(input { $0.custom = [weigh] }, at: date(18, 6), .custom).map(\.at), [date(18, 7)])
+        XCTAssertFalse(all.contains { $0.title == off.title })
+        XCTAssertEqual(Set(all.map(\.id)).count, all.count, "ids are unique per day")
+    }
+
+    func testCustomReminderWordsAndLimit() {
+        var r = CustomReminder(kind: .other, text: "Magnesium", hour: 21, minute: 0, weekday: nil)
+        XCTAssertEqual(r.title, "Magnesium")
+        r.kind = .water
+        XCTAssertEqual(r.body, "Magnesium", "own words replace the default text")
+        let d = UserDefaults(suiteName: "custom-\(UUID().uuidString)")!
+        CustomReminder.save((0..<8).map { CustomReminder(kind: .water, hour: $0, minute: 0, weekday: nil) }, d)
+        XCTAssertEqual(CustomReminder.load(d).count, CustomReminder.maxCount)
+    }
+
     func testTabletEveryDayAtDoseTime() {
         let t = items(input(), at: date(18, 6), .tablet)
         XCTAssertEqual(t.count, ReminderPlan.daysAhead)

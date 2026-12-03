@@ -34,6 +34,22 @@
 			<string>%lld dagen met notities</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Al %lld dag geen. Water, vezels en een wandeling helpen vaak. Houdt het aan of doet het pijn, neem dan contact op met je zorgverlener.</string>
+			<key>other</key>
+			<string>Al %lld dagen geen. Water, vezels en een wandeling helpen vaak. Houdt het aan of doet het pijn, neem dan contact op met je zorgverlener.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -210,6 +226,22 @@
 			<string>Nog ongeveer %lld dagen</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Laatste keer %lld dag geleden.</string>
+			<key>other</key>
+			<string>Laatste keer %lld dagen geleden.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -256,6 +288,22 @@
 			<string>%lld dag</string>
 			<key>other</key>
 			<string>%lld dagen</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Je kunt tot %lld herinnering hebben.</string>
+			<key>other</key>
+			<string>Je kunt tot %lld herinneringen hebben.</string>
 		</dict>
 	</dict>
 </dict>
