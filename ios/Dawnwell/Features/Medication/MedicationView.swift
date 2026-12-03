@@ -164,6 +164,7 @@ struct MedicationView: View {
                 Button("Cancel") { editing = false }.buttonStyle(FilledButtonStyle(kind: .secondary))
                 Button("Save") {
                     repo.updateTablet(medication: medication, doseLabel: dose)
+                    Analytics.send(.featureUsed, ["feature": "label_updated"])
                     editing = false
                 }
                 .buttonStyle(FilledButtonStyle())
@@ -309,6 +310,7 @@ struct MedicationView: View {
                     Button("Save") {
                         stepDay = DayKey.of(stepDate)
                         stepLabel = stepDose.trimmingCharacters(in: .whitespaces)
+                        Analytics.send(.featureUsed, ["feature": "next_step_set"])
                         editingStep = false
                         let r = repo; Task { await ReminderScheduler.sync(repo: r) }
                     }

@@ -32,6 +32,11 @@ enum Analytics {
         case trialStarted = "trial_started"
         /// A tab opened ("screen_name"). Firebase's own screen event name.
         case screenView = "screen_view"
+        /// A feature was used ("feature": csv_export, backup_export, backup_restore, health_connected,
+        /// label_updated, next_step_set, report_90, report_since, learn_article). Never what it contained.
+        case featureUsed = "feature_used"
+        /// "I skipped today" on Today.
+        case tabletSkipped = "tablet_skipped"
         /// The earlier-days screen opened ("from": today, medication, progress).
         case pastDaysOpened = "past_days_opened"
         /// A step of it was reached ("step": doses, days), to see where people stop.

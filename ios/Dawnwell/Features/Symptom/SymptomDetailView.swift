@@ -65,7 +65,7 @@ struct SymptomDetailView: View {
                     Button("Save") {
                         let at = day == DayKey.today() ? Date() : (PastDays.time(on: day) ?? Date())
                         Repository(context: context).saveSymptom(kind, severity: severity, triggers: triggers, note: note, day: day, at: at)
-                        Analytics.send(.entryAdded, ["section": "feelings"])
+                        Analytics.send(.entryAdded, day == DayKey.today() ? ["section": "feelings"] : ["section": "feelings", "from": "past"])
                         dismiss()
                     }
                     .buttonStyle(FilledButtonStyle())

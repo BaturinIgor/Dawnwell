@@ -325,6 +325,7 @@ struct ProgressScreen: View {
                             let found = await health.connect(unit: repo.profile().weightUnit)
                             healthOn = HealthWeight.isEnabled
                             healthNote = found > 0 ? String(localized: "Showing \(found) days from Apple Health.") : nil
+                            if healthOn { Analytics.send(.featureUsed, ["feature": "health_connected"]) }
                         }
                     } label: {
                         Label("Get weight from Apple Health", systemImage: "heart.fill")

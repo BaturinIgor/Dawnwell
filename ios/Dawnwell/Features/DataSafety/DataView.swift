@@ -48,6 +48,7 @@ struct DataView: View {
                     if let url = exportURL {
                         ShareLink(item: url) { Text("Save backup file") }
                             .buttonStyle(FilledButtonStyle())
+                            .simultaneousGesture(TapGesture().onEnded { Analytics.send(.featureUsed, ["feature": "backup_export"]) })
                     }
                     Button("Restore from a file") { importing = true }
                         .buttonStyle(FilledButtonStyle(kind: .secondary))
@@ -65,6 +66,7 @@ struct DataView: View {
                     } else if !csvFiles.isEmpty {
                         ShareLink(items: csvFiles) { Label("Export CSV", systemImage: "tablecells") }
                             .buttonStyle(FilledButtonStyle(kind: .secondary))
+                            .simultaneousGesture(TapGesture().onEnded { Analytics.send(.featureUsed, ["feature": "csv_export"]) })
                     }
                 }
                 .card()
@@ -143,7 +145,10 @@ struct DataView: View {
         }
         .confirmationDialog(pending?.title ?? "", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
                             titleVisibility: .visible, presenting: pending) { p in
-            Button("Replace my data") { restore(p.snapshot) }
+            Button("Replace my data") {
+                Analytics.send(.featureUsed, ["feature": "backup_restore"])
+                restore(p.snapshot)
+            }
             Button("Cancel", role: .cancel) {}
         } message: { p in
             let summary = p.snapshot.summary

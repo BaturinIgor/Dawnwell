@@ -254,6 +254,7 @@ struct PastDaysView: View {
                         MiniCounter(title: String(localized: "Water"), value: dayLogs.first { $0.day == current }?.water ?? 0,
                                     goal: p.waterTarget, unit: String(localized: "glasses"), less: "Less water", more: "More water") { delta in
                             repo.updateDay(current) { $0.water = max(0, $0.water + delta) }
+                            if delta > 0 { Analytics.send(.entryAdded, ["section": "water", "from": "past"]) }
                         }
                     }
                     feelingsCard
@@ -347,6 +348,7 @@ struct PastDaysView: View {
         }
         return Button {
             if let p = profile { repo.setPastTablet(value, day: current, profile: p) }
+            Analytics.send(.entryAdded, ["section": "tablet", "from": "past"])
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: symbol).font(.system(size: 20, weight: .semibold))
@@ -412,7 +414,9 @@ struct PastDaysView: View {
             FlowLayout {
                 ForEach(SymptomKind.allCases) { kind in
                     ChipView(label: kind.label, selected: dayEntries.contains { $0.kind == kind }, warm: kind != .good) {
+                        let adding = !dayEntries.contains { $0.kind == kind }
                         repo.togglePastSymptom(kind, day: current)
+                        if adding { Analytics.send(.entryAdded, ["section": "feelings", "from": "past"]) }
                     }
                 }
             }
@@ -570,6 +574,7 @@ struct PastDaysView: View {
         let saved = weights.filter { $0.day == current }.max { $0.at < $1.at }?.value
         if let v = Logic.parsePositive(weightText), v != saved {
             repo.logWeight(v, day: current, at: PastDays.time(on: current) ?? Date())
+            Analytics.send(.entryAdded, ["section": "scale", "from": "past"])
         }
     }
 

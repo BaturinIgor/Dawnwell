@@ -84,11 +84,13 @@ struct TodayView: View {
                         MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
                                     less: "Less fiber", more: "More fiber", step: 5) { delta in
                             repo.updateDay(key) { $0.fiber = max(0, $0.fiber + delta) }
+                            if delta > 0 { Analytics.send(.entryAdded, ["section": "fiber"]) }
                         }
                     }
                     MiniCounter(title: String(localized: "Strength"), value: today?.strength ?? 0, goal: nil, unit: String(localized: "min"),
                                 less: "Less strength training", more: "More strength training", step: 10) { delta in
                         repo.updateDay(key) { $0.strength = max(0, $0.strength + delta) }
+                        if delta > 0 { Analytics.send(.entryAdded, ["section": "strength"]) }
                     }
                 }
                 noiseCard
@@ -186,6 +188,7 @@ struct TodayView: View {
             Text("How loud are thoughts about food today?").font(.footnote).foregroundStyle(Palette.muted)
             ScaleView(value: today?.foodNoise, words: Catalog.noiseWords) { n in
                 repo.updateDay(key) { $0.foodNoise = n }
+                Analytics.send(.entryAdded, ["section": "noise"])
             }
         }
         .card()
@@ -300,6 +303,7 @@ struct TodayView: View {
 
     private func skip() {
         repo.updateDay(key) { $0.skipped = true }
+        Analytics.send(.tabletSkipped)
     }
 }
 

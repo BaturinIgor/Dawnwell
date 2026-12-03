@@ -34,7 +34,12 @@ struct ReportView: View {
                     Picker("Period", selection: Binding(
                         get: { days },
                         set: { new in
-                            if store.isPlus || new == VisitSummary.span { period = new }
+                            if store.isPlus || new == VisitSummary.span {
+                                period = new
+                                if new != VisitSummary.span {
+                                    Analytics.send(.featureUsed, ["feature": new == Self.custom ? "report_since" : "report_90"])
+                                }
+                            }
                             else { paywall = new == Self.custom ? .reportCustom : .report90 }
                         }
                     )) {
