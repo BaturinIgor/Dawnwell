@@ -93,7 +93,8 @@ struct Repository {
         }
         if let custom {
             let name = custom.name.trimmingCharacters(in: .whitespaces)
-            if !name.isEmpty && custom.protein > 0 {
+            // Written in the user's own words; protein is optional (0 when not known).
+            if !name.isEmpty && custom.protein >= 0 {
                 context.insert(FoodEntry(day: key, name: name, protein: custom.protein, meal: meal, at: at))
             }
         }

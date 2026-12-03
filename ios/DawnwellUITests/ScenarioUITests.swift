@@ -49,7 +49,7 @@ final class ScenarioUITests: XCTestCase {
 
         // 2. The notification question comes first, alone; the soft paywall waits for the answer.
         allowAlerts(timeout: 10)
-        XCTAssertFalse(app.buttons["Not now"].exists, "paywall came up together with the notification question")
+        XCTAssertFalse(app.staticTexts["Dawnwell Plus"].exists, "paywall came up together with the notification question")
 
         // 3. Soft paywall right after onboarding, with the free week.
         let notNow = app.buttons["Not now"]
@@ -111,6 +111,58 @@ final class ScenarioUITests: XCTestCase {
         app.tabBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Taken at'")).firstMatch.waitForExistence(timeout: 5))
         snap("5-today")
+    }
+
+    /// 1.3: someone who started before Dawnwell fills in the earlier days from the Today card.
+    func testFillInEarlierDays() {
+        let app = launch()
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 15), "needs a fresh install")
+        app.buttons["Get started"].tap()
+        app.buttons["Continue"].tap()
+        app.buttons["Finish setup"].tap()
+        allowAlerts(timeout: 10)
+        if app.buttons["Not now"].waitForExistence(timeout: 15) { app.buttons["Not now"].tap() }
+        allowAlerts()
+
+        let open = app.buttons["past-days-today"]
+        for _ in 0..<4 where !(open.exists && open.isHittable) { app.swipeUp() }
+        XCTAssertTrue(open.waitForExistence(timeout: 5), "Today card missing")
+        snap("past-1-today-card")
+        open.tap()
+
+        XCTAssertTrue(app.buttons["past-start-continue"].waitForExistence(timeout: 5))
+        snap("past-2-start")
+        app.buttons["past-start-continue"].tap()
+
+        let field = app.textFields["past-dose-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("1.5 mg")
+        app.buttons["past-dose-add"].tap()
+        XCTAssertTrue(app.staticTexts["1.5 mg daily"].waitForExistence(timeout: 5), "dose line not added")
+        snap("past-3-doses")
+        app.buttons["past-every-day"].tap()
+
+        XCTAssertTrue(app.buttons["past-taken"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["past-taken"].isSelected, "every day did not mark the first day")
+        snap("past-4-day")
+        app.buttons["past-skipped"].tap()
+        XCTAssertTrue(app.buttons["past-skipped"].isSelected)
+        let weight = app.textFields["past-weight"]
+        weight.tap()
+        weight.typeText("92.4")
+        app.buttons["past-next"].tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Previous day'")).firstMatch.tap()
+        XCTAssertEqual(weight.value as? String, "92.4", "weight not kept when moving between days")
+        app.buttons["Constipation"].firstMatch.tap()
+        snap("past-5-day-filled")
+        app.buttons["past-done"].tap()
+
+        XCTAssertFalse(app.buttons["past-days-today"].waitForExistence(timeout: 3), "card stays after filling in")
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        let grid = app.staticTexts["Tap a day to fill it in."]
+        for _ in 0..<8 where !(grid.exists && grid.isHittable) { app.swipeUp() }
+        snap("past-6-progress")
     }
 
     /// The Today widget on the Home Screen logs the tablet: fresh install, onboarding, add the widget,

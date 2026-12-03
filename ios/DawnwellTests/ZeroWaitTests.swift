@@ -122,7 +122,8 @@ final class AnalyticsTests: XCTestCase {
     /// 1.2 adds these; DevDash and GA4 reports read them by name.
     func testNewEventNames() {
         let names = Set(Analytics.Event.allCases.map(\.rawValue))
-        for n in ["onboarding_step", "entry_added", "paywall_dismissed", "trial_started", "screen_view", "review_prompted"] {
+        for n in ["onboarding_step", "entry_added", "paywall_dismissed", "trial_started", "screen_view", "review_prompted",
+                  "feature_used", "tablet_skipped", "past_days_opened", "past_days_step", "past_days_all_taken", "past_days_finished"] {
             XCTAssertTrue(names.contains(n), n)
         }
     }

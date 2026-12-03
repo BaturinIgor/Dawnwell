@@ -45,7 +45,10 @@ struct ProgressStats: Equatable {
             byDay[w.day] = w
         }
         let weights = byDay.values.sorted { $0.day < $1.day }.map { WeightPoint(day: $0.day, value: $0.value) }
-        let start = p?.startWeight ?? weights.first?.value
+        // A weight filled in from before setup is the real start; otherwise the one given at setup.
+        let setup = p.map { DayKey.of($0.createdAt, calendar: calendar) }
+        let earlier = setup.flatMap { day in weights.first { $0.day < day } }
+        let start = earlier?.value ?? p?.startWeight ?? weights.first?.value
         let latest = weights.last?.value
         let change = (start != nil && latest != nil) ? start! - latest! : nil
         let goal = p?.goalWeight

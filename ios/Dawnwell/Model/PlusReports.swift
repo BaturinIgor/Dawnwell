@@ -43,7 +43,9 @@ struct DoseHistory: Equatable {
             if let old = byDay[d.from], old.at > d.at { continue }
             byDay[d.from] = d
         }
-        let doses = byDay.values.sorted { $0.from < $1.from }
+        // The same dose entered twice in a row (an earlier start added later) is one period, not two.
+        var doses: [Snapshot.DoseData] = []
+        for d in byDay.values.sorted(by: { $0.from < $1.from }) where doses.last?.label != d.label { doses.append(d) }
         let unwell = s.symptoms.filter { $0.kind != SymptomKind.good.rawValue }
 
         var periods: [Period] = []
@@ -114,7 +116,8 @@ struct WeekSummary: Equatable {
         let day0 = calendar.startOfDay(for: today)
         func key(_ offset: Int) -> String { DayKey.of(calendar.date(byAdding: .day, value: offset, to: day0) ?? day0, calendar: calendar) }
         let end = key(0), start = key(-6), beforeStart = key(-13), beforeEnd = key(-7)
-        let since = s.profile.map { DayKey.of($0.createdAt, calendar: calendar) } ?? beforeStart
+        // Days filled in from before setup count too.
+        let since = PastDays.firstDay(s, calendar: calendar) ?? beforeStart
         let target = s.profile?.proteinTarget ?? 100, water = s.profile?.waterTarget ?? 8
 
         func numbers(_ a: String, _ b: String) -> Numbers {

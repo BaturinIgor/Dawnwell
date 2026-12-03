@@ -19,6 +19,7 @@ struct MedicationView: View {
     @State private var editingStep = false
     @State private var stepDate = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
     @State private var stepDose = ""
+    @State private var showPastDays = false
 
     private var repo: Repository { Repository(context: context) }
 
@@ -46,6 +47,16 @@ struct MedicationView: View {
                     tablets(p)
                     reminders(p)
                     doseHistory
+                    Button { showPastDays = true } label: {
+                        HStack {
+                            labelled("Add earlier days", "Tablet days, doses and weight from before Dawnwell or days you missed")
+                            Spacer()
+                            Image(systemName: "calendar.badge.plus").foregroundStyle(Palette.accentText)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("past-days-medication")
                     nextStep
                     NavigationLink(value: "data") {
                         HStack {
@@ -106,6 +117,7 @@ struct MedicationView: View {
         }
         .background(Palette.bg)
         .sheet(item: $paywall) { PaywallView(source: $0) }
+        .sheet(isPresented: $showPastDays) { PastDaysView(source: "medication") }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -152,6 +164,7 @@ struct MedicationView: View {
                 Button("Cancel") { editing = false }.buttonStyle(FilledButtonStyle(kind: .secondary))
                 Button("Save") {
                     repo.updateTablet(medication: medication, doseLabel: dose)
+                    Analytics.send(.featureUsed, ["feature": "label_updated"])
                     editing = false
                 }
                 .buttonStyle(FilledButtonStyle())
@@ -297,6 +310,7 @@ struct MedicationView: View {
                     Button("Save") {
                         stepDay = DayKey.of(stepDate)
                         stepLabel = stepDose.trimmingCharacters(in: .whitespaces)
+                        Analytics.send(.featureUsed, ["feature": "next_step_set"])
                         editingStep = false
                         let r = repo; Task { await ReminderScheduler.sync(repo: r) }
                     }

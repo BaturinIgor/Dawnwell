@@ -27,6 +27,7 @@ struct LearnView: View {
                         let on = open == a.id
                         Button {
                             withAnimation(.easeInOut(duration: 0.2)) { open = on ? nil : a.id }
+                            if !on { Analytics.send(.featureUsed, ["feature": "learn_article"]) }
                         } label: {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack {
