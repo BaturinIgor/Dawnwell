@@ -599,5 +599,10 @@
   "one": "%lld gün alındı olarak işaretlendi. Farklıysa değiştir.",
   "other": "%lld gün alındı olarak işaretlendi. Farklı olan günleri değiştir."
  },
- "Later": "Sonra"
+ "Later": "Sonra",
+ "Add a meal": "Öğün ekle",
+ "Protein in grams, if you know it": "Biliyorsan gram cinsinden protein",
+ "What did you eat?": "Ne yedin?",
+ "Write it in your own words. Or pick foods below to count protein.": "Kendi kelimelerinle yaz. Ya da proteini saymak için aşağıdan yiyecek seç.",
+ "e.g. Oatmeal with yogurt and berries": "ör. Yoğurtlu ve meyveli yulaf"
 }

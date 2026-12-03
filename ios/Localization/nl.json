@@ -599,5 +599,10 @@
   "one": "%lld dag gemarkeerd als genomen. Pas hem aan als het anders was.",
   "other": "%lld dagen gemarkeerd als genomen. Pas de dagen aan die anders waren."
  },
- "Later": "Later"
+ "Later": "Later",
+ "Add a meal": "Maaltijd toevoegen",
+ "Protein in grams, if you know it": "Eiwit in gram, als je het weet",
+ "What did you eat?": "Wat heb je gegeten?",
+ "Write it in your own words. Or pick foods below to count protein.": "Schrijf het in je eigen woorden. Of kies hieronder voedingsmiddelen om eiwit te tellen.",
+ "e.g. Oatmeal with yogurt and berries": "bijv. Havermout met yoghurt en bessen"
 }

@@ -583,5 +583,10 @@
  "Marked %lld days as taken. Change any day that was different.": {
   "other": "%lld일을 복용으로 표시했습니다. 다른 날이 있으면 바꾸세요."
  },
- "Later": "나중에"
+ "Later": "나중에",
+ "Add a meal": "식사 추가",
+ "Protein in grams, if you know it": "단백질(g), 알고 있다면",
+ "What did you eat?": "무엇을 먹었나요?",
+ "Write it in your own words. Or pick foods below to count protein.": "직접 적어 주세요. 단백질을 세려면 아래에서 음식을 고르세요.",
+ "e.g. Oatmeal with yogurt and berries": "예: 요거트와 베리를 넣은 오트밀"
 }

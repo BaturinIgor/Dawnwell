@@ -442,7 +442,9 @@ struct PastDaysView: View {
                         Text(f.meal.label).font(.caption).foregroundStyle(Palette.muted)
                     }
                     Spacer()
-                    Text("\(f.protein) g").font(.subheadline.weight(.heavy)).foregroundStyle(Palette.warmDark)
+                    if f.protein > 0 {
+                        Text("\(f.protein) g").font(.subheadline.weight(.heavy)).foregroundStyle(Palette.warmDark)
+                    }
                     Button { repo.deleteFood(f) } label: {
                         Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.muted).frame(width: 44, height: 44)
                     }

@@ -20,10 +20,12 @@ final class LoggingTests: XCTestCase {
         XCTAssertTrue(foods.contains { $0.name == "Jerky" && $0.protein == 9 && $0.meal == .snack })
     }
 
-    func testCustomItemNeedsNameAndGrams() {
+    func testCustomItemNeedsANameButNotGrams() {
         repo.addFoods([], custom: (name: " ", protein: 9), meal: .snack, day: "d")
-        repo.addFoods([], custom: (name: "Bar", protein: 0), meal: .snack, day: "d")
         XCTAssertTrue(repo.foods("d").isEmpty)
+        repo.addFoods([], custom: (name: " Oatmeal with yogurt ", protein: 0), meal: .breakfast, day: "d")
+        XCTAssertEqual(repo.foods("d").map(\.name), ["Oatmeal with yogurt"])
+        XCTAssertEqual(repo.foods("d").first?.protein, 0)
     }
 
     func testSymptomDetailsReplaceThatSymptomOnly() {

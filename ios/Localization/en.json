@@ -599,5 +599,10 @@
   "one": "Marked %lld day as taken. Change it if it was different.",
   "other": "Marked %lld days as taken. Change any day that was different."
  },
- "Later": "Later"
+ "Later": "Later",
+ "Add a meal": "Add a meal",
+ "Protein in grams, if you know it": "Protein in grams, if you know it",
+ "What did you eat?": "What did you eat?",
+ "Write it in your own words. Or pick foods below to count protein.": "Write it in your own words. Or pick foods below to count protein.",
+ "e.g. Oatmeal with yogurt and berries": "e.g. Oatmeal with yogurt and berries"
 }

@@ -599,5 +599,10 @@
   "one": "%lld dia marcado como tomado. Altere se foi diferente.",
   "other": "%lld dias marcados como tomados. Altere os que foram diferentes."
  },
- "Later": "Mais tarde"
+ "Later": "Mais tarde",
+ "Add a meal": "Adicionar refeição",
+ "Protein in grams, if you know it": "Proteína em gramas, se souber",
+ "What did you eat?": "O que comeu?",
+ "Write it in your own words. Or pick foods below to count protein.": "Escreva por palavras suas. Ou escolha alimentos abaixo para contar proteína.",
+ "e.g. Oatmeal with yogurt and berries": "ex.: Aveia com iogurte e frutos vermelhos"
 }

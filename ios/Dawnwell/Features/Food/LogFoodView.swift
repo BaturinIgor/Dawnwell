@@ -22,8 +22,9 @@ struct LogFoodView: View {
     private var chosen: [Food] { Catalog.foods.filter { picked.contains($0.name) } }
     private var custom: (name: String, protein: Int)? {
         let name = customName.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty, let g = Int(customGrams), g > 0 else { return nil }
-        return (name, g)
+        guard !name.isEmpty else { return nil }
+        // Protein is optional: many people just write down what they ate.
+        return (name, max(0, Int(customGrams.trimmingCharacters(in: .whitespaces)) ?? 0))
     }
     private var total: Int { chosen.reduce(0) { $0 + $1.protein } + (custom?.protein ?? 0) }
     private var count: Int { chosen.count + (custom == nil ? 0 : 1) }
@@ -42,6 +43,16 @@ struct LogFoodView: View {
                         .font(.footnote)
                         .foregroundStyle(Palette.warmInk)
                         .listRowBackground(Palette.warmSoft)
+                }
+                Section {
+                    TextField("e.g. Oatmeal with yogurt and berries", text: $customName, axis: .vertical)
+                        .lineLimit(1...4)
+                        .accessibilityIdentifier("food-text")
+                    TextField("Protein in grams, if you know it", text: $customGrams).keyboardType(.numberPad)
+                } header: {
+                    Text("What did you eat?")
+                } footer: {
+                    Text("Write it in your own words. Or pick foods below to count protein.")
                 }
                 Section {
                     ForEach(list) { f in
@@ -64,10 +75,6 @@ struct LogFoodView: View {
                         }
                         .accessibilityLabel(on ? Text("Remove \(f.displayName), \(f.protein) grams protein") : Text("Add \(f.displayName), \(f.protein) grams protein"))
                     }
-                }
-                Section("Something else") {
-                    TextField("Food", text: $customName)
-                    TextField("Protein in grams", text: $customGrams).keyboardType(.numberPad)
                 }
             }
             .searchable(text: $query, prompt: "Search foods")

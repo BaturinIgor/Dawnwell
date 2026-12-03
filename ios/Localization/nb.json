@@ -599,5 +599,10 @@
   "one": "%lld dag markert som tatt. Endre den hvis det var annerledes.",
   "other": "%lld dager markert som tatt. Endre dagene som var annerledes."
  },
- "Later": "Senere"
+ "Later": "Senere",
+ "Add a meal": "Legg til måltid",
+ "Protein in grams, if you know it": "Protein i gram, hvis du vet det",
+ "What did you eat?": "Hva spiste du?",
+ "Write it in your own words. Or pick foods below to count protein.": "Skriv det med egne ord. Eller velg matvarer nedenfor for å telle protein.",
+ "e.g. Oatmeal with yogurt and berries": "f.eks. Havregryn med yoghurt og bær"
 }

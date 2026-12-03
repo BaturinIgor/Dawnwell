@@ -171,9 +171,33 @@ struct TodayView: View {
                     .accessibilityLabel("Add \(f.shortName), \(f.protein) grams protein")
                 }
             }
-            Button("Search all foods") { showFood = true }.buttonStyle(FilledButtonStyle(kind: .secondary))
+            if !foods.isEmpty { mealList }
+            Button("Add a meal") { showFood = true }.buttonStyle(FilledButtonStyle(kind: .secondary))
         }
         .card()
+    }
+
+    /// What was eaten today, in the order it was logged. Meals written in words show here too.
+    private var mealList: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(foods, id: \.entryID) { f in
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(Loc.text(f.name)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(f.meal.label).font(.caption).foregroundStyle(Palette.muted)
+                    }
+                    Spacer()
+                    if f.protein > 0 {
+                        Text("\(f.protein) g").font(.subheadline.weight(.heavy)).foregroundStyle(Palette.warmDark)
+                    }
+                    Button { repo.deleteFood(f) } label: {
+                        Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.muted).frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(Text("Remove \(Loc.text(f.name))"))
+                }
+            }
+        }
     }
 
     private var noiseCard: some View {

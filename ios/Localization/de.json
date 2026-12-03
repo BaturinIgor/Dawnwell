@@ -599,5 +599,10 @@
   "one": "%lld Tag als genommen markiert. Ändern Sie ihn, falls es anders war.",
   "other": "%lld Tage als genommen markiert. Ändern Sie jeden Tag, der anders war."
  },
- "Later": "Später"
+ "Later": "Später",
+ "Add a meal": "Mahlzeit eintragen",
+ "Protein in grams, if you know it": "Eiweiß in Gramm, falls bekannt",
+ "What did you eat?": "Was haben Sie gegessen?",
+ "Write it in your own words. Or pick foods below to count protein.": "Schreiben Sie es in Ihren eigenen Worten. Oder wählen Sie unten Lebensmittel, um Eiweiß zu zählen.",
+ "e.g. Oatmeal with yogurt and berries": "z. B. Haferflocken mit Joghurt und Beeren"
 }
