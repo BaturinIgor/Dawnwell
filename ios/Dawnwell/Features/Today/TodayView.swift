@@ -92,6 +92,10 @@ struct TodayView: View {
                         repo.updateDay(key) { $0.strength = max(0, $0.strength + delta) }
                         if delta > 0 { Analytics.send(.entryAdded, ["section": "strength"]) }
                     }
+                    BowelCard(count: today?.bowel, daysSince: Bowel.daysSince(days.filter { ($0.bowel ?? 0) > 0 && $0.day < key }.map(\.day).max())) { n in
+                        repo.setBowel(n, day: key)
+                        Analytics.send(.entryAdded, ["section": "bowel"])
+                    }
                 }
                 noiseCard
                 symptomsCard
@@ -478,6 +482,64 @@ struct WeekStrip: View {
     private func accessibility(_ d: Date, taken: Bool) -> Text {
         let date = d.formatted(date: .complete, time: .omitted)
         return taken ? Text("\(date), tablet taken") : Text("\(date), tablet not logged")
+    }
+}
+
+/// Bowel movements today, with the days since the last one when it has been a while.
+struct BowelCard: View {
+    let count: Int?
+    /// Days since the last day before today with a movement logged.
+    let daysSince: Int?
+    let set: (Int?) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Bowel movements").font(.subheadline.weight(.bold)).foregroundStyle(Palette.inkSoft)
+                Spacer()
+                Text(count.map { "\($0)" } ?? "–").font(.system(size: 26, weight: .heavy)).foregroundStyle(Palette.ink)
+                    .accessibilityHidden(true)
+            }
+            HStack(spacing: 8) {
+                Button { set(0) } label: {
+                    Text("None today").font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(count == 0 ? Palette.accentDark : Palette.ink)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(count == 0 ? Palette.accentSoft : Palette.neutralSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(count == 0 ? .isSelected : [])
+                Button { set(max(0, (count ?? 0) - 1)) } label: {
+                    Image(systemName: "minus").font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
+                        .frame(width: 56, height: 44)
+                        .background(Palette.neutralSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled((count ?? 0) == 0)
+                .accessibilityLabel("One fewer")
+                Button { set((count ?? 0) + 1) } label: {
+                    Image(systemName: "plus").font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
+                        .frame(width: 56, height: 44)
+                        .background(Palette.neutralSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("One more")
+                .accessibilityIdentifier("bowel-plus")
+            }
+            if (count ?? 0) == 0, let d = daysSince, d >= Bowel.noteAfter {
+                let days = d
+                Text("\(days) days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.")
+                    .font(.footnote).foregroundStyle(Palette.warmInk)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if count == nil, let d = daysSince, d >= 1 {
+                let days = d
+                Text("Last one \(days) days ago.").font(.footnote).foregroundStyle(Palette.muted)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+        .accessibilityElement(children: .contain)
     }
 }
 

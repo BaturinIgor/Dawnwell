@@ -41,9 +41,12 @@ enum Plus {
     /// What Plus adds, shown on the paywall: the everyday things first, the visit things after.
     static var benefits: [String] { [
         String(localized: "Your week at a glance: tablet, protein, water and symptoms, next to the week before"),
+        String(localized: "Your weight trend: weekly pace and a 7-day average"),
+        String(localized: "Body measurements and private progress photos"),
+        String(localized: "Your own reminders: water, protein, vitamins, weigh-ins"),
         String(localized: "Symptoms around each dose change, with days on every dose"),
         String(localized: "Insights: which foods and habits line up with your symptoms"),
-        String(localized: "A clean PDF report for 90 days or since your last visit"),
+        String(localized: "A PDF report with charts for 90 days or since your last visit"),
         String(localized: "A reminder on the day of your next dose step"),
         String(localized: "Export everything to a spreadsheet (CSV)"),
     ] }
@@ -60,6 +63,7 @@ enum Plus {
         case insights, weekSummary = "week_summary", doseHistory = "dose_history", reportPDF = "report_pdf"
         case report90 = "report_90", csvExport = "csv_export", design
         case doseStep = "dose_step", reportCustom = "report_custom"
+        case weightTrend = "weight_trend", body, reminders
         /// Offered unasked: right after onboarding, and once on day 3–5 (see `SoftOffer`).
         case weekWidget = "week_widget", afterOnboarding = "after_onboarding", earlyDays = "early_days"
 

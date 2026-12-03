@@ -30,6 +30,20 @@
 			<string>%lld 天的紀錄</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>距上次已有%lld天。多喝水、多吃膳食纖維、多走動通常有幫助。如果持續或疼痛，請聯絡你的醫療團隊。</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -184,6 +198,20 @@
 			<string>大約還能吃 %lld 天</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>上一次是%lld天前。</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -224,6 +252,20 @@
 			<string>lld</string>
 			<key>other</key>
 			<string>%lld 天</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>最多可設定%lld個提醒。</string>
 		</dict>
 	</dict>
 </dict>

@@ -55,6 +55,22 @@ struct SymptomDetailView: View {
                         .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Palette.fieldBorder, lineWidth: 1.5))
 
+                    if !SymptomTips.tips(for: kind).isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label("What often helps", systemImage: "lightbulb").font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+                            ForEach(SymptomTips.tips(for: kind), id: \.self) { tip in
+                                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                    Text(verbatim: "•").foregroundStyle(Palette.accentText)
+                                    Text(tip).font(.subheadline).foregroundStyle(Palette.inkSoft).fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            Text(SymptomTips.whenToCall).font(.footnote).foregroundStyle(Palette.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.top, 4)
+                        }
+                        .card(Palette.sand)
+                    }
+
                     if severity >= 4 {
                         Text("Severe or lasting symptoms, or strong stomach pain, are a reason to contact your clinician today.")
                             .font(.footnote)

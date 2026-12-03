@@ -129,7 +129,8 @@ struct ReportView: View {
             .sheet(item: $paywall) { PaywallView(source: $0) }
             .task(id: summary.text + String(store.isPlus)) {
                 await store.refresh()
-                pdfURL = store.isPlus ? try? ReportPDF.file(summary) : nil
+                let snap = HealthImport.adding(health.entries, to: Repository(context: context).snapshot())
+                pdfURL = store.isPlus ? try? ReportPDF.file(summary, charts: ReportCharts.make(from: snap, span: summary.span)) : nil
             }
         }
     }

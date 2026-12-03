@@ -57,3 +57,57 @@ enum LearnContent {
         stages.first { day <= $0.upTo } ?? stages[stages.count - 1]
     }
 }
+
+
+/// Everyday things that often ease common GLP-1 side effects, from general patient guidance.
+/// Never about the dose: changing it is the prescriber's call.
+enum SymptomTips {
+    static func tips(for kind: SymptomKind) -> [String] {
+        switch kind {
+        case .nausea: return [
+            String(localized: "Eat smaller meals, slowly, and stop when you feel full."),
+            String(localized: "Choose plain foods; skip fatty, fried or very sweet ones for now."),
+            String(localized: "Sip water through the day rather than a lot at once."),
+        ]
+        case .constipation: return [
+            String(localized: "Drink more water and add fiber a little at a time."),
+            String(localized: "A short walk after meals helps the gut move."),
+            String(localized: "Ask your pharmacist before taking a laxative."),
+        ]
+        case .heartburn: return [
+            String(localized: "Don't lie down for 2–3 hours after eating."),
+            String(localized: "Smaller meals and less fat, coffee and alcohol often help."),
+        ]
+        case .fatigue: return [
+            String(localized: "Eating less can leave you low on energy: get your protein and fluids in."),
+            String(localized: "Regular meals and enough sleep make a difference."),
+        ]
+        case .noAppetite: return [
+            String(localized: "Start each meal with protein, even if it's a small portion."),
+            String(localized: "Several small meals are easier than three big ones."),
+        ]
+        case .diarrhea: return [
+            String(localized: "Drink extra fluids; an oral rehydration drink replaces salts."),
+            String(localized: "Plain foods like rice, bananas and toast are gentle for a day or two."),
+        ]
+        case .vomiting: return [
+            String(localized: "Take small sips of water often, then plain foods when you can."),
+            String(localized: "If you can't keep fluids down, contact your care team today."),
+        ]
+        case .bloating: return [
+            String(localized: "Eat slowly and skip fizzy drinks."),
+            String(localized: "Smaller meals and a short walk often ease it."),
+        ]
+        case .headache: return [
+            String(localized: "Drink enough water and don't skip meals."),
+            String(localized: "Note when it happens; it helps your care team."),
+        ]
+        case .good: return []
+        }
+    }
+
+    /// Shown with every symptom: the warning signs the labels list.
+    static var whenToCall: String {
+        String(localized: "Contact your care team right away for strong stomach pain that doesn't go away, pain that spreads to your back, being unable to keep fluids down, or signs of dehydration.")
+    }
+}

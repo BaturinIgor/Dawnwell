@@ -256,4 +256,63 @@ final class ScenarioUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Last 60 days"].waitForExistence(timeout: 5), "default custom period")
         snap("12-report-since")
     }
+
+    /// 1.3 screens on demo data with Plus: bowel movements, symptom tips, weight pace, body, own reminders, Health.
+    func testScreensOf13() {
+        let app = XCUIApplication()
+        func open(_ args: [String]) {
+            app.terminate()
+            app.launchArguments = ["-demo", "-design", "-design-plus"] + args + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+        }
+        func scrollTo(_ e: XCUIElement) {
+            for _ in 0..<12 where !(e.exists && e.isHittable) { app.swipeUp() }
+        }
+
+        open([])
+        let bowel = app.buttons["bowel-plus"]
+        scrollTo(bowel)
+        XCTAssertTrue(bowel.exists, "bowel card on Today")
+        bowel.tap()
+        snap("13-today-bowel")
+
+        open(["-design-screen", "symptom"])
+        let tips = app.staticTexts["What often helps"]
+        scrollTo(tips)
+        XCTAssertTrue(tips.exists)
+        snap("14-symptom-tips")
+
+        open(["-design-tab", "1"])
+        let pace = app.staticTexts["per week, last 4 weeks"]
+        scrollTo(pace)
+        XCTAssertTrue(pace.exists, "weight pace for Plus")
+        snap("15-progress-trend")
+        let add = app.buttons["body-add"]
+        scrollTo(add)
+        add.tap()
+        let waist = app.textFields["measure-waist"]
+        XCTAssertTrue(waist.waitForExistence(timeout: 5))
+        waist.tap()
+        waist.typeText("96")
+        snap("16-measurements")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Waist"].waitForExistence(timeout: 5))
+        snap("17-progress-body")
+
+        open(["-design-screen", "medication"])
+        let reminders = app.buttons["custom-reminders"]
+        scrollTo(reminders)
+        reminders.tap()
+        let water = app.buttons["reminder-add-water"]
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        water.tap()
+        allowAlerts()
+        snap("18-own-reminders")
+
+        open(["-design-screen", "data"])
+        let health = app.switches["health-write"]
+        scrollTo(health)
+        XCTAssertTrue(health.exists)
+        snap("19-data-health")
+    }
 }

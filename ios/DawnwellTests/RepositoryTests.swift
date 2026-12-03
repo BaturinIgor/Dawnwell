@@ -81,7 +81,7 @@ final class RepositoryTests: XCTestCase {
     func testDataSurvivesReopeningTheStore() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("dw-\(UUID().uuidString).store")
         defer { try? FileManager.default.removeItem(at: url) }
-        let schema = Schema(versionedSchema: SchemaV1.self)
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         do {
             let c = try ModelContainer(for: schema, migrationPlan: DawnwellMigrationPlan.self,
                                        configurations: [ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)])

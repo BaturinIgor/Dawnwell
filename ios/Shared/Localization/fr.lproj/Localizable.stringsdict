@@ -38,6 +38,24 @@
 			<string>%lld jours de suivi</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>Aucune depuis %lld jours. L’eau, les fibres et la marche aident souvent. Si cela dure ou fait mal, contactez votre équipe soignante.</string>
+			<key>one</key>
+			<string>Aucune depuis %lld jour. L’eau, les fibres et la marche aident souvent. Si cela dure ou fait mal, contactez votre équipe soignante.</string>
+			<key>other</key>
+			<string>Aucune depuis %lld jours. L’eau, les fibres et la marche aident souvent. Si cela dure ou fait mal, contactez votre équipe soignante.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -236,6 +254,24 @@
 			<string>Environ %lld jours restants</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>Dernière il y a %lld jours.</string>
+			<key>one</key>
+			<string>Dernière il y a %lld jour.</string>
+			<key>other</key>
+			<string>Dernière il y a %lld jours.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -288,6 +324,24 @@
 			<string>%lld jour</string>
 			<key>other</key>
 			<string>%lld jours</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>Vous pouvez avoir jusqu’à %lld rappels.</string>
+			<key>one</key>
+			<string>Vous pouvez avoir jusqu’à %lld rappel.</string>
+			<key>other</key>
+			<string>Vous pouvez avoir jusqu’à %lld rappels.</string>
 		</dict>
 	</dict>
 </dict>

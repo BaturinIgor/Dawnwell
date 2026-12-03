@@ -42,6 +42,26 @@
 			<string>%lld дня записей</string>
 		</dict>
 	</dict>
+	<key>%lld days since the last one. Water, fiber and a walk often help. If it lasts or hurts, contact your care team.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld дня без стула. Обычно помогают вода, клетчатка и прогулка. Если это затянулось или болит, свяжитесь с врачом.</string>
+			<key>many</key>
+			<string>%lld дней без стула. Обычно помогают вода, клетчатка и прогулка. Если это затянулось или болит, свяжитесь с врачом.</string>
+			<key>one</key>
+			<string>%lld день без стула. Обычно помогают вода, клетчатка и прогулка. Если это затянулось или болит, свяжитесь с врачом.</string>
+			<key>other</key>
+			<string>%lld дня без стула. Обычно помогают вода, клетчатка и прогулка. Если это затянулось или болит, свяжитесь с врачом.</string>
+		</dict>
+	</dict>
 	<key>%lld days to fill in, up to yesterday.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -262,6 +282,26 @@
 			<string>Осталось примерно %lld дня</string>
 		</dict>
 	</dict>
+	<key>Last one %lld days ago.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Последний раз %lld дня назад.</string>
+			<key>many</key>
+			<string>Последний раз %lld дней назад.</string>
+			<key>one</key>
+			<string>Последний раз %lld день назад.</string>
+			<key>other</key>
+			<string>Последний раз %lld дня назад.</string>
+		</dict>
+	</dict>
 	<key>Marked %lld days as taken. Change any day that was different.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -320,6 +360,26 @@
 			<string>%lld день</string>
 			<key>other</key>
 			<string>%lld дня</string>
+		</dict>
+	</dict>
+	<key>You can have up to %lld reminders.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>Можно добавить до %lld напоминаний.</string>
+			<key>many</key>
+			<string>Можно добавить до %lld напоминаний.</string>
+			<key>one</key>
+			<string>Можно добавить до %lld напоминания.</string>
+			<key>other</key>
+			<string>Можно добавить до %lld напоминания.</string>
 		</dict>
 	</dict>
 </dict>

@@ -45,6 +45,7 @@ struct Repository {
         day.fiber = max(day.fiber, other.fiber)
         day.strength = max(day.strength, other.strength)
         if day.foodNoise == nil { day.foodNoise = other.foodNoise }
+        if let b = other.bowel { day.bowel = max(day.bowel ?? 0, b) }
         day.updatedAt = max(day.updatedAt, other.updatedAt)
     }
 

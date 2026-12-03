@@ -51,7 +51,8 @@ final class HealthWeight {
         let descriptor = HKSampleQueryDescriptor(
             predicates: [.quantitySample(type: bodyMass, predicate: predicate)],
             sortDescriptors: [SortDescriptor(\.startDate)])
-        let results = try await descriptor.result(for: store)
+        let mine = HKSource.default()
+        let results = try await descriptor.result(for: store).filter { $0.sourceRevision.source != mine }
         return results.map { HealthImport.Sample(kilograms: $0.quantity.doubleValue(for: .gramUnit(with: .kilo)), at: $0.startDate) }
     }
 }

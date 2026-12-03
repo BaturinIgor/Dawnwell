@@ -33,10 +33,20 @@ enum PastDays {
 
     /// The earliest day with anything in it: setup, a log, a weight or a dose. Nil for an empty store.
     static func firstDay(_ s: Snapshot, calendar: Calendar = .current) -> String? {
-        let all = [setupDay(s, calendar: calendar)].compactMap { $0 }
-            + s.days.filter { $0.takenAt != nil || $0.skipped || $0.water > 0 || $0.fiber > 0 || $0.strength > 0 || $0.foodNoise != nil }.map(\.day)
-            + s.foods.map(\.day) + s.symptoms.map(\.day) + s.weights.map(\.day) + s.doses.map(\.from)
+        var all: [String] = []
+        if let setup = setupDay(s, calendar: calendar) { all.append(setup) }
+        for d in s.days where hasEntry(d) { all.append(d.day) }
+        all += s.foods.map(\.day)
+        all += s.symptoms.map(\.day)
+        all += s.weights.map(\.day)
+        all += s.doses.map(\.from)
         return all.filter { DayKey.isValid($0) }.min()
+    }
+
+    /// A day row with something logged in it; an empty row left by opening a day does not count.
+    static func hasEntry(_ d: Snapshot.DayData) -> Bool {
+        if d.takenAt != nil || d.skipped || d.foodNoise != nil || (d.bowel ?? 0) > 0 { return true }
+        return d.water > 0 || d.fiber > 0 || d.strength > 0
     }
 
     /// Every day from `start` through `end`, oldest first. Empty when the range is backwards or malformed.

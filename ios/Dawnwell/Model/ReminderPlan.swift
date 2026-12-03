@@ -14,7 +14,7 @@ import Foundation
 /// Wording only repeats what the user set from their label. It never suggests a dose.
 struct ReminderPlan: Equatable {
     struct Item: Equatable {
-        enum Kind: String { case tablet, waitOver, protein, refill, weekly, checkIn, doseStep }
+        enum Kind: String { case tablet, waitOver, protein, refill, weekly, checkIn, doseStep, custom }
         let kind: Kind
         let id: String
         let at: Date
@@ -41,6 +41,8 @@ struct ReminderPlan: Equatable {
         /// The planned dose step (Plus): its day key and the dose the prescriber gave, as the user typed it.
         var doseStepDay: String? = nil
         var doseStepLabel: String = ""
+        /// The user's own reminders (Plus). Empty without Plus.
+        var custom: [CustomReminder] = []
     }
 
     /// Days ahead to schedule. iOS keeps at most 64 pending requests; this stays well under.
@@ -75,6 +77,11 @@ struct ReminderPlan: Equatable {
             if i.remindWeekly, calendar.component(.weekday, from: day) == weeklyWeekday, let t = at(offset, weeklyHour, 0), t > now {
                 items.append(Item(kind: .weekly, id: "weekly-\(key)", at: t, title: String(localized: "Your week in Dawnwell"),
                                   body: String(localized: "See how your tablet, protein and symptoms went this week.")))
+            }
+            for c in i.custom.prefix(CustomReminder.maxCount) where c.on {
+                if let w = c.weekday, calendar.component(.weekday, from: day) != w { continue }
+                guard let t = at(offset, c.hour, c.minute), t > now else { continue }
+                items.append(Item(kind: .custom, id: "custom-\(c.id.uuidString)-\(key)", at: t, title: c.title, body: c.body))
             }
             if i.remindProtein, let t = at(offset, proteinHour, 0), t > now, !(offset == 0 && i.proteinToday >= i.proteinTarget) {
                 let body = offset == 0 && i.proteinToday > 0

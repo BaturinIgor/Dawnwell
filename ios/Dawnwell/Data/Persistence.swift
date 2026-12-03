@@ -17,7 +17,7 @@ enum Persistence {
 
     /// Opens the store. Throws instead of ever deleting or recreating a store it can't open.
     static func makeContainer(inMemory: Bool = false, cloud: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV1.self)
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let config = ModelConfiguration(
             "Dawnwell",
             schema: schema,

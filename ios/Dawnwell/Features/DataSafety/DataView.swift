@@ -15,6 +15,7 @@ struct DataView: View {
     @State private var message: String?
     @State private var cloudAccount: CloudStatus.Account = .unknown
     @State private var shareUsage = Analytics.isUserEnabled()
+    @State private var healthWrite = HealthWriter.isEnabled
     @State private var plus = PlusStore.shared
     @State private var csvFiles: [URL] = []
     @State private var paywall: Plus.Source?
@@ -94,6 +95,30 @@ struct DataView: View {
                     }
                 }
                 .card()
+
+                if HealthWeight.isAvailable {
+                    Toggle(isOn: Binding(get: { healthWrite }, set: { on in
+                        if on {
+                            Task {
+                                healthWrite = await HealthWriter.turnOn(repo: Repository(context: context))
+                                if !healthWrite { message = String(localized: "Apple Health didn't allow writing. You can allow it in Settings › Health › Data Access.") }
+                                else { Analytics.send(.featureUsed, ["feature": "health_write"]) }
+                            }
+                        } else {
+                            HealthWriter.turnOff()
+                            healthWrite = false
+                        }
+                    })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Send to Apple Health").font(.system(size: 17, weight: .heavy))
+                            Text("Your weight, water and protein from Dawnwell, once a day each, updated when you leave the app.")
+                                .font(.footnote).foregroundStyle(Palette.muted)
+                        }
+                    }
+                    .tint(Palette.accent)
+                    .accessibilityIdentifier("health-write")
+                    .card()
+                }
 
                 if Analytics.isAvailable {
                     Toggle(isOn: Binding(get: { shareUsage }, set: { shareUsage = $0; Analytics.setEnabled($0) })) {

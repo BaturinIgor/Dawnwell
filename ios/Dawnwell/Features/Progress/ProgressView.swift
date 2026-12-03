@@ -34,6 +34,7 @@ struct ProgressScreen: View {
                     Text("Progress").font(.system(size: 28, weight: .heavy)).foregroundStyle(Palette.ink)
                     weekCard(week).id("week")
                     weightCard(stats)
+                    BodyCard(paywall: $paywall).id("body")
                     proteinCard(stats).id("protein")
                     doseCard(doses).id("doses")
                     insightsCard(insights).id("insights")
@@ -295,6 +296,7 @@ struct ProgressScreen: View {
                     .font(.footnote).foregroundStyle(Palette.muted)
             } else {
                 weightChart(s)
+                trendRow(s)
             }
             HStack {
                 let unitName = s.unit.rawValue
@@ -337,8 +339,39 @@ struct ProgressScreen: View {
         .card()
     }
 
+    /// Plus: pace per week over the last four weeks, the 7-day average and the lowest weight.
+    @ViewBuilder
+    private func trendRow(_ s: ProgressStats) -> some View {
+        let t = WeightTrend.make(weights: s.weights, goal: s.goalWeight)
+        if s.weights.count >= 2 {
+            PlusPreview(isPlus: store.isPlus, unlock: "See your pace with Plus", action: { paywall = .weightTrend }) {
+                HStack(spacing: 8) {
+                    trendStat(t.perWeek.map { "\($0 > 0 ? "+" : $0 < 0 ? "−" : "")\(VisitSummary.num(abs($0))) \(s.unit.rawValue)" } ?? "–",
+                              Text("per week, last 4 weeks"))
+                    trendStat(t.points.last.map { "\(VisitSummary.num($0.average)) \(s.unit.rawValue)" } ?? "–", Text("7-day average"))
+                    trendStat(t.lowest.map { "\(VisitSummary.num($0)) \(s.unit.rawValue)" } ?? "–", Text("Lowest"))
+                }
+            }
+            .accessibilityIdentifier("plus-trend")
+        }
+    }
+
+    private func trendStat(_ value: String, _ label: Text) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: value).font(.system(size: 17, weight: .heavy)).foregroundStyle(Palette.ink)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            label.font(.caption).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
+        .background(Palette.neutralSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
     private func weightChart(_ s: ProgressStats) -> some View {
-        let points = Array(s.weights.suffix(12))
+        // Plus sees up to 12 weeks with the 7-day average; free shows the last 12 entries.
+        let trend = WeightTrend.make(weights: s.weights, goal: s.goalWeight)
+        let averages = store.isPlus ? Array(trend.points.suffix(84)) : []
+        let points = store.isPlus ? Array(s.weights.suffix(84)) : Array(s.weights.suffix(12))
         let values = points.map(\.value) + (s.goalWeight.map { [$0] } ?? [])
         let low = (values.min() ?? 0) - 1, high = (values.max() ?? 0) + 1
         return Chart {
@@ -347,8 +380,15 @@ struct ProgressScreen: View {
                     .foregroundStyle(Palette.accent.opacity(0.5))
                     .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 6]))
             }
+            ForEach(averages, id: \.day) { p in
+                LineMark(x: .value("Day", DayKey.date(p.day) ?? Date()), y: .value("Average", p.average),
+                         series: .value("Line", "average"))
+                    .foregroundStyle(Palette.warmMark)
+                    .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, dash: [5, 4]))
+            }
             ForEach(points, id: \.day) { p in
-                LineMark(x: .value("Day", DayKey.date(p.day) ?? Date()), y: .value("Weight", p.value))
+                LineMark(x: .value("Day", DayKey.date(p.day) ?? Date()), y: .value("Weight", p.value),
+                         series: .value("Line", "weight"))
                     .foregroundStyle(Palette.accent)
                     .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
                 PointMark(x: .value("Day", DayKey.date(p.day) ?? Date()), y: .value("Weight", p.value))

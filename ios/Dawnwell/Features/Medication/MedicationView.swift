@@ -20,6 +20,7 @@ struct MedicationView: View {
     @State private var stepDate = Calendar.current.date(byAdding: .day, value: 28, to: Date()) ?? Date()
     @State private var stepDose = ""
     @State private var showPastDays = false
+    @State private var showCustom = false
 
     private var repo: Repository { Repository(context: context) }
 
@@ -46,6 +47,20 @@ struct MedicationView: View {
                     labelRules(p)
                     tablets(p)
                     reminders(p)
+                    Button { if store.isPlus { showCustom = true } else { paywall = .reminders } } label: {
+                        HStack {
+                            let count = CustomReminder.load().filter(\.on).count
+                            Group {
+                                if store.isPlus { labelled("Your reminders", count == 0 ? "Water, protein, vitamins, weigh-ins" : "\(count) on") }
+                                else { labelled("Your reminders · Plus", "Water, protein, vitamins, weigh-ins") }
+                            }
+                            Spacer()
+                            Image(systemName: store.isPlus ? "chevron.right" : "lock.fill").foregroundStyle(Palette.muted)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("custom-reminders")
                     doseHistory
                     Button { showPastDays = true } label: {
                         HStack {
@@ -118,6 +133,7 @@ struct MedicationView: View {
         .background(Palette.bg)
         .sheet(item: $paywall) { PaywallView(source: $0) }
         .sheet(isPresented: $showPastDays) { PastDaysView(source: "medication") }
+        .sheet(isPresented: $showCustom) { CustomRemindersView() }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
     }

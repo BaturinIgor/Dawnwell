@@ -257,6 +257,10 @@ struct PastDaysView: View {
                             if delta > 0 { Analytics.send(.entryAdded, ["section": "water", "from": "past"]) }
                         }
                     }
+                    BowelCard(count: dayLogs.first { $0.day == current }?.bowel, daysSince: nil) { n in
+                        repo.setBowel(n, day: current)
+                        Analytics.send(.entryAdded, ["section": "bowel", "from": "past"])
+                    }
                     feelingsCard
                     mealsCard
                 }

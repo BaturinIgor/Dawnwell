@@ -12,7 +12,7 @@ import SwiftData
 enum CloudSchema {
     /// The same model SwiftData stores, as Core Data sees it.
     static func managedObjectModel() -> NSManagedObjectModel? {
-        NSManagedObjectModel.makeManagedObjectModel(for: SchemaV1.models)
+        NSManagedObjectModel.makeManagedObjectModel(for: CurrentSchema.models)
     }
 
     enum Problem: Error, Equatable { case unsupported(entity: String, attribute: String) }
