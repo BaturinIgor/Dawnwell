@@ -36,7 +36,7 @@ final class ReleaseReadinessTests: XCTestCase {
     }
 
     func testVersionIsSet() {
-        XCTAssertEqual(info["CFBundleShortVersionString"] as? String, "1.2.0")
+        XCTAssertEqual(info["CFBundleShortVersionString"] as? String, "1.3.0")
         XCTAssertNotNil(info["CFBundleVersion"])
     }
 }
