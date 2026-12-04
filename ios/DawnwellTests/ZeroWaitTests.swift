@@ -142,8 +142,7 @@ final class AnalyticsTests: XCTestCase {
     }
 
     func testPurchaseValue() {
-        XCTAssertEqual(Analytics.purchaseValue(price: Decimal(string: "4.99")!, trial: false), 4.99, accuracy: 0.0001)
-        XCTAssertEqual(Analytics.purchaseValue(price: Decimal(string: "4.99")!, trial: true), 0)
+        XCTAssertEqual(Analytics.purchaseValue(price: Decimal(string: "4.99")!), 4.99, accuracy: 0.0001)
     }
 
     /// Signal names are about steps in the app, never about what the user logged.

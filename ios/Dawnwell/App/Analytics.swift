@@ -50,7 +50,8 @@ enum Analytics {
     }
 
     private static var configured = false
-    /// Set once AppTransaction says this is an App Store install (or the -AnalyticsDebug flag is on).
+    /// Set once AppTransaction says this is an App Store or TestFlight install (or the -AnalyticsDebug flag is on).
+    /// TestFlight sends too, tagged build_type=testflight, so DevDash can filter it out.
     private static var isAppStore = false
 
     /// The `build_type` user property, so reports can keep only App Store installs.
@@ -74,9 +75,9 @@ enum Analytics {
         return environment == .production ? .appstore : .testflight
     }
 
-    /// GA4 `purchase` value: what is charged now. A free trial charges nothing yet.
-    nonisolated static func purchaseValue(price: Decimal, trial: Bool) -> Double {
-        trial ? 0 : NSDecimalNumber(decimal: price).doubleValue
+    /// GA4 `purchase` value: the full price. Sent only on a real charge; a free-trial start is `trial_started`.
+    nonisolated static func purchaseValue(price: Decimal) -> Double {
+        NSDecimalNumber(decimal: price).doubleValue
     }
 
     private static var configPath: String? { Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") }
@@ -110,7 +111,7 @@ enum Analytics {
             let environment = await appTransactionEnvironment()
             setBuildType(buildType(debugOrSimulator: isDebugOrSimulator, environment: environment))
             let forced = ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug")
-            guard forced || environment == .production else { return }
+            guard forced || environment == .production || environment == .sandbox else { return }
             isAppStore = true
             applyUserChoice()
         }
@@ -137,10 +138,10 @@ enum Analytics {
     }
 
     /// Standard GA4 `purchase` next to purchase_completed, so revenue reports work. Not sent on restore.
-    static func sendPurchase(_ product: Product, trial: Bool) {
+    static func sendPurchase(_ product: Product) {
         guard configured, isAppStore, isUserEnabled() else { return }
         FirebaseAnalytics.Analytics.logEvent(AnalyticsEventPurchase, parameters: [
-            AnalyticsParameterValue: purchaseValue(price: product.price, trial: trial),
+            AnalyticsParameterValue: purchaseValue(price: product.price),
             AnalyticsParameterCurrency: product.priceFormatStyle.currencyCode,
             AnalyticsParameterItems: [[AnalyticsParameterItemID: product.id, AnalyticsParameterItemName: product.id]],
         ])
@@ -154,7 +155,7 @@ enum Analytics {
         FirebaseAnalytics.Analytics.setUserProperty(type.rawValue, forName: "build_type")
     }
 
-    /// Only an install from the App Store sends: TestFlight and Xcode builds stay out of the numbers.
+    /// App Store and TestFlight installs send (build_type tells them apart); Xcode builds stay out.
     /// If the App Store can't be asked (offline on the very first launch), this is nil and nothing is sent that launch.
     private static func appTransactionEnvironment() async -> AppStore.Environment? {
         guard let result = try? await AppTransaction.shared else { return nil }

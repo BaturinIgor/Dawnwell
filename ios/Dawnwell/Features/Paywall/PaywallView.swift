@@ -58,8 +58,9 @@ struct PaywallView: View {
                         Task {
                             if await store.buy(p) {
                                 Analytics.send(.purchaseCompleted, ["plan": "\(plan)", "source": source.rawValue])
-                                Analytics.sendPurchase(p, trial: withTrial)
-                                if withTrial { Analytics.send(.trialStarted, ["plan": "\(plan)", "source": source.rawValue]) }
+                                // A free trial charges nothing yet: trial_started, not purchase.
+                                if withTrial { Analytics.send(.trialStarted, ["plan": "\(plan)", "source": source.rawValue, "product_id": p.id]) }
+                                else { Analytics.sendPurchase(p) }
                                 dismiss()
                             }
                             busy = false
