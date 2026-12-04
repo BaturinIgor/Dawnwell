@@ -45,11 +45,39 @@ enum Analytics {
         case pastDaysAllTaken = "past_days_all_taken"
         /// It was closed from the day-by-day step. Never which days or what was entered.
         case pastDaysFinished = "past_days_finished"
+        /// "Write to us" opened the mail app ("channel": mailto). Never what was written.
+        case feedbackSent = "feedback_sent"
     }
 
     private static var configured = false
-    /// Set once AppTransaction says this is an App Store install.
+    /// Set once AppTransaction says this is an App Store install (or the -AnalyticsDebug flag is on).
     private static var isAppStore = false
+
+    /// The `build_type` user property, so reports can keep only App Store installs.
+    enum BuildType: String {
+        case debug, testflight, appstore
+    }
+
+    nonisolated static var isDebugOrSimulator: Bool {
+        #if DEBUG || targetEnvironment(simulator)
+        return true
+        #else
+        return false
+        #endif
+    }
+
+    /// Debug builds and the simulator are `debug`; a sandbox install (TestFlight, Xcode) is `testflight`;
+    /// a production App Store install is `appstore`. `environment` is nil until AppTransaction answers.
+    nonisolated static func buildType(debugOrSimulator: Bool, environment: AppStore.Environment?) -> BuildType {
+        if debugOrSimulator { return .debug }
+        guard let environment else { return .appstore }
+        return environment == .production ? .appstore : .testflight
+    }
+
+    /// GA4 `purchase` value: what is charged now. A free trial charges nothing yet.
+    nonisolated static func purchaseValue(price: Decimal, trial: Bool) -> Double {
+        trial ? 0 : NSDecimalNumber(decimal: price).doubleValue
+    }
 
     private static var configPath: String? { Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") }
 
@@ -76,8 +104,13 @@ enum Analytics {
         // Collection is off in Info.plist (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false), but Firebase keeps the last
         // setAnalyticsCollectionEnabled across launches, so it starts off and is turned on only for an App Store install.
         FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(false)
+        // A provisional value before any event, refined once AppTransaction answers.
+        setBuildType(buildType(debugOrSimulator: isDebugOrSimulator, environment: nil))
         Task {
-            guard await isAppStoreInstall() else { return }
+            let environment = await appTransactionEnvironment()
+            setBuildType(buildType(debugOrSimulator: isDebugOrSimulator, environment: environment))
+            let forced = ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug")
+            guard forced || environment == .production else { return }
             isAppStore = true
             applyUserChoice()
         }
@@ -103,19 +136,30 @@ enum Analytics {
         FirebaseAnalytics.Analytics.logEvent(event.rawValue, parameters: parameters.isEmpty ? nil : parameters)
     }
 
+    /// Standard GA4 `purchase` next to purchase_completed, so revenue reports work. Not sent on restore.
+    static func sendPurchase(_ product: Product, trial: Bool) {
+        guard configured, isAppStore, isUserEnabled() else { return }
+        FirebaseAnalytics.Analytics.logEvent(AnalyticsEventPurchase, parameters: [
+            AnalyticsParameterValue: purchaseValue(price: product.price, trial: trial),
+            AnalyticsParameterCurrency: product.priceFormatStyle.currencyCode,
+            AnalyticsParameterItems: [[AnalyticsParameterItemID: product.id, AnalyticsParameterItemName: product.id]],
+        ])
+    }
+
     private static func applyUserChoice() {
-        let enabled = isUserEnabled()
-        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
-        if enabled { FirebaseAnalytics.Analytics.setUserProperty("appstore", forName: "build_type") }
+        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(isUserEnabled())
+    }
+
+    private static func setBuildType(_ type: BuildType) {
+        FirebaseAnalytics.Analytics.setUserProperty(type.rawValue, forName: "build_type")
     }
 
     /// Only an install from the App Store sends: TestFlight and Xcode builds stay out of the numbers.
-    /// If the App Store can't be asked (offline on the very first launch), nothing is sent that launch.
-    private static func isAppStoreInstall() async -> Bool {
-        if ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug") { return true }
-        guard let result = try? await AppTransaction.shared else { return false }
+    /// If the App Store can't be asked (offline on the very first launch), this is nil and nothing is sent that launch.
+    private static func appTransactionEnvironment() async -> AppStore.Environment? {
+        guard let result = try? await AppTransaction.shared else { return nil }
         switch result {
-        case .verified(let t), .unverified(let t, _): return t.environment == .production
+        case .verified(let t), .unverified(let t, _): return t.environment
         }
     }
 }

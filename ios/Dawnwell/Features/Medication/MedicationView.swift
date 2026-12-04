@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MedicationView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.openURL) private var openURL
     @Query(sort: \Profile.createdAt) private var profiles: [Profile]
     @Query(sort: [SortDescriptor(\DoseChange.from, order: .reverse), SortDescriptor(\DoseChange.at, order: .reverse)]) private var history: [DoseChange]
 
@@ -83,7 +84,11 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     if let mail = supportMail {
-                        Link(destination: mail) {
+                        Button {
+                            openURL(mail) { opened in
+                                if opened { Analytics.send(.feedbackSent, ["channel": "mailto"]) }
+                            }
+                        } label: {
                             HStack {
                                 labelled("Write to us", "\(Support.email)")
                                 Spacer()
