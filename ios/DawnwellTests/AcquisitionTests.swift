@@ -24,7 +24,7 @@ final class AcquisitionTests: XCTestCase {
     /// Analytics values are stable ids, never translated text.
     func testSourceIdsAreStableAndUnique() {
         let ids = Acquisition.Source.allCases.map(\.rawValue)
-        XCTAssertEqual(ids, ["app_store", "youtube", "tiktok", "instagram", "reddit", "facebook", "friend", "clinician", "other"])
+        XCTAssertEqual(ids, ["app_store", "youtube", "tiktok", "instagram", "threads", "bluesky", "reddit", "facebook", "friend", "clinician", "other"])
         XCTAssertEqual(Set(ids).count, ids.count)
     }
 }

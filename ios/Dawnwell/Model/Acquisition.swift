@@ -11,7 +11,7 @@ enum Acquisition {
     static let delayDays = 1
 
     enum Source: String, CaseIterable, Identifiable {
-        case appStore = "app_store", youtube, tiktok, instagram, reddit, facebook, friend, clinician, other
+        case appStore = "app_store", youtube, tiktok, instagram, threads, bluesky, reddit, facebook, friend, clinician, other
         var id: String { rawValue }
 
         var label: String {
@@ -20,6 +20,8 @@ enum Acquisition {
             case .youtube: "YouTube"
             case .tiktok: "TikTok"
             case .instagram: "Instagram"
+            case .threads: "Threads"
+            case .bluesky: "Bluesky"
             case .reddit: "Reddit"
             case .facebook: "Facebook"
             case .friend: String(localized: "Friend or family")
