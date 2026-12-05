@@ -703,5 +703,11 @@
  "Charts": "Grafieken",
  "Protein, g a day": "Eiwit, g per dag",
  "Not enough weights logged in this period.": "Te weinig gewichten genoteerd in deze periode.",
- "Dashed line: your target, %lld g": "Stippellijn: je doel, %lld g"
+ "Dashed line: your target, %lld g": "Stippellijn: je doel, %lld g",
+ "Where did you hear about Dawnwell?": "Hoe heb je over Dawnwell gehoord?",
+ "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.": "Optioneel. Zo weet een eenmansteam waar het over de app kan vertellen. Alleen je antwoord wordt verstuurd, nooit iets wat je bijhoudt.",
+ "App Store search": "Zoeken in de App Store",
+ "Friend or family": "Vrienden of familie",
+ "Doctor or pharmacist": "Arts of apotheker",
+ "Somewhere else": "Ergens anders"
 }

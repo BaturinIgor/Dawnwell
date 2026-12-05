@@ -613,3 +613,9 @@
 "Protein, g a day" = "Protein, g a day";
 "Not enough weights logged in this period." = "Not enough weights logged in this period.";
 "Dashed line: your target, %lld g" = "Dashed line: your target, %lld g";
+"Where did you hear about Dawnwell?" = "Where did you hear about Dawnwell?";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.";
+"App Store search" = "App Store search";
+"Friend or family" = "Friend or family";
+"Doctor or pharmacist" = "Doctor or pharmacist";
+"Somewhere else" = "Somewhere else";

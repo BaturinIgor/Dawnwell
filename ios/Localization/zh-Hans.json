@@ -684,5 +684,11 @@
  "Charts": "图表",
  "Protein, g a day": "蛋白质，克/天",
  "Not enough weights logged in this period.": "这段时间记录的体重太少。",
- "Dashed line: your target, %lld g": "虚线：你的目标，%lld 克"
+ "Dashed line: your target, %lld g": "虚线：你的目标，%lld 克",
+ "Where did you hear about Dawnwell?": "你是从哪里知道 Dawnwell 的？",
+ "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.": "可选。这能帮助一个人的团队了解该在哪里介绍这款 App。只会发送你的回答，绝不会发送你记录的任何内容。",
+ "App Store search": "App Store 搜索",
+ "Friend or family": "朋友或家人",
+ "Doctor or pharmacist": "医生或药剂师",
+ "Somewhere else": "其他地方"
 }

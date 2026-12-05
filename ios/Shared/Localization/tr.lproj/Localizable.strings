@@ -613,3 +613,9 @@
 "Protein, g a day" = "Protein, günlük g";
 "Not enough weights logged in this period." = "Bu dönemde yeterli kilo kaydı yok.";
 "Dashed line: your target, %lld g" = "Kesikli çizgi: hedefiniz, %lld g";
+"Where did you hear about Dawnwell?" = "Dawnwell'i nereden duydun?";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "İsteğe bağlı. Tek kişilik ekibin uygulamayı nerede anlatacağını bilmesine yardım eder. Yalnızca yanıtın gönderilir, kaydettiğin hiçbir şey gönderilmez.";
+"App Store search" = "App Store araması";
+"Friend or family" = "Arkadaş veya aile";
+"Doctor or pharmacist" = "Doktor veya eczacı";
+"Somewhere else" = "Başka bir yer";

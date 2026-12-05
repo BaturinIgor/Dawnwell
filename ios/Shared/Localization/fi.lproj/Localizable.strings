@@ -613,3 +613,9 @@
 "Protein, g a day" = "Proteiini, g päivässä";
 "Not enough weights logged in this period." = "Tällä jaksolla on kirjattu liian vähän painoja.";
 "Dashed line: your target, %lld g" = "Katkoviiva: tavoitteesi, %lld g";
+"Where did you hear about Dawnwell?" = "Mistä kuulit Dawnwellistä?";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "Vapaaehtoinen. Se auttaa yhden hengen tiimiä tietämään, missä sovelluksesta kannattaa kertoa. Vain vastauksesi lähetetään, ei koskaan mitään kirjaamaasi.";
+"App Store search" = "Haku App Storesta";
+"Friend or family" = "Ystävät tai perhe";
+"Doctor or pharmacist" = "Lääkäri tai apteekki";
+"Somewhere else" = "Muualta";

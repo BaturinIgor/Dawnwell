@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import XCTest
 @testable import Dawnwell
@@ -126,6 +127,22 @@ final class AnalyticsTests: XCTestCase {
                   "feature_used", "tablet_skipped", "past_days_opened", "past_days_step", "past_days_all_taken", "past_days_finished"] {
             XCTAssertTrue(names.contains(n), n)
         }
+    }
+
+    func testFeedbackEventName() {
+        XCTAssertEqual(Analytics.Event.feedbackSent.rawValue, "feedback_sent")
+    }
+
+    func testBuildType() {
+        XCTAssertEqual(Analytics.buildType(debugOrSimulator: true, environment: .production), .debug)
+        XCTAssertEqual(Analytics.buildType(debugOrSimulator: false, environment: .sandbox), .testflight)
+        XCTAssertEqual(Analytics.buildType(debugOrSimulator: false, environment: .xcode), .testflight)
+        XCTAssertEqual(Analytics.buildType(debugOrSimulator: false, environment: .production), .appstore)
+        XCTAssertEqual(Analytics.buildType(debugOrSimulator: false, environment: nil), .appstore)
+    }
+
+    func testPurchaseValue() {
+        XCTAssertEqual(Analytics.purchaseValue(price: Decimal(string: "4.99")!), 4.99, accuracy: 0.0001)
     }
 
     /// Signal names are about steps in the app, never about what the user logged.
