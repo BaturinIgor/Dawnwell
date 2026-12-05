@@ -613,3 +613,9 @@
 "Protein, g a day" = "Protein, g per dag";
 "Not enough weights logged in this period." = "For få vekter registrert i perioden.";
 "Dashed line: your target, %lld g" = "Stiplet linje: målet ditt, %lld g";
+"Where did you hear about Dawnwell?" = "Hvor hørte du om Dawnwell?";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "Valgfritt. Det hjelper et enmannsteam å vite hvor appen bør omtales. Bare svaret ditt sendes, aldri noe du registrerer.";
+"App Store search" = "Søk i App Store";
+"Friend or family" = "Venner eller familie";
+"Doctor or pharmacist" = "Lege eller apotek";
+"Somewhere else" = "Et annet sted";

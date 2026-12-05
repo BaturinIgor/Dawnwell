@@ -47,6 +47,8 @@ enum Analytics {
         case pastDaysFinished = "past_days_finished"
         /// "Write to us" opened the mail app ("channel": mailto). Never what was written.
         case feedbackSent = "feedback_sent"
+        /// "Where did you hear about Dawnwell?" was answered ("source": one of Acquisition.Source). Also a user property.
+        case acquisitionSource = "acquisition_source"
     }
 
     private static var configured = false
@@ -135,6 +137,13 @@ enum Analytics {
     static func send(_ event: Event, _ parameters: [String: String] = [:]) {
         guard configured, isAppStore, isUserEnabled() else { return }
         FirebaseAnalytics.Analytics.logEvent(event.rawValue, parameters: parameters.isEmpty ? nil : parameters)
+    }
+
+    /// The answer to "Where did you hear about Dawnwell?": an event, and a user property so later events can be split by it.
+    static func sendAcquisition(_ source: Acquisition.Source) {
+        guard configured, isAppStore, isUserEnabled() else { return }
+        FirebaseAnalytics.Analytics.setUserProperty(source.rawValue, forName: "acquisition_source")
+        FirebaseAnalytics.Analytics.logEvent(Event.acquisitionSource.rawValue, parameters: ["source": source.rawValue])
     }
 
     /// Standard GA4 `purchase` next to purchase_completed, so revenue reports work. Not sent on restore.

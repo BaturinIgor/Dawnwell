@@ -613,3 +613,9 @@
 "Protein, g a day" = "蛋白質，克/天";
 "Not enough weights logged in this period." = "這段期間記錄的體重太少。";
 "Dashed line: your target, %lld g" = "虛線：你的目標，%lld 克";
+"Where did you hear about Dawnwell?" = "你是從哪裡知道 Dawnwell 的？";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "可選。這能幫助一人團隊了解該在哪裡介紹這款 App。只會傳送你的回答，絕不會傳送你記錄的任何內容。";
+"App Store search" = "App Store 搜尋";
+"Friend or family" = "朋友或家人";
+"Doctor or pharmacist" = "醫生或藥師";
+"Somewhere else" = "其他地方";

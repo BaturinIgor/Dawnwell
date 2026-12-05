@@ -684,5 +684,11 @@
  "Charts": "차트",
  "Protein, g a day": "단백질, 하루 g",
  "Not enough weights logged in this period.": "이 기간에 기록된 체중이 부족합니다.",
- "Dashed line: your target, %lld g": "점선: 목표 %lld g"
+ "Dashed line: your target, %lld g": "점선: 목표 %lld g",
+ "Where did you hear about Dawnwell?": "Dawnwell을 어디서 알게 되셨나요?",
+ "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.": "선택 사항입니다. 1인 개발자가 앱을 어디에 알려야 할지 아는 데 도움이 됩니다. 답변만 전송되며 기록한 내용은 절대 전송되지 않습니다.",
+ "App Store search": "App Store 검색",
+ "Friend or family": "친구 또는 가족",
+ "Doctor or pharmacist": "의사 또는 약사",
+ "Somewhere else": "기타"
 }

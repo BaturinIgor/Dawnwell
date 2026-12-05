@@ -16,6 +16,7 @@ struct TodayView: View {
     /// The start day of the 30 days the user already said "Got it" to.
     @AppStorage("birthControlNoteSeen") private var birthControlSeen = ""
     @AppStorage(PastDays.dismissedKey) private var pastDaysDismissed = false
+    @AppStorage(Acquisition.doneKey) private var acquisitionDone = false
     @Query private var weights: [WeightEntry]
     @State private var showPastDays = false
 
@@ -73,7 +74,11 @@ struct TodayView: View {
                        birthControlSeen != note.from {
                         birthControlCard(note)
                     }
-                    if offerPastDays { pastDaysCard }
+                    if offerPastDays {
+                        pastDaysCard
+                    } else if Acquisition.shouldAsk(onboarded: profile.onboarded, createdAt: profile.createdAt, done: acquisitionDone) {
+                        acquisitionCard
+                    }
                     proteinCard(target: profile.proteinTarget)
                     HStack(spacing: 12) {
                         MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
@@ -266,6 +271,31 @@ struct TodayView: View {
                     .buttonStyle(FilledButtonStyle())
                     .accessibilityIdentifier("past-days-today")
             }
+        }
+        .card()
+    }
+
+    /// One optional question, answered with a tap or skipped. Never asked again either way.
+    private var acquisitionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Where did you hear about Dawnwell?", systemImage: "megaphone")
+                .font(.system(size: 17, weight: .heavy))
+                .foregroundStyle(Palette.ink)
+            Text("Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            FlowLayout {
+                ForEach(Acquisition.Source.allCases) { source in
+                    ChipView(label: source.label, selected: false) {
+                        Analytics.sendAcquisition(source)
+                        withAnimation { acquisitionDone = true }
+                    }
+                    .accessibilityIdentifier("acquisition-\(source.rawValue)")
+                }
+            }
+            Button("Not now") { withAnimation { acquisitionDone = true } }
+                .buttonStyle(FilledButtonStyle(kind: .secondary))
         }
         .card()
     }

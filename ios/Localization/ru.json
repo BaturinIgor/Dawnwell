@@ -741,5 +741,11 @@
  "Charts": "Графики",
  "Protein, g a day": "Белок, г в день",
  "Not enough weights logged in this period.": "За этот период записано слишком мало взвешиваний.",
- "Dashed line: your target, %lld g": "Пунктир: ваша цель, %lld г"
+ "Dashed line: your target, %lld g": "Пунктир: ваша цель, %lld г",
+ "Where did you hear about Dawnwell?": "Откуда вы узнали о Dawnwell?",
+ "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.": "Необязательно. Это помогает команде из одного человека понять, где рассказывать о приложении. Отправляется только ваш ответ, никогда то, что вы записываете.",
+ "App Store search": "Поиск в App Store",
+ "Friend or family": "Друзья или семья",
+ "Doctor or pharmacist": "Врач или фармацевт",
+ "Somewhere else": "Другое"
 }

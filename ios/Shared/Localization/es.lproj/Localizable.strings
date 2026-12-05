@@ -613,3 +613,9 @@
 "Protein, g a day" = "Proteína, g al día";
 "Not enough weights logged in this period." = "No hay suficientes pesos registrados en este periodo.";
 "Dashed line: your target, %lld g" = "Línea discontinua: tu objetivo, %lld g";
+"Where did you hear about Dawnwell?" = "¿Cómo conociste Dawnwell?";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "Opcional. Ayuda a un equipo de una sola persona a saber dónde hablar de la app. Solo se envía tu respuesta, nunca lo que registras.";
+"App Store search" = "Búsqueda en el App Store";
+"Friend or family" = "Amigos o familia";
+"Doctor or pharmacist" = "Médico o farmacéutico";
+"Somewhere else" = "En otro sitio";

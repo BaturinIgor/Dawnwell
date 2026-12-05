@@ -703,5 +703,11 @@
  "Charts": "Diagrammer",
  "Protein, g a day": "Protein, g om dagen",
  "Not enough weights logged in this period.": "For få vægte registreret i perioden.",
- "Dashed line: your target, %lld g": "Stiplet linje: dit mål, %lld g"
+ "Dashed line: your target, %lld g": "Stiplet linje: dit mål, %lld g",
+ "Where did you hear about Dawnwell?": "Hvor hørte du om Dawnwell?",
+ "Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log.": "Valgfrit. Det hjælper et enmandsteam med at vide, hvor appen skal omtales. Kun dit svar sendes, aldrig noget, du registrerer.",
+ "App Store search": "Søgning i App Store",
+ "Friend or family": "Venner eller familie",
+ "Doctor or pharmacist": "Læge eller apotek",
+ "Somewhere else": "Et andet sted"
 }

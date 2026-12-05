@@ -613,3 +613,9 @@
 "Protein, g a day" = "たんぱく質（g/日）";
 "Not enough weights logged in this period." = "この期間の体重記録が足りません。";
 "Dashed line: your target, %lld g" = "点線：目標 %lld g";
+"Where did you hear about Dawnwell?" = "Dawnwellをどこで知りましたか？";
+"Optional. It helps a one-person team know where to talk about the app. Only your answer is sent, never anything you log." = "任意です。ひとりで開発しているため、どこでアプリを紹介すればよいかの参考になります。送信されるのは回答だけで、記録した内容は送信されません。";
+"App Store search" = "App Storeの検索";
+"Friend or family" = "友人・家族";
+"Doctor or pharmacist" = "医師・薬剤師";
+"Somewhere else" = "その他";
