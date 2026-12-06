@@ -32,11 +32,19 @@ struct RootView: View {
             if phase != .inactive { syncReminders() }
             if phase == .background { Task { await HealthWriter.sync(repo: Repository(context: context)) } }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in zoneChanged() }
         // Any saved change (tablet taken, food logged, settings) can change what to remind about.
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
             guard !Persistence.isSandboxed else { return }
             syncReminders()
         }
+    }
+
+    /// The phone moved to another time zone: Foundation's cached zone is refreshed, then reminders are planned again.
+    private func zoneChanged() {
+        NSTimeZone.resetSystemTimeZone()
+        guard !Persistence.isSandboxed else { return }
+        syncReminders()
     }
 
     private func syncReminders() {

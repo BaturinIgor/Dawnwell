@@ -19,6 +19,11 @@ struct TodayView: View {
     @AppStorage(Acquisition.doneKey) private var acquisitionDone = false
     @Query private var weights: [WeightEntry]
     @State private var showPastDays = false
+    @AppStorage(TravelTime.homeKey) private var homeZone = ""
+    @AppStorage(TravelTime.lastSeenKey) private var lastSeenZone = ""
+    @AppStorage(TravelTime.answeredKey) private var answeredZone = ""
+    /// Bumped when the phone's time zone changes, so the card is worked out again.
+    @State private var zoneTick = 0
 
     private let key: String
     @State private var showFood = false
@@ -46,6 +51,8 @@ struct TodayView: View {
                 .sheet(isPresented: $showFood) { LogFoodView(day: key) }
                 .sheet(item: $symptomDetail) { kind in SymptomDetailView(day: key, initial: kind) }
                 .sheet(isPresented: $showPastDays) { PastDaysView(source: "today") }
+                .onAppear { if lastSeenZone.isEmpty { lastSeenZone = TimeZone.autoupdatingCurrent.identifier } }
+                .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in zoneTick += 1 }
         }
     }
 
@@ -69,8 +76,9 @@ struct TodayView: View {
                         }
                     }
                     TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
+                    if travelAsk { travelCard }
                     if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
-                                                              doseChanges: doseChanges.map(\.from)),
+                                                              doseChanges: doseChanges.filter { !EarlierMedicine.isEarlier($0.label) }.map(\.from)),
                        birthControlSeen != note.from {
                         birthControlCard(note)
                     }
@@ -253,6 +261,47 @@ struct TodayView: View {
         let earlier = days.contains { $0.day < setup && ($0.takenAt != nil || $0.skipped) }
             || weights.contains { $0.day < setup } || doseChanges.contains { $0.from < setup }
         return !earlier
+    }
+
+    /// The phone moved to a clearly different time zone and the user still follows the phone's clock.
+    private var travelAsk: Bool {
+        _ = zoneTick
+        return TravelTime.shouldAsk(homeID: homeZone, lastSeen: lastSeenZone, answered: answeredZone, current: .autoupdatingCurrent)
+    }
+
+    private var travelCard: some View {
+        let here = TravelTime.place(.autoupdatingCurrent)
+        let old = TravelTime.place(TimeZone(identifier: lastSeenZone) ?? .autoupdatingCurrent)
+        return VStack(alignment: .leading, spacing: 10) {
+            Label("New time zone", systemImage: "globe.europe.africa")
+                .font(.system(size: 17, weight: .heavy))
+                .foregroundStyle(Palette.ink)
+            Text("Your phone is now on \(here) time. Keep your tablet reminder on \(old) time, or follow this clock?")
+                .font(.subheadline)
+                .foregroundStyle(Palette.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 10) {
+                Button("Keep \(old) time") { answerTravel(keepHome: true) }
+                    .buttonStyle(FilledButtonStyle(kind: .secondary))
+                    .accessibilityIdentifier("travel-keep-home")
+                Button("Use local time") { answerTravel(keepHome: false) }
+                    .buttonStyle(FilledButtonStyle())
+                    .accessibilityIdentifier("travel-use-local")
+            }
+        }
+        .card()
+    }
+
+    private func answerTravel(keepHome: Bool) {
+        let here = TimeZone.autoupdatingCurrent.identifier
+        withAnimation {
+            if keepHome, TimeZone(identifier: lastSeenZone) != nil { homeZone = lastSeenZone }
+            answeredZone = here
+            lastSeenZone = here
+        }
+        Analytics.send(.featureUsed, ["feature": keepHome ? "travel_home_time" : "travel_local_time"])
+        let r = repo
+        Task { await ReminderScheduler.sync(repo: r) }
     }
 
     private var pastDaysCard: some View {

@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import UIKit
 
 /// Renders the visit summary as a one-or-more page US Letter PDF.
@@ -21,6 +22,7 @@ enum ReportPDF {
         let frame = page.insetBy(dx: margin, dy: margin)
         let setter = CTFramesetterCreateWithAttributedString(text)
         let footer = String(localized: "Made with Dawnwell") + " · " + (Support.appStore.host ?? "") + Support.appStore.path
+        let qr = qrImage()
         let footerStyle: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 9), .foregroundColor: UIColor.darkGray]
         return renderer.pdfData { ctx in
             var start = 0
@@ -36,6 +38,7 @@ enum ReportPDF {
                 CTFrameDraw(ctFrame, cg)
                 cg.restoreGState()
                 (footer as NSString).draw(at: CGPoint(x: margin, y: page.height - margin / 2 - 6), withAttributes: footerStyle)
+                drawQR(qr)
                 let shown = CTFrameGetVisibleStringRange(ctFrame).length
                 if shown == 0 { break }
                 start += shown
@@ -44,8 +47,38 @@ enum ReportPDF {
                 ctx.beginPage()
                 drawCharts(charts, in: ctx.cgContext)
                 (footer as NSString).draw(at: CGPoint(x: margin, y: page.height - margin / 2 - 6), withAttributes: footerStyle)
+                drawQR(qr)
             }
         }
+    }
+
+    // MARK: QR code
+
+    static let qrSize: CGFloat = 40
+
+    /// The App Store page as a QR code, black on white with a quiet border, sharp at any print size.
+    /// Only the public link: nothing the user logged is in it.
+    static func qrImage(for url: URL = Support.appStore) -> UIImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(url.absoluteString.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage else { return nil }
+        let scale: CGFloat = 12
+        let scaled = output.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        guard let cg = CIContext().createCGImage(scaled, from: scaled.extent) else { return nil }
+        return UIImage(cgImage: cg)
+    }
+
+    /// Bottom right of a page, in the margin below the text.
+    private static func drawQR(_ image: UIImage?) {
+        guard let image else { return }
+        let pad: CGFloat = 4
+        let box = CGRect(x: page.width - margin - qrSize - pad * 2, y: page.height - qrSize - pad * 2 - 6, width: qrSize + pad * 2, height: qrSize + pad * 2)
+        UIColor.white.setFill()
+        UIRectFill(box)
+        let ctx = UIGraphicsGetCurrentContext()
+        ctx?.interpolationQuality = .none
+        image.draw(in: box.insetBy(dx: pad, dy: pad))
     }
 
     // MARK: Charts page

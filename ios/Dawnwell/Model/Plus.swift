@@ -38,18 +38,66 @@ enum Plus {
         }
     }
 
-    /// What Plus adds, shown on the paywall: the everyday things first, the visit things after.
-    static var benefits: [String] { [
-        String(localized: "Your week at a glance: tablet, protein, water and symptoms, next to the week before"),
-        String(localized: "Your weight trend: weekly pace and a 7-day average"),
-        String(localized: "Body measurements and private progress photos"),
-        String(localized: "Your own reminders: water, protein, vitamins, weigh-ins"),
-        String(localized: "Symptoms around each dose change, with days on every dose"),
-        String(localized: "Insights: which foods and habits line up with your symptoms"),
-        String(localized: "A PDF report with charts for 90 days or since your last visit"),
-        String(localized: "A reminder on the day of your next dose step"),
-        String(localized: "Export everything to a spreadsheet (CSV)"),
-    ] }
+    /// What Plus adds, in four groups named for what the person gets. The paywall shows the groups first and
+    /// the full list under "All Plus features", so a new feature goes into one group and nowhere else.
+    enum Group: CaseIterable, Identifiable {
+        case understand, visit, reminders, progress
+
+        var id: Self { self }
+
+        var symbol: String {
+            switch self {
+            case .understand: "chart.line.uptrend.xyaxis"
+            case .visit: "doc.richtext"
+            case .reminders: "bell.badge"
+            case .progress: "figure.walk"
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .understand: String(localized: "Understand how you feel")
+            case .visit: String(localized: "Prepare for your visit")
+            case .reminders: String(localized: "Never miss a thing")
+            case .progress: String(localized: "See your progress")
+            }
+        }
+
+        var summary: String {
+            switch self {
+            case .understand: String(localized: "Insights, symptoms around each dose change and your week at a glance.")
+            case .visit: String(localized: "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.")
+            case .reminders: String(localized: "Your own reminders and one on the day of your next dose step.")
+            case .progress: String(localized: "Weight pace, body measurements and private progress photos.")
+            }
+        }
+
+        /// Every feature of the group, in full.
+        var features: [String] {
+            switch self {
+            case .understand: [
+                String(localized: "Your week at a glance: tablet, protein, water and symptoms, next to the week before"),
+                String(localized: "Symptoms around each dose change, with days on every dose"),
+                String(localized: "Insights: which foods and habits line up with your symptoms"),
+            ]
+            case .visit: [
+                String(localized: "A PDF report with charts for 90 days or since your last visit"),
+                String(localized: "Export everything to a spreadsheet (CSV)"),
+            ]
+            case .reminders: [
+                String(localized: "Your own reminders: water, protein, vitamins, weigh-ins"),
+                String(localized: "A reminder on the day of your next dose step"),
+            ]
+            case .progress: [
+                String(localized: "Your weight trend: weekly pace and a 7-day average"),
+                String(localized: "Body measurements and private progress photos"),
+            ]
+            }
+        }
+    }
+
+    /// The full list of what Plus adds, group by group.
+    static var benefits: [String] { Group.allCases.flatMap(\.features) }
 
     /// The next dose step the prescriber planned (Plus). Kept on this phone only. Dawnwell reminds on the day;
     /// it never suggests a dose or a date.

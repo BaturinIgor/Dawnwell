@@ -19,6 +19,15 @@ enum DataSafety {
         try repo.replaceAll(with: next)
     }
 
+    /// Adds what a spreadsheet says to days that have nothing there yet. The current data is copied first;
+    /// if that copy fails, nothing is imported.
+    @discardableResult
+    static func importSpreadsheet(_ days: [CSVImport.Day], repo: Repository, copies: LocalCopies, now: Date = Date()) throws -> CSVImportSummary {
+        let current = repo.snapshot()
+        if !current.isEmpty { try copies.save(current, reason: .beforeImport, at: now) }
+        return repo.importDays(days, profile: repo.profile())
+    }
+
     /// Write a backup file to a temporary folder, for the share sheet.
     static func exportFile(repo: Repository, now: Date = Date()) throws -> URL {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Export", isDirectory: true)

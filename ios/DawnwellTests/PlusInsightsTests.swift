@@ -113,3 +113,36 @@ final class LongSummaryTests: XCTestCase {
         XCTAssertTrue(long.text.contains("Tablet logged taken on 11 of 90 days"))
     }
 }
+
+final class NoiseInsightTests: XCTestCase {
+    /// Twelve days with a dose change 10 days ago: noise is `after` in the 7 days from the change and `other` before it.
+    private func snapshot(after: Int, other: Int, changeDaysAgo: Int = 6, doses: Int = 2) -> Snapshot {
+        var days: [Snapshot.DayData] = []
+        for i in 0..<12 {
+            let noise = i <= changeDaysAgo ? after : other
+            days.append(.init(day: key(i), takenAt: at(i, 8), skipped: false, water: 6, fiber: 10, foodNoise: noise, strength: 0, updatedAt: at(i, 9)))
+        }
+        var lines: [Snapshot.DoseData] = [.init(label: "7 mg daily", from: key(30), at: at(30, 8))]
+        if doses > 1 { lines.append(.init(label: "14 mg daily", from: key(changeDaysAgo), at: at(changeDaysAgo, 8))) }
+        return Snapshot(profile: profile(), days: days, foods: [], symptoms: [], weights: [], doses: lines)
+    }
+
+    func testNoiseAfterADoseChangeIsComparedWithOtherDays() {
+        let i = Insights.make(from: snapshot(after: 2, other: 4), today: today, calendar: cal)
+        XCTAssertEqual(i.findings, [.noiseAfterChange(after: 2, other: 4)])
+        XCTAssertTrue(i.findings[0].text.contains("Food noise"))
+    }
+
+    func testASmallDifferenceIsNotAFinding() {
+        XCTAssertTrue(Insights.make(from: snapshot(after: 3, other: 3), today: today, calendar: cal).findings.isEmpty)
+    }
+
+    func testTheFirstDoseIsNotAChange() {
+        XCTAssertTrue(Insights.make(from: snapshot(after: 1, other: 5, doses: 1), today: today, calendar: cal).findings.isEmpty)
+    }
+
+    func testTooFewDaysOnEitherSideShowNothing() {
+        XCTAssertTrue(Insights.make(from: snapshot(after: 1, other: 5, changeDaysAgo: 1), today: today, calendar: cal).findings.isEmpty,
+                      "only 2 days since the change, and a week needs 3")
+    }
+}

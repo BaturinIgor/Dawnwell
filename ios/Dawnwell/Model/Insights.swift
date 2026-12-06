@@ -22,6 +22,8 @@ struct Insights: Equatable {
         case protein(SymptomKind, with: Int, without: Int)
         /// Average water on days with a symptom, against days without.
         case water(SymptomKind, with: Double, without: Double)
+        /// Average food noise (1 to 5) in the week after a dose change, against other days.
+        case noiseAfterChange(after: Double, other: Double)
 
         /// One line, led by the symptom so it reads the same in every language.
         var text: String {
@@ -44,6 +46,9 @@ struct Insights: Equatable {
             case let Finding.water(kind, with, without):
                 let name = kind.label, a = VisitSummary.num(with), b = VisitSummary.num(without)
                 return String(localized: "\(name): on those days you drank \(a) glasses of water on average, and \(b) on other days.")
+            case let Finding.noiseAfterChange(after, other):
+                let a = VisitSummary.num(after), b = VisitSummary.num(other)
+                return String(localized: "Food noise: you rated it \(a) on average in the 7 days after a dose change, and \(b) on other days.")
             }
         }
 
@@ -158,6 +163,21 @@ struct Insights: Equatable {
                 let a = Double(with.reduce(0, +)) / Double(with.count), b = Double(without.reduce(0, +)) / Double(without.count)
                 if b > 0, (b - a) / b >= 0.2 { findings.append(((b - a) / b, Finding.water(.constipation, with: a, without: b))) }
             }
+        }
+
+        // Food noise in the week after a dose change, against other days. The first dose line is a start, not a change.
+        let changes = s.doses.map(\.from).filter { DayKey.isValid($0) }.sorted().dropFirst()
+        var afterChange: Set<String> = []
+        for from in changes {
+            for offset in 0..<7 { if let d = DayKey.adding(offset, to: from, calendar: calendar) { afterChange.insert(d) } }
+        }
+        let noiseByDay = days.reduce(into: [String: Int]()) { acc, d in if let n = d.foodNoise, (1...5).contains(n) { acc[d.day] = n } }
+        let noiseAfter = noiseByDay.filter { afterChange.contains($0.key) }.map(\.value)
+        let noiseOther = noiseByDay.filter { !afterChange.contains($0.key) }.map(\.value)
+        if noiseAfter.count >= 3, noiseOther.count >= 3 {
+            let a = Double(noiseAfter.reduce(0, +)) / Double(noiseAfter.count)
+            let b = Double(noiseOther.reduce(0, +)) / Double(noiseOther.count)
+            if abs(a - b) >= 0.8 { findings.append((abs(a - b) / 4, Finding.noiseAfterChange(after: a, other: b))) }
         }
 
         // Weekly symptom days, last 4 weeks.

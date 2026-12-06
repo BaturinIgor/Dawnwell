@@ -198,7 +198,7 @@ struct WeekWidget: Widget {
             WeekWidgetView(entry: entry)
         }
         .configurationDisplayName("Your week")
-        .description("Tablet, protein and water over the last 7 days. Part of Dawnwell Plus.")
+        .description("Tablet, protein and water over the last 7 days.")
         .supportedFamilies([.systemMedium])
     }
 }

@@ -7,6 +7,7 @@ struct PaywallView: View {
     @State private var store = PlusStore.shared
     @State private var plan: Plus.Plan = .yearly
     @State private var busy = false
+    @State private var showAll = false
 
     private var selected: Product? { store.product(for: plan) }
 
@@ -19,12 +20,36 @@ struct PaywallView: View {
                         Text("Your tablet, timer, reminders and backups stay free. Plus adds:")
                             .foregroundStyle(Palette.inkSoft)
                     }
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(Plus.benefits, id: \.self) { b in
-                            Label { Text(b).foregroundStyle(Palette.ink) } icon: {
-                                Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.accentText)
+                    VStack(alignment: .leading, spacing: 16) {
+                        ForEach(Plus.Group.allCases) { group in
+                            HStack(alignment: .top, spacing: 14) {
+                                Image(systemName: group.symbol)
+                                    .font(.system(size: 20, weight: .semibold))
+                                    .foregroundStyle(Palette.accentText)
+                                    .frame(width: 28)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(group.title).font(.system(size: 16, weight: .heavy)).foregroundStyle(Palette.ink)
+                                    Text(group.summary).font(.subheadline).foregroundStyle(Palette.inkSoft)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
                             }
+                            .accessibilityElement(children: .combine)
                         }
+                        DisclosureGroup(isExpanded: $showAll) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                ForEach(Plus.benefits, id: \.self) { b in
+                                    Label { Text(b).font(.subheadline).foregroundStyle(Palette.ink) } icon: {
+                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.accentText)
+                                    }
+                                }
+                            }
+                            .padding(.top, 8)
+                        } label: {
+                            Text("All Plus features").font(.subheadline.weight(.bold)).foregroundStyle(Palette.accentText)
+                        }
+                        .tint(Palette.accentText)
+                        .accessibilityIdentifier("paywall-all-features")
                     }
                     .card()
 

@@ -13,6 +13,9 @@ struct MedicationView: View {
     @State private var packCount = ""
     @AppStorage(NotificationActions.weeklyKey) private var remindWeekly = true
     @AppStorage(NotificationActions.checkInKey) private var remindCheckIn = true
+    @AppStorage(TravelTime.homeKey) private var homeZone = ""
+    @AppStorage(TravelTime.lastSeenKey) private var lastSeenZone = ""
+    @AppStorage(TravelTime.answeredKey) private var answeredZone = ""
     @AppStorage(Plus.DoseStep.dayKey) private var stepDay = ""
     @AppStorage(Plus.DoseStep.labelKey) private var stepLabel = ""
     @State private var store = PlusStore.shared
@@ -47,6 +50,9 @@ struct MedicationView: View {
                     schedule(p)
                     labelRules(p)
                     tablets(p)
+                    doseHistory
+                    nextStep
+                    sectionHeader(Text("Reminders"))
                     reminders(p)
                     Button { if store.isPlus { showCustom = true } else { paywall = .reminders } } label: {
                         HStack {
@@ -62,7 +68,7 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("custom-reminders")
-                    doseHistory
+                    sectionHeader(Text("Your history"))
                     Button { showPastDays = true } label: {
                         HStack {
                             labelled("Add earlier days", "Tablet days, doses and weight from before Dawnwell or days you missed")
@@ -73,7 +79,6 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("past-days-medication")
-                    nextStep
                     NavigationLink(value: "data") {
                         HStack {
                             labelled("Your data", "Backup file and copies on this phone")
@@ -83,6 +88,7 @@ struct MedicationView: View {
                         .card()
                     }
                     .buttonStyle(.plain)
+                    sectionHeader(Text("Help and feedback"))
                     if let mail = supportMail {
                         Button {
                             openURL(mail) { opened in
@@ -141,6 +147,16 @@ struct MedicationView: View {
         .sheet(isPresented: $showCustom) { CustomRemindersView() }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// A small heading over a group of cards, so a long screen is easy to scan.
+    private func sectionHeader(_ title: Text) -> some View {
+        title
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Palette.inkSoft)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func hero(_ p: Profile) -> some View {
@@ -269,6 +285,7 @@ struct MedicationView: View {
             let time = Logic.clock(hour: p.doseHour, minute: p.doseMinute)
             toggle("Tablet reminder", "Every day at \(time)",
                    Binding(get: { p.remindTablet }, set: { p.remindTablet = $0; repo.save() }))
+            travelToggle(p)
             toggle("Wait is over", "Tells you when you can eat",
                    Binding(get: { p.remindWaitOver }, set: { p.remindWaitOver = $0; repo.save() }))
             toggle("Protein check", "At 3 PM",
@@ -281,6 +298,34 @@ struct MedicationView: View {
                    Binding(get: { remindCheckIn }, set: { remindCheckIn = $0; let r = repo; Task { await ReminderScheduler.sync(repo: r) } }))
         }
         .card()
+    }
+
+    /// Keeps the tablet reminder on the clock of the place the user lives, for a trip across time zones.
+    private func travelToggle(_ p: Profile) -> some View {
+        let on = TravelTime.home(homeZone) != nil
+        return Toggle(isOn: Binding(get: { on }, set: { newValue in
+            let here = TimeZone.autoupdatingCurrent.identifier
+            homeZone = newValue ? here : ""
+            lastSeenZone = here
+            answeredZone = here
+            Analytics.send(.featureUsed, ["feature": newValue ? "travel_home_time" : "travel_local_time"])
+            let r = repo; Task { await ReminderScheduler.sync(repo: r) }
+        })) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Keep home time on trips").font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+                Group {
+                    if let zone = TravelTime.home(homeZone) {
+                        let clock = TravelTime.clock(hour: p.doseHour, minute: p.doseMinute, in: zone)
+                        Text("The tablet reminder stays at \(clock) in \(TravelTime.place(zone)).")
+                    } else {
+                        Text("The tablet reminder follows your phone's clock.")
+                    }
+                }
+                .font(.footnote).foregroundStyle(Palette.muted)
+            }
+        }
+        .frame(minHeight: 60)
+        .accessibilityIdentifier("travel-home-toggle")
     }
 
     private var doseHistory: some View {
