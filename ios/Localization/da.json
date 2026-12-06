@@ -751,5 +751,14 @@
  "On an earlier medicine that day: %@": "Den dag tog du en tidligere medicin: %@",
  "Other": "Andet",
  "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Skifter du fra anden medicin, for eksempel en indsprøjtning? Tilføj den med startdagen, så historik og lægerapport viser begge. Skriv dosis af fra din etiket.",
- "Weekly": "Ugentligt"
+ "Weekly": "Ugentligt",
+ "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.": "En PDF-rapport med grafer for 90 dage eller siden dit sidste besøg og et regneark med alt.",
+ "All Plus features": "Alle Plus-funktioner",
+ "Insights, symptoms around each dose change and your week at a glance.": "Indsigter, symptomer omkring hver dosisændring og din uge i overblik.",
+ "Never miss a thing": "Gå aldrig glip af noget",
+ "Prepare for your visit": "Forbered dit besøg",
+ "See your progress": "Se dine fremskridt",
+ "Understand how you feel": "Forstå, hvordan du har det",
+ "Weight pace, body measurements and private progress photos.": "Vægttempo, kropsmål og private fremskridtsfotos.",
+ "Your own reminders and one on the day of your next dose step.": "Dine egne påmindelser og én på dagen for dit næste dosistrin."
 }

@@ -751,5 +751,14 @@
  "On an earlier medicine that day: %@": "Nesse dia tomava um medicamento anterior: %@",
  "Other": "Outro",
  "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Está a mudar de outro medicamento, como uma injeção? Adicione-o com o dia de início para o histórico e o relatório para o médico mostrarem os dois. Copie a dose da embalagem.",
- "Weekly": "Semanal"
+ "Weekly": "Semanal",
+ "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.": "Um relatório em PDF com gráficos de 90 dias ou desde a última consulta, e uma folha de cálculo de tudo.",
+ "All Plus features": "Todas as funcionalidades do Plus",
+ "Insights, symptoms around each dose change and your week at a glance.": "Análises, sintomas em torno de cada mudança de dose e a sua semana num relance.",
+ "Never miss a thing": "Não perca nada",
+ "Prepare for your visit": "Prepare a consulta",
+ "See your progress": "Veja o seu progresso",
+ "Understand how you feel": "Perceba como se sente",
+ "Weight pace, body measurements and private progress photos.": "Ritmo do peso, medidas do corpo e fotografias de progresso privadas.",
+ "Your own reminders and one on the day of your next dose step.": "Os seus próprios lembretes e um no dia da próxima mudança de dose."
 }

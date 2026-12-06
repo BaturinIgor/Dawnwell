@@ -751,5 +751,14 @@
  "On an earlier medicine that day: %@": "O gün önceki bir ilaç kullanıyordunuz: %@",
  "Other": "Diğer",
  "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Başka bir ilaçtan, örneğin enjeksiyondan mı geçiyorsunuz? Başlangıç günüyle ekleyin; geçmişiniz ve doktor raporu ikisini de göstersin. Dozu etiketinizden kopyalayın.",
- "Weekly": "Haftalık"
+ "Weekly": "Haftalık",
+ "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.": "90 günlük veya son ziyaretinizden beri grafikli PDF raporu ve her şeyin elektronik tablosu.",
+ "All Plus features": "Tüm Plus özellikleri",
+ "Insights, symptoms around each dose change and your week at a glance.": "Öngörüler, her doz değişikliğinin çevresindeki belirtiler ve bir bakışta haftanız.",
+ "Never miss a thing": "Hiçbir şeyi kaçırmayın",
+ "Prepare for your visit": "Ziyarete hazırlanın",
+ "See your progress": "İlerlemenizi görün",
+ "Understand how you feel": "Nasıl hissettiğinizi anlayın",
+ "Weight pace, body measurements and private progress photos.": "Kilo hızı, vücut ölçüleri ve özel ilerleme fotoğrafları.",
+ "Your own reminders and one on the day of your next dose step.": "Kendi hatırlatıcılarınız ve bir sonraki doz adımı gününde bir hatırlatıcı."
 }

@@ -732,5 +732,14 @@
  "On an earlier medicine that day: %@": "這一天使用的是先前的藥物：%@",
  "Other": "其他",
  "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "是從其他藥物（例如注射）換過來的嗎？請連同開始日期一起新增，這樣歷史記錄和就診報告會同時顯示兩者。劑量請照標籤抄寫。",
- "Weekly": "每週"
+ "Weekly": "每週",
+ "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.": "含圖表的 90 天或自上次就診以來的 PDF 報告，以及包含全部記錄的表格。",
+ "All Plus features": "Plus 的全部功能",
+ "Insights, symptoms around each dose change and your week at a glance.": "分析、每次劑量調整前後的症狀，以及一目了然的本週情況。",
+ "Never miss a thing": "不錯過任何事",
+ "Prepare for your visit": "為就診做準備",
+ "See your progress": "查看你的進展",
+ "Understand how you feel": "了解你的感受",
+ "Weight pace, body measurements and private progress photos.": "體重變化速度、身體圍度和私密進度照片。",
+ "Your own reminders and one on the day of your next dose step.": "自訂提醒，以及下一次劑量調整當天的提醒。"
 }

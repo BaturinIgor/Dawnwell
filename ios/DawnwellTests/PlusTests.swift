@@ -1,4 +1,5 @@
 import PDFKit
+import UIKit
 import XCTest
 @testable import Dawnwell
 
@@ -121,5 +122,35 @@ final class ReportPDFTests: XCTestCase {
         s.profile?.questions = Array(repeating: "A question about my symptoms and food.", count: 200).joined(separator: "\n")
         let data = ReportPDF.render(VisitSummary.make(from: s))
         XCTAssertGreaterThan(try XCTUnwrap(PDFDocument(data: data)).pageCount, 1)
+    }
+}
+
+/// The paywall lists Plus in four groups first, so each feature has to sit in exactly one of them.
+final class PlusGroupTests: XCTestCase {
+    func testFourGroupsEachWithAFeatureAndPlainWords() {
+        XCTAssertEqual(Plus.Group.allCases.count, 4)
+        for g in Plus.Group.allCases {
+            XCTAssertFalse(g.title.isEmpty)
+            XCTAssertFalse(g.summary.isEmpty)
+            XCTAssertFalse(g.features.isEmpty, "\(g.title) has no features")
+            XCTAssertFalse(g.symbol.isEmpty)
+        }
+        XCTAssertEqual(Set(Plus.Group.allCases.map(\.title)).count, 4)
+    }
+
+    func testEveryFeatureIsInOneGroupOnly() {
+        XCTAssertEqual(Set(Plus.benefits).count, Plus.benefits.count, "a feature appears in two groups")
+        XCTAssertEqual(Plus.benefits.count, 9, "nothing the paywall promised before went missing")
+    }
+
+    func testWhatWasPromisedBeforeIsStillListed() {
+        let text = Plus.benefits.joined(separator: "\n")
+        for word in ["PDF report", "spreadsheet", "weight trend", "reminders", "Insights", "dose step", "progress photos", "Symptoms around"] {
+            XCTAssertTrue(text.localizedCaseInsensitiveContains(word), word)
+        }
+    }
+
+    func testSymbolsAreRealSFSymbols() {
+        for g in Plus.Group.allCases { XCTAssertNotNil(UIImage(systemName: g.symbol), g.symbol) }
     }
 }

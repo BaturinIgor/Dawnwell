@@ -751,5 +751,14 @@
  "On an earlier medicine that day: %@": "Ce jour-là, vous preniez un médicament précédent : %@",
  "Other": "Autre",
  "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Vous changez de médicament, par exemple après des injections ? Ajoutez-le avec son jour de début pour que l’historique et le rapport pour le médecin montrent les deux. Recopiez la dose depuis votre étiquette.",
- "Weekly": "Chaque semaine"
+ "Weekly": "Chaque semaine",
+ "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.": "Un rapport PDF avec graphiques sur 90 jours ou depuis votre dernière visite, et un tableur de tout.",
+ "All Plus features": "Toutes les fonctions Plus",
+ "Insights, symptoms around each dose change and your week at a glance.": "Analyses, symptômes autour de chaque changement de dose et votre semaine en un coup d’œil.",
+ "Never miss a thing": "Ne rien oublier",
+ "Prepare for your visit": "Préparer votre visite",
+ "See your progress": "Suivre vos progrès",
+ "Understand how you feel": "Comprendre comment vous vous sentez",
+ "Weight pace, body measurements and private progress photos.": "Rythme de perte de poids, mensurations et photos de progression privées.",
+ "Your own reminders and one on the day of your next dose step.": "Vos propres rappels et un le jour de votre prochain palier de dose."
 }

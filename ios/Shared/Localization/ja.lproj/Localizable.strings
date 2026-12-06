@@ -661,3 +661,12 @@
 "Other" = "その他";
 "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "注射など、別の薬から切り替えましたか？開始日とともに追加すると、履歴と診察用レポートに両方が表示されます。用量はラベルから写してください。";
 "Weekly" = "毎週";
+"A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything." = "90日分または前回の診察以降のグラフ付きPDFレポートと、すべてを書き出す表計算ファイル。";
+"All Plus features" = "Plus のすべての機能";
+"Insights, symptoms around each dose change and your week at a glance." = "分析、用量変更前後の症状、1週間のひと目まとめ。";
+"Never miss a thing" = "うっかりを防ぐ";
+"Prepare for your visit" = "診察に備える";
+"See your progress" = "進み具合を見る";
+"Understand how you feel" = "体調を理解する";
+"Weight pace, body measurements and private progress photos." = "体重のペース、体の計測値、非公開の経過写真。";
+"Your own reminders and one on the day of your next dose step." = "自分用のリマインダーと、次の用量ステップの当日のリマインダー。";
