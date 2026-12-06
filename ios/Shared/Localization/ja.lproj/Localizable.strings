@@ -673,3 +673,4 @@
 "Help and feedback" = "ヘルプとフィードバック";
 "Reminders" = "リマインダー";
 "Your history" = "履歴";
+"Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "フードノイズ：用量変更後の7日間は平均 %@、それ以外の日は %@ と記録しました。";

@@ -673,3 +673,4 @@
 "Help and feedback" = "Ayuda y comentarios";
 "Reminders" = "Recordatorios";
 "Your history" = "Tu historial";
+"Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Ruido alimentario: en los 7 días tras un cambio de dosis lo valoraste en %@ de media, y en %@ el resto de días.";

@@ -763,5 +763,6 @@
  "Your own reminders and one on the day of your next dose step.": "Egna påminnelser och en på dagen för ditt nästa dossteg.",
  "Help and feedback": "Hjälp och feedback",
  "Reminders": "Påminnelser",
- "Your history": "Din historik"
+ "Your history": "Din historik",
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Matbrus: de 7 dagarna efter en dosändring skattade du det till %@ i snitt, och till %@ andra dagar."
 }

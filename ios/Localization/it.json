@@ -763,5 +763,6 @@
  "Your own reminders and one on the day of your next dose step.": "I tuoi promemoria e uno nel giorno del prossimo passaggio di dose.",
  "Help and feedback": "Aiuto e feedback",
  "Reminders": "Promemoria",
- "Your history": "Il tuo storico"
+ "Your history": "Il tuo storico",
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Rumore del cibo: nei 7 giorni dopo un cambio di dose li hai valutati %@ in media, e %@ negli altri giorni."
 }

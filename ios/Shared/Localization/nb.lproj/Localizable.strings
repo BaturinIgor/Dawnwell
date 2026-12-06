@@ -673,3 +673,4 @@
 "Help and feedback" = "Hjelp og tilbakemelding";
 "Reminders" = "Påminnelser";
 "Your history" = "Historikken din";
+"Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Matstøy: de 7 dagene etter en dosendring vurderte du det i snitt til %@, og til %@ andre dager.";

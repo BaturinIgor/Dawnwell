@@ -801,5 +801,6 @@
  "Your own reminders and one on the day of your next dose step.": "Własne przypomnienia i jedno w dniu następnego kroku dawki.",
  "Help and feedback": "Pomoc i opinie",
  "Reminders": "Przypomnienia",
- "Your history": "Twoja historia"
+ "Your history": "Twoja historia",
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Szum jedzeniowy: w 7 dni po zmianie dawki oceniałeś go średnio na %@, a w pozostałe dni na %@."
 }

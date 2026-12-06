@@ -763,5 +763,6 @@
  "Your own reminders and one on the day of your next dose step.": "Omat muistutukset ja yksi seuraavan annosaskeleen päivänä.",
  "Help and feedback": "Apua ja palaute",
  "Reminders": "Muistutukset",
- "Your history": "Historiasi"
+ "Your history": "Historiasi",
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Ruokamelu: 7 päivän aikana annosmuutoksen jälkeen arvioit sen keskimäärin %@ ja muina päivinä %@."
 }

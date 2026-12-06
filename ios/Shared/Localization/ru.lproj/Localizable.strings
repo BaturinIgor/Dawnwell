@@ -673,3 +673,4 @@
 "Help and feedback" = "Помощь и отзывы";
 "Reminders" = "Напоминания";
 "Your history" = "Ваша история";
+"Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Мысли о еде: в 7 дней после смены дозы вы оценивали его в среднем на %@, в остальные дни — на %@.";

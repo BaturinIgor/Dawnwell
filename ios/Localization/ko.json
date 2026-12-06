@@ -744,5 +744,6 @@
  "Your own reminders and one on the day of your next dose step.": "나만의 알림과 다음 용량 단계 당일 알림.",
  "Help and feedback": "도움말 및 의견",
  "Reminders": "알림",
- "Your history": "기록"
+ "Your history": "기록",
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "음식 생각: 용량 변경 후 7일 동안 평균 %@, 다른 날에는 %@로 기록했습니다."
 }
