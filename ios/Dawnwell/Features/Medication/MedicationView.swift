@@ -50,6 +50,9 @@ struct MedicationView: View {
                     schedule(p)
                     labelRules(p)
                     tablets(p)
+                    doseHistory
+                    nextStep
+                    sectionHeader(Text("Reminders"))
                     reminders(p)
                     Button { if store.isPlus { showCustom = true } else { paywall = .reminders } } label: {
                         HStack {
@@ -65,7 +68,7 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("custom-reminders")
-                    doseHistory
+                    sectionHeader(Text("Your history"))
                     Button { showPastDays = true } label: {
                         HStack {
                             labelled("Add earlier days", "Tablet days, doses and weight from before Dawnwell or days you missed")
@@ -76,7 +79,6 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("past-days-medication")
-                    nextStep
                     NavigationLink(value: "data") {
                         HStack {
                             labelled("Your data", "Backup file and copies on this phone")
@@ -86,6 +88,7 @@ struct MedicationView: View {
                         .card()
                     }
                     .buttonStyle(.plain)
+                    sectionHeader(Text("Help and feedback"))
                     if let mail = supportMail {
                         Button {
                             openURL(mail) { opened in
@@ -144,6 +147,16 @@ struct MedicationView: View {
         .sheet(isPresented: $showCustom) { CustomRemindersView() }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// A small heading over a group of cards, so a long screen is easy to scan.
+    private func sectionHeader(_ title: Text) -> some View {
+        title
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Palette.inkSoft)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func hero(_ p: Profile) -> some View {
