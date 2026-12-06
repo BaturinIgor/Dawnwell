@@ -619,3 +619,10 @@
 "Friend or family" = "Freunde oder Familie";
 "Doctor or pharmacist" = "Arzt oder Apotheke";
 "Somewhere else" = "Woanders";
+"New time zone" = "Neue Zeitzone";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "Dein iPhone ist jetzt auf %@-Zeit. Tabletten-Erinnerung auf %@-Zeit lassen oder dieser Uhr folgen?";
+"Keep %@ time" = "%@-Zeit behalten";
+"Use local time" = "Ortszeit verwenden";
+"Keep home time on trips" = "Heimatzeit auf Reisen";
+"The tablet reminder stays at %@ in %@." = "Die Tabletten-Erinnerung bleibt bei %@ in %@.";
+"The tablet reminder follows your phone's clock." = "Die Tabletten-Erinnerung folgt der Uhr deines iPhones.";

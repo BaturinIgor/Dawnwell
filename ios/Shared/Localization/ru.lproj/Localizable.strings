@@ -619,3 +619,10 @@
 "Friend or family" = "Друзья или семья";
 "Doctor or pharmacist" = "Врач или фармацевт";
 "Somewhere else" = "Другое";
+"New time zone" = "Новый часовой пояс";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "Телефон теперь на времени «%@». Оставить напоминание о таблетке по времени «%@» или следовать этим часам?";
+"Keep %@ time" = "Оставить время «%@»";
+"Use local time" = "Местное время";
+"Keep home time on trips" = "Домашнее время в поездках";
+"The tablet reminder stays at %@ in %@." = "Напоминание о таблетке остаётся на %@ по времени «%@».";
+"The tablet reminder follows your phone's clock." = "Напоминание о таблетке следует за часами телефона.";

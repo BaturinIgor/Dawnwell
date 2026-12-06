@@ -709,5 +709,12 @@
  "App Store search": "Recherche dans l'App Store",
  "Friend or family": "Amis ou famille",
  "Doctor or pharmacist": "Médecin ou pharmacien",
- "Somewhere else": "Ailleurs"
+ "Somewhere else": "Ailleurs",
+ "New time zone": "Nouveau fuseau horaire",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "Votre téléphone est maintenant à l’heure de %@. Garder le rappel du comprimé à l’heure de %@ ou suivre cette horloge ?",
+ "Keep %@ time": "Garder l’heure de %@",
+ "Use local time": "Utiliser l’heure locale",
+ "Keep home time on trips": "Heure du domicile en voyage",
+ "The tablet reminder stays at %@ in %@.": "Le rappel du comprimé reste à %@ à %@.",
+ "The tablet reminder follows your phone's clock.": "Le rappel du comprimé suit l’horloge du téléphone."
 }

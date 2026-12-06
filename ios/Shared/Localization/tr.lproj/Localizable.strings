@@ -619,3 +619,10 @@
 "Friend or family" = "Arkadaş veya aile";
 "Doctor or pharmacist" = "Doktor veya eczacı";
 "Somewhere else" = "Başka bir yer";
+"New time zone" = "Yeni saat dilimi";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "Telefonun şu an %@ saatinde. Tablet hatırlatıcısı %@ saatinde kalsın mı, yoksa bu saati mi izlesin?";
+"Keep %@ time" = "%@ saatini koru";
+"Use local time" = "Yerel saati kullan";
+"Keep home time on trips" = "Seyahatte ev saati";
+"The tablet reminder stays at %@ in %@." = "Tablet hatırlatıcısı %@ saatinde, %@ saat diliminde kalır.";
+"The tablet reminder follows your phone's clock." = "Tablet hatırlatıcısı telefonunun saatini izler.";

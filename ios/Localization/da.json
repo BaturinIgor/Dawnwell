@@ -709,5 +709,12 @@
  "App Store search": "Søgning i App Store",
  "Friend or family": "Venner eller familie",
  "Doctor or pharmacist": "Læge eller apotek",
- "Somewhere else": "Et andet sted"
+ "Somewhere else": "Et andet sted",
+ "New time zone": "Ny tidszone",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "Din telefon går nu efter tiden i %@. Behold tabletpåmindelsen på tiden i %@ eller følg dette ur?",
+ "Keep %@ time": "Behold tid i %@",
+ "Use local time": "Brug lokal tid",
+ "Keep home time on trips": "Hjemmetid på rejser",
+ "The tablet reminder stays at %@ in %@.": "Tabletpåmindelsen forbliver kl. %@ i %@.",
+ "The tablet reminder follows your phone's clock.": "Tabletpåmindelsen følger telefonens ur."
 }

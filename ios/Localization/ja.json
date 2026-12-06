@@ -690,5 +690,12 @@
  "App Store search": "App Storeの検索",
  "Friend or family": "友人・家族",
  "Doctor or pharmacist": "医師・薬剤師",
- "Somewhere else": "その他"
+ "Somewhere else": "その他",
+ "New time zone": "新しいタイムゾーン",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "iPhone は現在 %@ の時間です。錠剤のリマインダーは %@ の時間のままにしますか、この時計に合わせますか？",
+ "Keep %@ time": "%@ の時間のままにする",
+ "Use local time": "現地時間を使う",
+ "Keep home time on trips": "旅行中は自宅の時間",
+ "The tablet reminder stays at %@ in %@.": "錠剤のリマインダーは %@（%@ の時間）のままです。",
+ "The tablet reminder follows your phone's clock.": "錠剤のリマインダーは iPhone の時計に合わせます。"
 }

@@ -20,7 +20,8 @@ enum ReminderScheduler {
             remindWeekly: NotificationActions.remindWeekly, remindCheckIn: NotificationActions.remindCheckIn,
             doseStepDay: PlusStore.shared.isPlus ? UserDefaults.standard.string(forKey: Plus.DoseStep.dayKey) : nil,
             doseStepLabel: UserDefaults.standard.string(forKey: Plus.DoseStep.labelKey) ?? "",
-            custom: PlusStore.shared.isPlus ? CustomReminder.load() : [])
+            custom: PlusStore.shared.isPlus ? CustomReminder.load() : [],
+            home: TravelTime.home(UserDefaults.standard.string(forKey: TravelTime.homeKey) ?? ""))
     }
 
     static func sync(repo: Repository) async {
@@ -46,7 +47,11 @@ enum ReminderScheduler {
             if item.kind == .waitOver || item.kind == .tablet { content.interruptionLevel = .timeSensitive }
             if item.kind == .tablet { content.categoryIdentifier = NotificationActions.tabletCategory }
             if item.kind == .weekly { content.userInfo = [NotificationActions.routeKey: AppRouter.progress] }
-            let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: item.at)
+            var parts = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: item.at)
+            // On home time the reminder is a moment, not a wall-clock time: it must not move with the phone's zone.
+            if item.kind == .tablet, TravelTime.home(UserDefaults.standard.string(forKey: TravelTime.homeKey) ?? "") != nil {
+                parts.timeZone = calendar.timeZone
+            }
             let request = UNNotificationRequest(identifier: prefix + item.id, content: content,
                                                 trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
             try? await center.add(request)

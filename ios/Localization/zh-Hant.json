@@ -690,5 +690,12 @@
  "App Store search": "App Store 搜尋",
  "Friend or family": "朋友或家人",
  "Doctor or pharmacist": "醫生或藥師",
- "Somewhere else": "其他地方"
+ "Somewhere else": "其他地方",
+ "New time zone": "新時區",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "你的手機現在使用%@時間。藥錠提醒維持%@時間，還是跟隨目前時鐘？",
+ "Keep %@ time": "維持%@時間",
+ "Use local time": "使用當地時間",
+ "Keep home time on trips": "旅行時維持家鄉時間",
+ "The tablet reminder stays at %@ in %@.": "藥錠提醒維持在%@（%@時間）。",
+ "The tablet reminder follows your phone's clock.": "藥錠提醒跟隨手機時鐘。"
 }

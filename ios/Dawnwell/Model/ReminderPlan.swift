@@ -43,6 +43,8 @@ struct ReminderPlan: Equatable {
         var doseStepLabel: String = ""
         /// The user's own reminders (Plus). Empty without Plus.
         var custom: [CustomReminder] = []
+        /// The home time zone when the user keeps the tablet reminder on home time while travelling.
+        var home: TimeZone? = nil
     }
 
     /// Days ahead to schedule. iOS keeps at most 64 pending requests; this stays well under.
@@ -68,11 +70,16 @@ struct ReminderPlan: Equatable {
         for offset in 0..<daysAhead {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
             let key = DayKey.of(day, calendar: calendar)
-            if i.remindTablet, !i.loggedDays.contains(key), let t = at(offset, i.doseHour, i.doseMinute), t > now {
-                items.append(Item(kind: .tablet, id: "tablet-\(key)", at: t, title: String(localized: "Time for your tablet"),
-                                  body: i.waitMinutes == 0
-                                    ? String(localized: "Take it as your label says.")
-                                    : String(localized: "Take it as your label says, then wait \(i.waitMinutes) min before food, drinks or other medicines.")))
+            if i.remindTablet, let t = TravelTime.tabletTime(dayOffset: offset, hour: i.doseHour, minute: i.doseMinute, now: now, calendar: calendar, home: i.home),
+               t > now {
+                // The day the reminder lands on where the user is now: on home time that can differ from `day`.
+                let tabletKey = DayKey.of(t, calendar: calendar)
+                if !i.loggedDays.contains(tabletKey), !items.contains(where: { $0.id == "tablet-\(tabletKey)" }) {
+                    items.append(Item(kind: .tablet, id: "tablet-\(tabletKey)", at: t, title: String(localized: "Time for your tablet"),
+                                      body: i.waitMinutes == 0
+                                        ? String(localized: "Take it as your label says.")
+                                        : String(localized: "Take it as your label says, then wait \(i.waitMinutes) min before food, drinks or other medicines.")))
+                }
             }
             if i.remindWeekly, calendar.component(.weekday, from: day) == weeklyWeekday, let t = at(offset, weeklyHour, 0), t > now {
                 items.append(Item(kind: .weekly, id: "weekly-\(key)", at: t, title: String(localized: "Your week in Dawnwell"),

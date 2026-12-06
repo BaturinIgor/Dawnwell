@@ -619,3 +619,10 @@
 "Friend or family" = "Ystävät tai perhe";
 "Doctor or pharmacist" = "Lääkäri tai apteekki";
 "Somewhere else" = "Muualta";
+"New time zone" = "Uusi aikavyöhyke";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "Puhelimesi on nyt paikan %@ ajassa. Pidetäänkö tablettimuistutus paikan %@ ajassa vai seurataanko tätä kelloa?";
+"Keep %@ time" = "Pidä paikan %@ aika";
+"Use local time" = "Käytä paikallista aikaa";
+"Keep home time on trips" = "Kotiaika matkoilla";
+"The tablet reminder stays at %@ in %@." = "Tablettimuistutus pysyy kello %@ paikassa %@.";
+"The tablet reminder follows your phone's clock." = "Tablettimuistutus seuraa puhelimen kelloa.";

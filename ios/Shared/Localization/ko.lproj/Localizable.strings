@@ -619,3 +619,10 @@
 "Friend or family" = "친구 또는 가족";
 "Doctor or pharmacist" = "의사 또는 약사";
 "Somewhere else" = "기타";
+"New time zone" = "새 시간대";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "휴대폰이 지금 %@ 시간입니다. 알약 알림을 %@ 시간으로 유지할까요, 이 시계를 따를까요?";
+"Keep %@ time" = "%@ 시간 유지";
+"Use local time" = "현지 시간 사용";
+"Keep home time on trips" = "여행 중 집 시간 유지";
+"The tablet reminder stays at %@ in %@." = "알약 알림은 %@(%@ 시간)에 그대로 울립니다.";
+"The tablet reminder follows your phone's clock." = "알약 알림이 휴대폰 시계를 따릅니다.";

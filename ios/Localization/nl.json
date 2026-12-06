@@ -709,5 +709,12 @@
  "App Store search": "Zoeken in de App Store",
  "Friend or family": "Vrienden of familie",
  "Doctor or pharmacist": "Arts of apotheker",
- "Somewhere else": "Ergens anders"
+ "Somewhere else": "Ergens anders",
+ "New time zone": "Nieuwe tijdzone",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "Je telefoon staat nu op de tijd van %@. De pilherinnering op de tijd van %@ houden of deze klok volgen?",
+ "Keep %@ time": "Tijd van %@ houden",
+ "Use local time": "Lokale tijd gebruiken",
+ "Keep home time on trips": "Thuistijd op reis",
+ "The tablet reminder stays at %@ in %@.": "De pilherinnering blijft om %@ in %@.",
+ "The tablet reminder follows your phone's clock.": "De pilherinnering volgt de klok van je telefoon."
 }

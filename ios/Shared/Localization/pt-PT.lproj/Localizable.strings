@@ -619,3 +619,10 @@
 "Friend or family" = "Amigos ou família";
 "Doctor or pharmacist" = "Médico ou farmacêutico";
 "Somewhere else" = "Outro sítio";
+"New time zone" = "Novo fuso horário";
+"Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?" = "O telemóvel está agora na hora de %@. Manter o lembrete do comprimido na hora de %@ ou seguir este relógio?";
+"Keep %@ time" = "Manter hora de %@";
+"Use local time" = "Usar hora local";
+"Keep home time on trips" = "Hora de casa em viagem";
+"The tablet reminder stays at %@ in %@." = "O lembrete do comprimido fica às %@ em %@.";
+"The tablet reminder follows your phone's clock." = "O lembrete do comprimido segue o relógio do telemóvel.";

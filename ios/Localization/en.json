@@ -709,5 +709,12 @@
  "App Store search": "App Store search",
  "Friend or family": "Friend or family",
  "Doctor or pharmacist": "Doctor or pharmacist",
- "Somewhere else": "Somewhere else"
+ "Somewhere else": "Somewhere else",
+ "New time zone": "New time zone",
+ "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?": "Your phone is now on %@ time. Keep your tablet reminder on %@ time, or follow this clock?",
+ "Keep %@ time": "Keep %@ time",
+ "Use local time": "Use local time",
+ "Keep home time on trips": "Keep home time on trips",
+ "The tablet reminder stays at %@ in %@.": "The tablet reminder stays at %@ in %@.",
+ "The tablet reminder follows your phone's clock.": "The tablet reminder follows your phone's clock."
 }
