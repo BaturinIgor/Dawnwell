@@ -154,3 +154,23 @@ final class PlusGroupTests: XCTestCase {
         for g in Plus.Group.allCases { XCTAssertNotNil(UIImage(systemName: g.symbol), g.symbol) }
     }
 }
+
+final class ReportQRTests: XCTestCase {
+    func testTheQRCodeIsTheAppStoreLinkAndNothingElse() throws {
+        let image = try XCTUnwrap(ReportPDF.qrImage())
+        let ci = try XCTUnwrap(CIImage(image: image))
+        let detector = try XCTUnwrap(CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]))
+        // The code is drawn without a border; the report adds the white one. Detection needs it too.
+        let padded = ci.composited(over: CIImage(color: .white).cropped(to: ci.extent.insetBy(dx: -40, dy: -40)))
+        let found = detector.features(in: padded).compactMap { ($0 as? CIQRCodeFeature)?.messageString }
+        XCTAssertEqual(found, [Support.appStore.absoluteString])
+    }
+
+    func testEveryPageOfTheReportStillRenders() throws {
+        var s = sampleSnapshot()
+        s.profile?.questions = Array(repeating: "A question about my symptoms and food.", count: 200).joined(separator: "\n")
+        let doc = try XCTUnwrap(PDFDocument(data: ReportPDF.render(VisitSummary.make(from: s))))
+        XCTAssertGreaterThan(doc.pageCount, 1)
+        XCTAssertTrue(doc.string?.contains("Made with Dawnwell") == true)
+    }
+}
