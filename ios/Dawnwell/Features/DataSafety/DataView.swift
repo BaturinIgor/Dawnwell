@@ -19,6 +19,8 @@ struct DataView: View {
     @State private var plus = PlusStore.shared
     @State private var csvFiles: [URL] = []
     @State private var paywall: Plus.Source?
+    @State private var pickingSheet = false
+    @State private var sheetFile: SpreadsheetFile?
 
     private struct Pending: Identifiable {
         let id = UUID()
@@ -58,7 +60,7 @@ struct DataView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Spreadsheet").font(.system(size: 17, weight: .heavy))
-                    Text("Your days, food, symptoms and doses as CSV files for Numbers, Excel or Google Sheets.")
+                    Text("Your days, food, symptoms and doses as CSV files for Numbers, Excel or Google Sheets. You can also bring in a sheet you kept before Dawnwell.")
                         .font(.footnote).foregroundStyle(Palette.muted)
                     if !plus.isPlus {
                         Button { paywall = .csvExport } label: { Label("Export CSV · Plus", systemImage: "lock.fill") }
@@ -69,8 +71,17 @@ struct DataView: View {
                             .buttonStyle(FilledButtonStyle(kind: .secondary))
                             .simultaneousGesture(TapGesture().onEnded { Analytics.send(.featureUsed, ["feature": "csv_export"]) })
                     }
+                    Button { pickingSheet = true } label: { Label("Import a spreadsheet", systemImage: "square.and.arrow.down") }
+                        .buttonStyle(FilledButtonStyle(kind: .secondary))
+                        .accessibilityIdentifier("import-csv")
                 }
                 .card()
+                .fileImporter(isPresented: $pickingSheet, allowedContentTypes: [.commaSeparatedText, .tabSeparatedText, .plainText]) { result in
+                    switch result {
+                    case .success(let url): readSheet(url)
+                    case .failure: message = String(localized: "That file couldn't be opened.")
+                    }
+                }
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Copies on this phone").font(.system(size: 17, weight: .heavy))
@@ -148,6 +159,16 @@ struct DataView: View {
         .onAppear(perform: refresh)
         .onChange(of: plus.isPlus) { _, _ in refresh() }
         .sheet(item: $paywall) { PaywallView(source: $0) }
+        .sheet(item: $sheetFile) { file in
+            SpreadsheetImportView(file: file) { summary in
+                Analytics.send(.featureUsed, ["feature": "csv_import"])
+                let total = summary.total
+                message = total == 0
+                    ? String(localized: "Nothing new to add: those days already have entries.")
+                    : String(localized: "Done. Added \(total) entries from your spreadsheet. What you had logged was kept, and a copy of your earlier data is saved below.")
+                refresh()
+            }
+        }
         .task { cloudAccount = await CloudStatus.account() }
         .task {
             // Design catalog (debug builds only): the restore question and the unreadable-file message.
@@ -208,6 +229,18 @@ struct DataView: View {
         } catch {
             message = String(localized: "That file couldn't be opened.")
         }
+    }
+
+    private func readSheet(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        guard size <= CSVImport.maxBytes else { message = CSVImport.Failure.tooBig.text; return }
+        guard let data = try? Data(contentsOf: url), let text = CSVImport.decode(data) else {
+            message = String(localized: "That file couldn't be opened.")
+            return
+        }
+        sheetFile = SpreadsheetFile(text: text)
     }
 
     private func restore(_ s: Snapshot) {

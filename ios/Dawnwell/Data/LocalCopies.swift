@@ -1,12 +1,19 @@
 import Foundation
 
-/// Copies of all data kept on the phone: one a day for a week, plus one before every restore.
+/// Copies of all data kept on the phone: one a day for a week, plus one before every restore or import.
 struct LocalCopies {
     enum Reason: String, Codable {
         case daily
         case beforeRestore = "before-restore"
+        case beforeImport = "before-import"
 
-        var label: String { self == .daily ? String(localized: "Daily copy") : String(localized: "Before a restore") }
+        var label: String {
+            switch self {
+            case .daily: String(localized: "Daily copy")
+            case .beforeRestore: String(localized: "Before a restore")
+            case .beforeImport: String(localized: "Before an import")
+            }
+        }
     }
 
     struct Copy: Identifiable, Equatable {
