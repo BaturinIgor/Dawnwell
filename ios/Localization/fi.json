@@ -221,7 +221,6 @@
  "Save backup file": "Tallenna varmuuskopio",
  "Restore from a file": "Palauta tiedostosta",
  "Copies on this phone": "Kopiot tässä puhelimessa",
- "Dawnwell keeps a copy each day for a week, and one before every restore.": "Dawnwell tekee kopion joka päivä viikon ajan ja yhden ennen jokaista palautusta.",
  "No copies yet. The first one is made the next time you open the app.": "Ei vielä kopioita. Ensimmäinen tehdään, kun avaat sovelluksen seuraavan kerran.",
  "Restore": "Palauta",
  "Your data": "Tietosi",
@@ -764,5 +763,6 @@
  "Help and feedback": "Apua ja palaute",
  "Reminders": "Muistutukset",
  "Your history": "Historiasi",
- "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Ruokamelu: 7 päivän aikana annosmuutoksen jälkeen arvioit sen keskimäärin %@ ja muina päivinä %@."
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Ruokamelu: 7 päivän aikana annosmuutoksen jälkeen arvioit sen keskimäärin %@ ja muina päivinä %@.",
+ "Dawnwell keeps a copy each day for a week, and one before every restore or import.": "Dawnwell säilyttää kopion joka päivältä viikon ajan ja yhden ennen jokaista palautusta tai tuontia."
 }

@@ -221,7 +221,6 @@
  "Save backup file": "Guardar ficheiro de cópia",
  "Restore from a file": "Restaurar a partir de um ficheiro",
  "Copies on this phone": "Cópias neste telemóvel",
- "Dawnwell keeps a copy each day for a week, and one before every restore.": "A Dawnwell guarda uma cópia por dia durante uma semana, e uma antes de cada restauro.",
  "No copies yet. The first one is made the next time you open the app.": "Ainda não há cópias. A primeira é feita da próxima vez que abrir a app.",
  "Restore": "Restaurar",
  "Your data": "Os seus dados",
@@ -764,5 +763,6 @@
  "Help and feedback": "Ajuda e feedback",
  "Reminders": "Lembretes",
  "Your history": "O seu histórico",
- "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Ruído alimentar: nos 7 dias após uma mudança de dose avaliou em %@ em média, e em %@ nos outros dias."
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Ruído alimentar: nos 7 dias após uma mudança de dose avaliou em %@ em média, e em %@ nos outros dias.",
+ "Dawnwell keeps a copy each day for a week, and one before every restore or import.": "O Dawnwell guarda uma cópia por dia durante uma semana, e uma antes de cada restauro ou importação."
 }

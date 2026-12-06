@@ -196,7 +196,6 @@
 "Save backup file" = "Сохранить резервную копию";
 "Restore from a file" = "Восстановить из файла";
 "Copies on this phone" = "Копии на этом телефоне";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell каждый день делает копию и хранит её неделю, а также делает копию перед каждым восстановлением.";
 "No copies yet. The first one is made the next time you open the app." = "Копий пока нет. Первая появится при следующем запуске приложения.";
 "Restore" = "Восстановить";
 "Your data" = "Ваши данные";
@@ -674,3 +673,4 @@
 "Reminders" = "Напоминания";
 "Your history" = "Ваша история";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Мысли о еде: в 7 дней после смены дозы вы оценивали его в среднем на %@, в остальные дни — на %@.";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell хранит по копии на каждый день недели и по одной перед каждым восстановлением или импортом.";

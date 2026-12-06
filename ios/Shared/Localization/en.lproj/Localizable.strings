@@ -196,7 +196,6 @@
 "Save backup file" = "Save backup file";
 "Restore from a file" = "Restore from a file";
 "Copies on this phone" = "Copies on this phone";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell keeps a copy each day for a week, and one before every restore.";
 "No copies yet. The first one is made the next time you open the app." = "No copies yet. The first one is made the next time you open the app.";
 "Restore" = "Restore";
 "Your data" = "Your data";
@@ -674,3 +673,4 @@
 "Reminders" = "Reminders";
 "Your history" = "Your history";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell keeps a copy each day for a week, and one before every restore or import.";

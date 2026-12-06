@@ -196,7 +196,6 @@
 "Save backup file" = "Guardar archivo de copia";
 "Restore from a file" = "Restaurar desde un archivo";
 "Copies on this phone" = "Copias en este teléfono";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell guarda una copia cada día durante una semana, y otra antes de cada restauración.";
 "No copies yet. The first one is made the next time you open the app." = "Aún no hay copias. La primera se hará la próxima vez que abras la app.";
 "Restore" = "Restaurar";
 "Your data" = "Tus datos";
@@ -674,3 +673,4 @@
 "Reminders" = "Recordatorios";
 "Your history" = "Tu historial";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Ruido alimentario: en los 7 días tras un cambio de dosis lo valoraste en %@ de media, y en %@ el resto de días.";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell guarda una copia al día durante una semana, y una antes de cada restauración o importación.";

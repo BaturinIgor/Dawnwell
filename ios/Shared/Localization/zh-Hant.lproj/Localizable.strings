@@ -196,7 +196,6 @@
 "Save backup file" = "儲存備份檔案";
 "Restore from a file" = "從檔案回復";
 "Copies on this phone" = "這支手機上的副本";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell 會在一週內每天保留一份副本，並在每次回復前再保留一份。";
 "No copies yet. The first one is made the next time you open the app." = "還沒有副本。下次打開 App 時會建立第一份。";
 "Restore" = "回復";
 "Your data" = "你的資料";
@@ -674,3 +673,4 @@
 "Reminders" = "提醒";
 "Your history" = "你的歷史記錄";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "食物雜念：劑量調整後的 7 天裡你平均評為 %@，其他日子為 %@。";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell 會保留一週內每天的副本，以及每次還原或匯入前的一份副本。";

@@ -196,7 +196,6 @@
 "Save backup file" = "백업 파일 저장";
 "Restore from a file" = "파일에서 복원";
 "Copies on this phone" = "이 휴대폰의 사본";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell은 일주일 동안 매일 사본을 하나씩, 그리고 복원할 때마다 그 전에 하나를 보관해요.";
 "No copies yet. The first one is made the next time you open the app." = "아직 사본이 없어요. 다음에 앱을 열 때 첫 사본이 만들어져요.";
 "Restore" = "복원";
 "Your data" = "내 데이터";
@@ -674,3 +673,4 @@
 "Reminders" = "알림";
 "Your history" = "기록";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "음식 생각: 용량 변경 후 7일 동안 평균 %@, 다른 날에는 %@로 기록했습니다.";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell은 일주일 동안 매일 사본을 하나씩, 그리고 복원이나 가져오기 전에 하나씩 보관합니다.";

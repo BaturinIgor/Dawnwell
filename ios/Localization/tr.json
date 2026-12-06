@@ -221,7 +221,6 @@
  "Save backup file": "Yedek dosyasını kaydet",
  "Restore from a file": "Bir dosyadan geri yükle",
  "Copies on this phone": "Bu telefondaki kopyalar",
- "Dawnwell keeps a copy each day for a week, and one before every restore.": "Dawnwell bir hafta boyunca her gün bir kopya, her geri yüklemeden önce de bir kopya saklar.",
  "No copies yet. The first one is made the next time you open the app.": "Henüz kopya yok. İlki, uygulamayı bir sonraki açışınızda oluşturulacak.",
  "Restore": "Geri yükle",
  "Your data": "Verileriniz",
@@ -764,5 +763,6 @@
  "Help and feedback": "Yardım ve geri bildirim",
  "Reminders": "Hatırlatıcılar",
  "Your history": "Geçmişiniz",
- "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Yemek düşüncesi: Doz değişikliğinden sonraki 7 günde ortalama %@, diğer günlerde %@ olarak değerlendirdiniz."
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "Yemek düşüncesi: Doz değişikliğinden sonraki 7 günde ortalama %@, diğer günlerde %@ olarak değerlendirdiniz.",
+ "Dawnwell keeps a copy each day for a week, and one before every restore or import.": "Dawnwell bir hafta boyunca her gün bir kopya ve her geri yükleme veya içe aktarmadan önce bir kopya saklar."
 }

@@ -196,7 +196,6 @@
 "Save backup file" = "Lagre sikkerhetskopi";
 "Restore from a file" = "Gjenopprett fra en fil";
 "Copies on this phone" = "Kopier på denne telefonen";
-"Dawnwell keeps a copy each day for a week, and one before every restore." = "Dawnwell tar en kopi hver dag i en uke, og én før hver gjenoppretting.";
 "No copies yet. The first one is made the next time you open the app." = "Ingen kopier ennå. Den første lages neste gang du åpner appen.";
 "Restore" = "Gjenopprett";
 "Your data" = "Dataene dine";
@@ -674,3 +673,4 @@
 "Reminders" = "Påminnelser";
 "Your history" = "Historikken din";
 "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days." = "Matstøy: de 7 dagene etter en dosendring vurderte du det i snitt til %@, og til %@ andre dager.";
+"Dawnwell keeps a copy each day for a week, and one before every restore or import." = "Dawnwell lagrer en kopi hver dag i en uke, og en før hver gjenoppretting eller import.";

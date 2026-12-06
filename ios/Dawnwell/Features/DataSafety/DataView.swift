@@ -85,7 +85,7 @@ struct DataView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Copies on this phone").font(.system(size: 17, weight: .heavy))
-                    Text("Dawnwell keeps a copy each day for a week, and one before every restore.")
+                    Text("Dawnwell keeps a copy each day for a week, and one before every restore or import.")
                         .font(.footnote).foregroundStyle(Palette.muted)
                     if copies.isEmpty {
                         Text("No copies yet. The first one is made the next time you open the app.")

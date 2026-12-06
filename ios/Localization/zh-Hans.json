@@ -215,7 +215,6 @@
  "Save backup file": "保存备份文件",
  "Restore from a file": "从文件恢复",
  "Copies on this phone": "这台手机上的副本",
- "Dawnwell keeps a copy each day for a week, and one before every restore.": "Dawnwell 会在一周内每天保留一份副本，并在每次恢复前再保留一份。",
  "No copies yet. The first one is made the next time you open the app.": "还没有副本。下次打开应用时会生成第一份。",
  "Restore": "恢复",
  "Your data": "你的数据",
@@ -745,5 +744,6 @@
  "Help and feedback": "帮助与反馈",
  "Reminders": "提醒",
  "Your history": "你的历史记录",
- "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "食物杂念：剂量调整后的 7 天里你平均评为 %@，其他日子为 %@。"
+ "Food noise: you rated it %@ on average in the 7 days after a dose change, and %@ on other days.": "食物杂念：剂量调整后的 7 天里你平均评为 %@，其他日子为 %@。",
+ "Dawnwell keeps a copy each day for a week, and one before every restore or import.": "Dawnwell 会保留一周内每天的副本，以及每次恢复或导入前的一份副本。"
 }
