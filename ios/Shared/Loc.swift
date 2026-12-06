@@ -14,8 +14,13 @@ enum Loc {
     }
 
     /// "7 mg daily" in the user's language. Dose changes saved before 1.0 kept the English
-    /// word "daily" in the label; it is taken off before translating.
+    /// word "daily" in the label; it is taken off before translating. An earlier medicine ("Ozempic · 1 mg weekly")
+    /// ends in "weekly" the same way.
     static func doseDaily(_ label: String) -> String {
+        if label.hasSuffix(" weekly") {
+            let weeklyBase = String(label.dropLast(" weekly".count))
+            return String(localized: "\(weeklyBase) weekly")
+        }
         let base = label.hasSuffix(" daily") ? String(label.dropLast(" daily".count)) : label
         return String(localized: "\(base) daily")
     }

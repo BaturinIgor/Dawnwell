@@ -649,3 +649,15 @@
 "Tablet days" = "Dagar med tablett";
 "Water days" = "Dagar med vatten";
 "Weights" = "Vikter";
+"%@ weekly" = "%@ varje vecka";
+"Add earlier medicine" = "Lägg till tidigare läkemedel";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "Lägg till dagen du bytte till tabletter som din första tablettdos ovan. Dawnwell föreslår aldrig en dos.";
+"An earlier medicine?" = "Ett tidigare läkemedel?";
+"Daily" = "Dagligen";
+"Dose, e.g. 1 mg" = "Dos, t.ex. 1 mg";
+"How often" = "Hur ofta";
+"Medicine name" = "Läkemedlets namn";
+"On an earlier medicine that day: %@" = "Den dagen tog du ett tidigare läkemedel: %@";
+"Other" = "Annat";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "Byter du från ett annat läkemedel, till exempel en spruta? Lägg till det med startdagen så att historiken och läkarrapporten visar båda. Skriv av dosen från etiketten.";
+"Weekly" = "Varje vecka";

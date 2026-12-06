@@ -649,3 +649,15 @@
 "Tablet days" = "알약 복용일";
 "Water days" = "물 기록일";
 "Weights" = "체중";
+"%@ weekly" = "매주 %@";
+"Add earlier medicine" = "이전 약 추가";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "알약으로 바꾼 날을 위의 첫 알약 용량으로 추가하세요. Dawnwell은 용량을 제안하지 않습니다.";
+"An earlier medicine?" = "이전에 쓴 약이 있나요?";
+"Daily" = "매일";
+"Dose, e.g. 1 mg" = "용량, 예: 1 mg";
+"How often" = "얼마나 자주";
+"Medicine name" = "약 이름";
+"On an earlier medicine that day: %@" = "이날은 이전 약을 사용: %@";
+"Other" = "기타";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "주사 등 다른 약에서 바꾸시나요? 시작일과 함께 추가하면 기록과 진료용 리포트에 둘 다 표시됩니다. 용량은 라벨에서 그대로 옮겨 적으세요.";
+"Weekly" = "매주";

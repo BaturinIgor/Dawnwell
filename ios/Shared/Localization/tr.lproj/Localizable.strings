@@ -649,3 +649,15 @@
 "Tablet days" = "Tablet günleri";
 "Water days" = "Su günleri";
 "Weights" = "Kilolar";
+"%@ weekly" = "Haftalık %@";
+"Add earlier medicine" = "Önceki ilacı ekle";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "Tabletlere geçtiğiniz günü yukarıda ilk tablet dozunuz olarak ekleyin. Dawnwell asla doz önermez.";
+"An earlier medicine?" = "Önceki bir ilaç mı?";
+"Daily" = "Günlük";
+"Dose, e.g. 1 mg" = "Doz, ör. 1 mg";
+"How often" = "Ne sıklıkta";
+"Medicine name" = "İlacın adı";
+"On an earlier medicine that day: %@" = "O gün önceki bir ilaç kullanıyordunuz: %@";
+"Other" = "Diğer";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "Başka bir ilaçtan, örneğin enjeksiyondan mı geçiyorsunuz? Başlangıç günüyle ekleyin; geçmişiniz ve doktor raporu ikisini de göstersin. Dozu etiketinizden kopyalayın.";
+"Weekly" = "Haftalık";

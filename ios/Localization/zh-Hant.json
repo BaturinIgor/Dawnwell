@@ -720,5 +720,17 @@
  "Protein days": "蛋白質記錄天數",
  "Tablet days": "服藥天數",
  "Water days": "飲水記錄天數",
- "Weights": "體重"
+ "Weights": "體重",
+ "%@ weekly": "每週 %@",
+ "Add earlier medicine": "新增先前的藥物",
+ "Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose.": "請把改用藥錠的那天作為第一個藥錠劑量新增到上方。Dawnwell 從不建議劑量。",
+ "An earlier medicine?": "先前用過其他藥物嗎？",
+ "Daily": "每天",
+ "Dose, e.g. 1 mg": "劑量，例如 1 mg",
+ "How often": "頻率",
+ "Medicine name": "藥物名稱",
+ "On an earlier medicine that day: %@": "這一天使用的是先前的藥物：%@",
+ "Other": "其他",
+ "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "是從其他藥物（例如注射）換過來的嗎？請連同開始日期一起新增，這樣歷史記錄和就診報告會同時顯示兩者。劑量請照標籤抄寫。",
+ "Weekly": "每週"
 }

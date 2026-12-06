@@ -649,3 +649,15 @@
 "Tablet days" = "Dagen met pil";
 "Water days" = "Dagen met water";
 "Weights" = "Gewichten";
+"%@ weekly" = "%@ per week";
+"Add earlier medicine" = "Eerder medicijn toevoegen";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "Voeg de dag waarop je overstapte op pillen hierboven toe als je eerste pildosis. Dawnwell stelt nooit een dosis voor.";
+"An earlier medicine?" = "Een eerder medicijn?";
+"Daily" = "Dagelijks";
+"Dose, e.g. 1 mg" = "Dosis, bijv. 1 mg";
+"How often" = "Hoe vaak";
+"Medicine name" = "Naam van het medicijn";
+"On an earlier medicine that day: %@" = "Op die dag gebruikte je een eerder medicijn: %@";
+"Other" = "Anders";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "Stap je over van een ander medicijn, zoals een injectie? Voeg het toe met de startdag, zodat je geschiedenis en het rapport voor de arts allebei tonen. Neem de dosis over van je etiket.";
+"Weekly" = "Wekelijks";

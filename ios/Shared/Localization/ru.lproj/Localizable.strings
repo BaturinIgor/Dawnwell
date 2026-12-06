@@ -649,3 +649,15 @@
 "Tablet days" = "Дни с таблеткой";
 "Water days" = "Дни с водой";
 "Weights" = "Вес";
+"%@ weekly" = "%@, раз в неделю";
+"Add earlier medicine" = "Добавить прежний препарат";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "Укажите день перехода на таблетки как первую дозу таблетки выше. Dawnwell никогда не советует дозу.";
+"An earlier medicine?" = "Был другой препарат?";
+"Daily" = "Ежедневно";
+"Dose, e.g. 1 mg" = "Доза, например 1 мг";
+"How often" = "Как часто";
+"Medicine name" = "Название препарата";
+"On an earlier medicine that day: %@" = "В этот день был прежний препарат: %@";
+"Other" = "Другой";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "Переходите с другого препарата, например с уколов? Добавьте его с днём начала, чтобы в истории и отчёте для врача были оба. Дозу берите с вашей упаковки.";
+"Weekly" = "Раз в неделю";

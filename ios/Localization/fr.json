@@ -739,5 +739,17 @@
  "Protein days": "Jours avec protéines",
  "Tablet days": "Jours avec comprimé",
  "Water days": "Jours avec eau",
- "Weights": "Poids"
+ "Weights": "Poids",
+ "%@ weekly": "%@ par semaine",
+ "Add earlier medicine": "Ajouter un médicament précédent",
+ "Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose.": "Ajoutez le jour du passage aux comprimés comme première dose de comprimé ci-dessus. Dawnwell ne suggère jamais de dose.",
+ "An earlier medicine?": "Un médicament précédent ?",
+ "Daily": "Tous les jours",
+ "Dose, e.g. 1 mg": "Dose, p. ex. 1 mg",
+ "How often": "Fréquence",
+ "Medicine name": "Nom du médicament",
+ "On an earlier medicine that day: %@": "Ce jour-là, vous preniez un médicament précédent : %@",
+ "Other": "Autre",
+ "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Vous changez de médicament, par exemple après des injections ? Ajoutez-le avec son jour de début pour que l’historique et le rapport pour le médecin montrent les deux. Recopiez la dose depuis votre étiquette.",
+ "Weekly": "Chaque semaine"
 }

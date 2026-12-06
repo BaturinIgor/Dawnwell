@@ -649,3 +649,15 @@
 "Tablet days" = "Tage mit Tablette";
 "Water days" = "Tage mit Wasser";
 "Weights" = "Gewichte";
+"%@ weekly" = "%@ wöchentlich";
+"Add earlier medicine" = "Früheres Medikament hinzufügen";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "Trage den Tag des Wechsels zu Tabletten oben als deine erste Tablettendosis ein. Dawnwell empfiehlt nie eine Dosis.";
+"An earlier medicine?" = "Ein früheres Medikament?";
+"Daily" = "Täglich";
+"Dose, e.g. 1 mg" = "Dosis, z. B. 1 mg";
+"How often" = "Wie oft";
+"Medicine name" = "Name des Medikaments";
+"On an earlier medicine that day: %@" = "An diesem Tag nahmst du ein früheres Medikament: %@";
+"Other" = "Anderes";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "Wechselst du von einem anderen Medikament, etwa einer Spritze? Füge es mit dem Starttag hinzu, damit Verlauf und Arztbericht beides zeigen. Übernimm die Dosis von deiner Packung.";
+"Weekly" = "Wöchentlich";

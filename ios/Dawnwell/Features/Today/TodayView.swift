@@ -78,7 +78,7 @@ struct TodayView: View {
                     TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
                     if travelAsk { travelCard }
                     if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
-                                                              doseChanges: doseChanges.map(\.from)),
+                                                              doseChanges: doseChanges.filter { !EarlierMedicine.isEarlier($0.label) }.map(\.from)),
                        birthControlSeen != note.from {
                         birthControlCard(note)
                     }

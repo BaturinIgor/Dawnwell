@@ -649,3 +649,15 @@
 "Tablet days" = "服药天数";
 "Water days" = "饮水记录天数";
 "Weights" = "体重";
+"%@ weekly" = "每周 %@";
+"Add earlier medicine" = "添加之前的药物";
+"Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose." = "请把改用药片的那天作为第一个药片剂量添加到上方。Dawnwell 从不建议剂量。";
+"An earlier medicine?" = "之前用过其他药物吗？";
+"Daily" = "每天";
+"Dose, e.g. 1 mg" = "剂量，例如 1 mg";
+"How often" = "频率";
+"Medicine name" = "药物名称";
+"On an earlier medicine that day: %@" = "这一天使用的是之前的药物：%@";
+"Other" = "其他";
+"Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label." = "是从其他药物（例如注射）换过来的吗？请连同开始日期一起添加，这样历史记录和就诊报告会同时显示两者。剂量请照标签抄写。";
+"Weekly" = "每周";

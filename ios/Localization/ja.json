@@ -720,5 +720,17 @@
  "Protein days": "タンパク質の日",
  "Tablet days": "錠剤の日",
  "Water days": "水の日",
- "Weights": "体重"
+ "Weights": "体重",
+ "%@ weekly": "週1回 %@",
+ "Add earlier medicine": "以前の薬を追加",
+ "Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose.": "錠剤に切り替えた日を、上の最初の錠剤の用量として追加してください。Dawnwell が用量を提案することはありません。",
+ "An earlier medicine?": "以前の薬はありますか？",
+ "Daily": "毎日",
+ "Dose, e.g. 1 mg": "用量（例：1 mg）",
+ "How often": "頻度",
+ "Medicine name": "薬の名前",
+ "On an earlier medicine that day: %@": "この日は以前の薬を使用：%@",
+ "Other": "その他",
+ "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "注射など、別の薬から切り替えましたか？開始日とともに追加すると、履歴と診察用レポートに両方が表示されます。用量はラベルから写してください。",
+ "Weekly": "毎週"
 }

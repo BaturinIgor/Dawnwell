@@ -29,6 +29,12 @@ struct PastDaysView: View {
     @State private var newDoseDate = Date()
     @State private var newDose = ""
     @State private var removing: DoseChange?
+    @State private var showEarlier = false
+    @State private var earlierName = ""
+    @State private var earlierOther = false
+    @State private var earlierDose = ""
+    @State private var earlierFrequency: EarlierMedicine.Frequency = .weekly
+    @State private var earlierDate = Date()
     @State private var markedNote: Int?
     @State private var showFood = false
     @State private var symptomDetail: SymptomKind?
@@ -46,6 +52,9 @@ struct PastDaysView: View {
     private var start: String { DayKey.of(startDate) }
     private var yesterday: String { DayKey.adding(-1, to: DayKey.today()) ?? DayKey.today() }
     private var range: [String] { PastDays.days(from: start, through: yesterday) }
+    private var doseLines: [(from: String, label: String)] { doses.map { ($0.from, $0.label) } }
+    /// The days of the range that can be tablet days: after an earlier medicine, from the first tablet dose on.
+    private var tabletRange: [String] { EarlierMedicine.tabletDays(range, doses: doseLines) }
     private var earliestAllowed: Date { Calendar.current.date(byAdding: .day, value: -PastDays.maxBack, to: Date()) ?? Date() }
     private var latestAllowed: Date { DayKey.date(yesterday) ?? Date() }
     private var unit: String { profile?.weightUnit.rawValue ?? WeightUnit.kg.rawValue }
@@ -155,7 +164,8 @@ struct PastDaysView: View {
                     ForEach(Array(doses.enumerated()), id: \.offset) { i, d in
                         if i > 0 { Divider() }
                         HStack(spacing: 12) {
-                            Image(systemName: "pills.fill").foregroundStyle(Palette.accentText).frame(width: 24)
+                            Image(systemName: EarlierMedicine.isEarlier(d.label) ? "syringe.fill" : "pills.fill")
+                                .foregroundStyle(Palette.accentText).frame(width: 24)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(Loc.doseDaily(d.label)).font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
                                 let date = longDate(d.from)
@@ -198,6 +208,8 @@ struct PastDaysView: View {
                 }
                 .card()
 
+                earlierMedicineCard
+
                 everyDayQuestion
             }
             .padding(Metrics.gutter)
@@ -207,8 +219,8 @@ struct PastDaysView: View {
 
     @ViewBuilder
     private var everyDayQuestion: some View {
-        let open = PastDays.unmarked(range, in: repo.snapshot()).count
-        let date = longDate(start)
+        let open = PastDays.unmarked(tabletRange, in: repo.snapshot()).count
+        let date = longDate(tabletRange.first ?? start)
         VStack(alignment: .leading, spacing: 12) {
             if open > 0 {
                 Text("Did you take your tablet every day since \(date)?")
@@ -216,7 +228,7 @@ struct PastDaysView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("One tap marks them all. You can change any single day next.").font(.footnote).foregroundStyle(Palette.muted)
                 Button("Yes, every day") {
-                    if let p = profile { markedNote = repo.markTaken(range, profile: p) }
+                    if let p = profile { markedNote = repo.markTaken(tabletRange, profile: p) }
                     Analytics.send(.pastDaysAllTaken)
                     openDays(at: range.first)
                 }
@@ -229,6 +241,57 @@ struct PastDaysView: View {
             }
         }
         .card(Palette.accentSoft)
+    }
+
+    private var earlierMedicineCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button { withAnimation { showEarlier.toggle() } } label: {
+                HStack {
+                    Label("An earlier medicine?", systemImage: "syringe").font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Image(systemName: showEarlier ? "chevron.up" : "chevron.down").foregroundStyle(Palette.muted)
+                }
+                .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("past-earlier-toggle")
+            if showEarlier {
+                Text("Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.")
+                    .font(.footnote).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+                FlowLayout {
+                    ForEach(EarlierMedicine.names, id: \.self) { name in
+                        ChipView(label: name, selected: !earlierOther && earlierName == name) { earlierOther = false; earlierName = name }
+                    }
+                    ChipView(label: String(localized: "Other"), selected: earlierOther) { earlierOther = true; earlierName = "" }
+                }
+                if earlierOther {
+                    TextField("Medicine name", text: $earlierName).fieldStyle().accessibilityIdentifier("past-earlier-name")
+                }
+                TextField("Dose, e.g. 1 mg", text: $earlierDose).fieldStyle().accessibilityIdentifier("past-earlier-dose")
+                Picker("How often", selection: $earlierFrequency) {
+                    Text("Weekly").tag(EarlierMedicine.Frequency.weekly)
+                    Text("Daily").tag(EarlierMedicine.Frequency.daily)
+                }
+                .pickerStyle(.segmented)
+                HStack {
+                    Text("Started on").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.inkSoft)
+                    Spacer()
+                    DatePicker("Started on", selection: $earlierDate, in: earliestAllowed...Date(), displayedComponents: .date).labelsHidden()
+                }
+                Text("Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose.")
+                    .font(.footnote).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+                Button("Add earlier medicine") {
+                    if repo.addEarlierMedicine(name: earlierName, dose: earlierDose, frequency: earlierFrequency, from: DayKey.of(earlierDate)) {
+                        Analytics.send(.featureUsed, ["feature": "earlier_medicine"])
+                        earlierName = ""; earlierDose = ""; earlierOther = false; showEarlier = false
+                    }
+                }
+                .buttonStyle(FilledButtonStyle(kind: .secondary))
+                .disabled(EarlierMedicine.label(name: earlierName, dose: earlierDose, frequency: earlierFrequency) == nil)
+                .accessibilityIdentifier("past-earlier-add")
+            }
+        }
+        .card()
     }
 
     // MARK: Days
@@ -325,7 +388,22 @@ struct PastDaysView: View {
         }
     }
 
+    @ViewBuilder
     private func tabletCard(_ tablet: PastDays.Tablet) -> some View {
+        if let earlier = EarlierMedicine.on(current, doses: doseLines) {
+            // Before the switch to tablets there is no tablet to mark.
+            let label = Loc.doseDaily(earlier)
+            Label { Text("On an earlier medicine that day: \(label)") } icon: { Image(systemName: "syringe.fill").foregroundStyle(Palette.accentText) }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card()
+        } else {
+            tabletButtons(tablet)
+        }
+    }
+
+    private func tabletButtons(_ tablet: PastDays.Tablet) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Tablet").font(.system(size: 17, weight: .heavy))
             HStack(spacing: 8) {

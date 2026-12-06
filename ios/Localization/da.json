@@ -739,5 +739,17 @@
  "Protein days": "Dage med protein",
  "Tablet days": "Dage med tablet",
  "Water days": "Dage med vand",
- "Weights": "Vægt"
+ "Weights": "Vægt",
+ "%@ weekly": "%@ ugentligt",
+ "Add earlier medicine": "Tilføj tidligere medicin",
+ "Add the day you switched to tablets as your first tablet dose above. Dawnwell never suggests a dose.": "Tilføj dagen, du skiftede til tabletter, som din første tabletdosis ovenfor. Dawnwell foreslår aldrig en dosis.",
+ "An earlier medicine?": "En tidligere medicin?",
+ "Daily": "Dagligt",
+ "Dose, e.g. 1 mg": "Dosis, f.eks. 1 mg",
+ "How often": "Hvor ofte",
+ "Medicine name": "Medicinens navn",
+ "On an earlier medicine that day: %@": "Den dag tog du en tidligere medicin: %@",
+ "Other": "Andet",
+ "Switching from another medicine, such as an injection? Add it with the day you started, so your history and visit report show both. Copy the dose from your label.": "Skifter du fra anden medicin, for eksempel en indsprøjtning? Tilføj den med startdagen, så historik og lægerapport viser begge. Skriv dosis af fra din etiket.",
+ "Weekly": "Ugentligt"
 }
