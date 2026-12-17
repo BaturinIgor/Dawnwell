@@ -84,4 +84,4 @@ Dawnwell is a tracker and reminder app for people already prescribed an oral GLP
 
 No account or sign-in is needed. To try the subscription, use the sandbox account; Plus unlocks the PDF report on the Report tab.
 
-Apple Health is read-only and used only to show weight on the Progress chart.
+Apple Health is read-only and used only to show weight, steps and strength workouts on the Progress tab. Nothing from Health is saved or sent anywhere.
