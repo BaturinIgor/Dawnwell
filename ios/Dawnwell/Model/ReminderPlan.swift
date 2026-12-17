@@ -45,6 +45,8 @@ struct ReminderPlan: Equatable {
         var custom: [CustomReminder] = []
         /// The home time zone when the user keeps the tablet reminder on home time while travelling.
         var home: TimeZone? = nil
+        /// A rough day: no protein reminder for today. Other days are not touched.
+        var quietToday: Bool = false
     }
 
     /// Days ahead to schedule. iOS keeps at most 64 pending requests; this stays well under.
@@ -90,7 +92,7 @@ struct ReminderPlan: Equatable {
                 guard let t = at(offset, c.hour, c.minute), t > now else { continue }
                 items.append(Item(kind: .custom, id: "custom-\(c.id.uuidString)-\(key)", at: t, title: c.title, body: c.body))
             }
-            if i.remindProtein, let t = at(offset, proteinHour, 0), t > now, !(offset == 0 && i.proteinToday >= i.proteinTarget) {
+            if i.remindProtein, let t = at(offset, proteinHour, 0), t > now, !(offset == 0 && (i.quietToday || i.proteinToday >= i.proteinTarget)) {
                 let body = offset == 0 && i.proteinToday > 0
                     ? String(localized: "You're at \(i.proteinToday) of \(i.proteinTarget) g today. A protein snack helps.")
                     : String(localized: "How's your protein today? Log what you've eaten.")
