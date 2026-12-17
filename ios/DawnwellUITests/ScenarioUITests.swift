@@ -257,6 +257,91 @@ final class ScenarioUITests: XCTestCase {
         snap("12-report-since")
     }
 
+    /// 1.5 on demo data: a rough day on Today, the cost of the tablets, and "your usual" foods.
+    func testScreensOf15() {
+        let app = XCUIApplication()
+        func open(_ args: [String]) {
+            app.terminate()
+            app.launchArguments = ["-demo", "-design"] + args + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+        }
+        func scrollTo(_ e: XCUIElement) {
+            for _ in 0..<12 where !(e.exists && e.isHittable) { app.swipeUp() }
+        }
+
+        // A rough day: marked from the symptoms card, targets go, the way back is one tap.
+        open([])
+        allowAlerts(timeout: 4)
+        // The choice is kept on the phone, so a run that stopped half way may have left it on.
+        if app.buttons["rough-off"].waitForExistence(timeout: 3) { app.buttons["rough-off"].tap() }
+        let nausea = app.buttons["Nausea"].firstMatch
+        scrollTo(nausea)
+        nausea.tap()
+        let mark = app.buttons["rough-mark"]
+        scrollTo(mark)
+        XCTAssertTrue(mark.exists, "no way to mark a rough day after a symptom")
+        mark.tap()
+        XCTAssertTrue(app.staticTexts["A rough day"].waitForExistence(timeout: 5), "rough day card missing")
+        XCTAssertTrue(app.staticTexts["Any protein counts today."].exists, "protein card still asks for the target")
+        XCTAssertFalse(app.staticTexts["Fiber"].exists, "fibre target is still on Today")
+        for _ in 0..<8 { app.swipeDown() }
+        snap("18-today-rough-day")
+        let off = app.buttons["rough-off"]
+        scrollTo(off)
+        off.tap()
+        XCTAssertFalse(app.staticTexts["A rough day"].waitForExistence(timeout: 2), "card stays after going back to normal")
+
+        // The cost of the tablets.
+        open(["-design-screen", "medication"])
+        let row = app.buttons["cost-row"]
+        scrollTo(row)
+        XCTAssertTrue(row.exists, "cost row missing")
+        row.tap()
+        let price = app.textFields["cost-price"]
+        XCTAssertTrue(price.waitForExistence(timeout: 5))
+        // The two numbers are kept on the phone, so an earlier run may have left them.
+        if app.buttons["Clear"].waitForExistence(timeout: 1) { app.buttons["Clear"].tap() }
+        price.tap()
+        price.typeText("60")
+        let tablets = app.textFields["cost-tablets"]
+        tablets.tap()
+        tablets.typeText("30")
+        XCTAssertTrue(app.staticTexts["One tablet"].waitForExistence(timeout: 5), "no summary after both numbers")
+        XCTAssertTrue(app.staticTexts["$2.00"].exists, "price of one tablet")
+        snap("19-cost")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["missing-row"].exists || { scrollTo(app.buttons["missing-row"]); return app.buttons["missing-row"].exists }(), "What is missing? row")
+
+        // Movement next to protein, on the Progress tab with Plus.
+        open(["-design-plus", "-design-tab", "1"])
+        let protein = app.staticTexts["Protein a day"]
+        scrollTo(protein)
+        XCTAssertTrue(app.staticTexts["Movement"].exists, "movement card missing on Progress")
+        XCTAssertTrue(app.staticTexts["Strength training"].exists)
+        XCTAssertTrue(protein.exists)
+        snap("21-progress-movement")
+
+        // Your usual: the same meal twice, then it is offered in one tap.
+        open([])
+        for _ in 0..<2 {
+            let add = app.buttons["Add a meal"]
+            scrollTo(add)
+            add.tap()
+            let text = app.textFields["food-text"]
+            XCTAssertTrue(text.waitForExistence(timeout: 5))
+            text.tap()
+            text.typeText("Oat bowl")
+            app.buttons["Add"].tap()
+            XCTAssertTrue(app.staticTexts["Oat bowl"].waitForExistence(timeout: 5))
+        }
+        let add = app.buttons["Add a meal"]
+        scrollTo(add)
+        add.tap()
+        XCTAssertTrue(app.staticTexts["Your usual"].waitForExistence(timeout: 5), "usual foods not offered after two logs")
+        XCTAssertTrue(app.buttons["usual-food"].firstMatch.exists)
+        snap("20-your-usual")
+    }
+
     /// 1.3 screens on demo data with Plus: bowel movements, symptom tips, weight pace, body, own reminders, Health.
     func testScreensOf13() {
         let app = XCUIApplication()
