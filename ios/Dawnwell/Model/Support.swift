@@ -12,12 +12,12 @@ enum Support {
 
     /// A mailto link with the app version, iOS version and device model, so the first reply
     /// does not have to ask for them. Nothing about the user's health is added.
-    static func mailURL(appVersion: String, build: String, system: String, device: String) -> URL? {
+    static func mailURL(appVersion: String, build: String, system: String, device: String, subject: String = "Dawnwell feedback") -> URL? {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = email
         parts.queryItems = [
-            URLQueryItem(name: "subject", value: "Dawnwell feedback"),
+            URLQueryItem(name: "subject", value: subject),
             URLQueryItem(name: "body", value: "\n\n—\nDawnwell \(appVersion) (\(build)) · iOS \(system) · \(device)"),
         ]
         // Some mail apps read a bare "+" as a space, so encode it.

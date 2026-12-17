@@ -25,10 +25,13 @@ struct MedicationView: View {
     @State private var stepDose = ""
     @State private var showPastDays = false
     @State private var showCustom = false
+    @State private var showCost = false
 
     private var repo: Repository { Repository(context: context) }
 
-    private var supportMail: URL? {
+    private var supportMail: URL? { mail(subject: "Dawnwell feedback") }
+
+    private func mail(subject: String) -> URL? {
         let info = Bundle.main.infoDictionary
         var sys = utsname()
         uname(&sys)
@@ -37,7 +40,8 @@ struct MedicationView: View {
             appVersion: info?["CFBundleShortVersionString"] as? String ?? "?",
             build: info?["CFBundleVersion"] as? String ?? "?",
             system: UIDevice.current.systemVersion,
-            device: model
+            device: model,
+            subject: subject
         )
     }
 
@@ -79,6 +83,16 @@ struct MedicationView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("past-days-medication")
+                    Button { showCost = true } label: {
+                        HStack {
+                            labelled("Cost of your tablets", "What a pack costs and what you have spent")
+                            Spacer()
+                            Image(systemName: "creditcard").foregroundStyle(Palette.muted)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("cost-row")
                     NavigationLink(value: "data") {
                         HStack {
                             labelled("Your data", "Backup file and copies on this phone")
@@ -103,6 +117,22 @@ struct MedicationView: View {
                             .card()
                         }
                         .buttonStyle(.plain)
+                    }
+                    if let missing = mail(subject: "Dawnwell: what is missing?") {
+                        Button {
+                            openURL(missing) { opened in
+                                if opened { Analytics.send(.feedbackSent, ["channel": "missing"]) }
+                            }
+                        } label: {
+                            HStack {
+                                labelled("What is missing?", "Tell us what you would like Dawnwell to do")
+                                Spacer()
+                                Image(systemName: "lightbulb").foregroundStyle(Palette.muted)
+                            }
+                            .card()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("missing-row")
                     }
                     Link(destination: ReviewPrompt.writeReviewURL) {
                         HStack {
@@ -145,6 +175,7 @@ struct MedicationView: View {
         .sheet(item: $paywall) { PaywallView(source: $0) }
         .sheet(isPresented: $showPastDays) { PastDaysView(source: "medication") }
         .sheet(isPresented: $showCustom) { CustomRemindersView() }
+        .sheet(isPresented: $showCost) { CostView() }
         .navigationTitle("Medication")
         .navigationBarTitleDisplayMode(.inline)
     }
