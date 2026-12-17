@@ -11,6 +11,22 @@ struct LogFoodView: View {
     @State private var picked: Set<String> = []
     @State private var customName = ""
     @State private var customGrams = ""
+    @State private var pickedUsual: Set<String> = []
+    @Query private var history: [FoodEntry]
+
+    init(day: String) {
+        self.day = day
+        let since = Calendar.current.date(byAdding: .day, value: -FoodHistory.windowDays, to: Date()) ?? .distantPast
+        _history = Query(filter: #Predicate<FoodEntry> { $0.at >= since }, sort: \.at, order: .reverse)
+    }
+
+    /// Meals this person logs again and again. Left out while searching, so a search shows only what matches.
+    private var usuals: [FoodHistory.Usual] {
+        query.trimmingCharacters(in: .whitespaces).isEmpty
+            ? FoodHistory.usuals(history.map { FoodHistory.Row(name: $0.name, protein: $0.protein, at: $0.at) })
+            : []
+    }
+    private var chosenUsual: [FoodHistory.Usual] { usuals.filter { pickedUsual.contains($0.id) } }
 
     private var list: [Food] {
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
@@ -26,8 +42,8 @@ struct LogFoodView: View {
         // Protein is optional: many people just write down what they ate.
         return (name, max(0, Int(customGrams.trimmingCharacters(in: .whitespaces)) ?? 0))
     }
-    private var total: Int { chosen.reduce(0) { $0 + $1.protein } + (custom?.protein ?? 0) }
-    private var count: Int { chosen.count + (custom == nil ? 0 : 1) }
+    private var total: Int { chosen.reduce(0) { $0 + $1.protein } + chosenUsual.reduce(0) { $0 + $1.protein } + (custom?.protein ?? 0) }
+    private var count: Int { chosen.count + chosenUsual.count + (custom == nil ? 0 : 1) }
 
     var body: some View {
         NavigationStack {
@@ -53,6 +69,33 @@ struct LogFoodView: View {
                     Text("What did you eat?")
                 } footer: {
                     Text("Write it in your own words. Or pick foods below to count protein.")
+                }
+                if !usuals.isEmpty {
+                    Section {
+                        ForEach(usuals) { u in
+                            let on = pickedUsual.contains(u.id)
+                            Button {
+                                if on { pickedUsual.remove(u.id) } else { pickedUsual.insert(u.id) }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Text(Loc.text(u.name)).font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    if u.protein > 0 {
+                                        let protein = u.protein
+                                        Text("\(protein) g").font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.warmDark)
+                                    }
+                                    Image(systemName: on ? "checkmark.circle.fill" : "plus.circle")
+                                        .font(.system(size: 26))
+                                        .foregroundStyle(Palette.accentText)
+                                }
+                                .frame(minHeight: 52)
+                            }
+                            .accessibilityLabel(on ? Text("Remove \(Loc.text(u.name))") : Text("Add \(Loc.text(u.name))"))
+                            .accessibilityIdentifier("usual-food")
+                        }
+                    } header: {
+                        Text("Your usual")
+                    }
                 }
                 Section {
                     ForEach(list) { f in
@@ -93,7 +136,7 @@ struct LogFoodView: View {
                     Button("Add") {
                         // A past day's food is placed at that meal's usual time on that day.
                         let at = day == DayKey.today() ? Date() : (PastDays.time(on: day, meal: meal) ?? Date())
-                        Repository(context: context).addFoods(chosen, custom: custom, meal: meal, day: day, at: at)
+                        Repository(context: context).addFoods(chosen, usual: chosenUsual, custom: custom, meal: meal, day: day, at: at)
                         Analytics.send(.entryAdded, day == DayKey.today() ? ["section": "meals"] : ["section": "meals", "from": "past"])
                         dismiss()
                     }
