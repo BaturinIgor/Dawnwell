@@ -21,7 +21,8 @@ enum ReminderScheduler {
             doseStepDay: PlusStore.shared.isPlus ? UserDefaults.standard.string(forKey: Plus.DoseStep.dayKey) : nil,
             doseStepLabel: UserDefaults.standard.string(forKey: Plus.DoseStep.labelKey) ?? "",
             custom: PlusStore.shared.isPlus ? CustomReminder.load() : [],
-            home: TravelTime.home(UserDefaults.standard.string(forKey: TravelTime.homeKey) ?? ""))
+            home: TravelTime.home(UserDefaults.standard.string(forKey: TravelTime.homeKey) ?? ""),
+            quietToday: RoughDay.contains(UserDefaults.standard.string(forKey: RoughDay.key) ?? "", day: today))
     }
 
     static func sync(repo: Repository) async {

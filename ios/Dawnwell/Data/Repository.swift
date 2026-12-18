@@ -88,9 +88,12 @@ struct Repository {
         save()
     }
 
-    func addFoods(_ picked: [Food], custom: (name: String, protein: Int)?, meal: Meal, day key: String, at: Date = Date()) {
+    func addFoods(_ picked: [Food], usual: [FoodHistory.Usual] = [], custom: (name: String, protein: Int)?, meal: Meal, day key: String, at: Date = Date()) {
         for f in picked {
             context.insert(FoodEntry(day: key, name: f.name, protein: f.protein, meal: meal, at: at))
+        }
+        for u in usual {
+            context.insert(FoodEntry(day: key, name: u.name, protein: u.protein, meal: meal, at: at))
         }
         if let custom {
             let name = custom.name.trimmingCharacters(in: .whitespaces)

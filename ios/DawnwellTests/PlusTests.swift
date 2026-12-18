@@ -140,7 +140,7 @@ final class PlusGroupTests: XCTestCase {
 
     func testEveryFeatureIsInOneGroupOnly() {
         XCTAssertEqual(Set(Plus.benefits).count, Plus.benefits.count, "a feature appears in two groups")
-        XCTAssertEqual(Plus.benefits.count, 9, "nothing the paywall promised before went missing")
+        XCTAssertEqual(Plus.benefits.count, 10, "nothing the paywall promised before went missing")
     }
 
     func testWhatWasPromisedBeforeIsStillListed() {

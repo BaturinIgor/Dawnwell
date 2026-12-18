@@ -68,7 +68,7 @@ enum Plus {
             case .understand: String(localized: "Insights, symptoms around each dose change and your week at a glance.")
             case .visit: String(localized: "A PDF report with charts, for 90 days or since your last visit, and a spreadsheet of everything.")
             case .reminders: String(localized: "Your own reminders and one on the day of your next dose step.")
-            case .progress: String(localized: "Weight pace, body measurements and private progress photos.")
+            case .progress: String(localized: "Weight pace, body measurements, steps and private progress photos.")
             }
         }
 
@@ -91,6 +91,7 @@ enum Plus {
             case .progress: [
                 String(localized: "Your weight trend: weekly pace and a 7-day average"),
                 String(localized: "Body measurements and private progress photos"),
+                String(localized: "Steps and strength training from Apple Health, next to your protein"),
             ]
             }
         }
@@ -111,7 +112,7 @@ enum Plus {
         case insights, weekSummary = "week_summary", doseHistory = "dose_history", reportPDF = "report_pdf"
         case report90 = "report_90", csvExport = "csv_export", design
         case doseStep = "dose_step", reportCustom = "report_custom"
-        case weightTrend = "weight_trend", body, reminders
+        case weightTrend = "weight_trend", body, reminders, movement
         /// Offered unasked: right after onboarding, and once on day 3–5 (see `SoftOffer`).
         case weekWidget = "week_widget", afterOnboarding = "after_onboarding", earlyDays = "early_days"
 

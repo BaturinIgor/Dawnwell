@@ -14,6 +14,8 @@ struct ProgressScreen: View {
     @State private var health = HealthWeight.shared
     @State private var healthOn = HealthWeight.isEnabled
     @State private var healthNote: String?
+    @State private var activity = HealthActivity.shared
+    @State private var activityOn = HealthActivity.isEnabled
     @State private var store = PlusStore.shared
     @State private var paywall: Plus.Source?
     @State private var pastDay: String?
@@ -36,6 +38,7 @@ struct ProgressScreen: View {
                     weightCard(stats)
                     BodyCard(paywall: $paywall).id("body")
                     proteinCard(stats).id("protein")
+                    movementCard().id("movement")
                     doseCard(doses).id("doses")
                     insightsCard(insights).id("insights")
                     tabletCard(stats)
@@ -426,6 +429,84 @@ struct ProgressScreen: View {
             Text("Enough protein helps you keep muscle while you lose weight.").font(.footnote).foregroundStyle(Palette.muted)
         }
         .card()
+    }
+
+    // MARK: Movement (Plus)
+
+    private func movementCard() -> some View {
+        let byDay = Dictionary(grouping: foods, by: \.day).mapValues { $0.reduce(0) { $0 + $1.protein } }
+        let summary = Movement.make(
+            steps: activity.steps, workouts: activity.workouts,
+            manualStrength: Dictionary(days.map { ($0.day, $0.strength) }, uniquingKeysWith: max),
+            protein: byDay, today: DayKey.today())
+        let now = summary.now, before = summary.before
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Movement").font(.system(size: 17, weight: .heavy))
+                Spacer()
+                Text("Last 7 days").font(.footnote.weight(.bold)).foregroundStyle(Palette.muted)
+            }
+            PlusPreview(isPlus: store.isPlus, unlock: "See your movement with Plus", action: { paywall = .movement }) {
+                VStack(alignment: .leading, spacing: 12) {
+                    if activityOn {
+                        moveRow("figure.walk", Text("Steps a day"),
+                                value: Text(verbatim: now.averageSteps.map { $0.formatted() } ?? "–"),
+                                trend: Movement.trend(now.averageSteps, before.averageSteps))
+                    }
+                    let days = now.strengthDays
+                    let n = now.strengthMinutes
+                    moveRow("dumbbell.fill", Text("Strength training"), value: Text("\(days) of 7 days"),
+                            detail: n > 0 ? Text("\(n) min in total") : nil,
+                            trend: Movement.trend(now.strengthMinutes, before.strengthMinutes))
+                    let value = now.averageProtein ?? 0
+                    moveRow("fork.knife", Text("Protein a day"),
+                            value: now.averageProtein == nil ? Text(verbatim: "–") : Text("\(value) g"),
+                            trend: Movement.trend(now.averageProtein, before.averageProtein))
+                    if HealthActivity.isAvailable {
+                        if activityOn {
+                            Label("Steps and workouts stay in Apple Health and are not copied to iCloud.", systemImage: "heart.fill")
+                                .font(.footnote).foregroundStyle(Palette.muted)
+                        } else {
+                            Button {
+                                Task {
+                                    await activity.connect()
+                                    activityOn = HealthActivity.isEnabled
+                                    if activityOn { Analytics.send(.featureUsed, ["feature": "health_activity"]) }
+                                }
+                            } label: {
+                                Label("Get steps and workouts from Apple Health", systemImage: "heart.fill")
+                            }
+                            .buttonStyle(FilledButtonStyle(kind: .secondary))
+                            .accessibilityIdentifier("activity-connect")
+                        }
+                    }
+                    Text("Numbers only. Ask your care team what is right for you.").font(.footnote).foregroundStyle(Palette.muted)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .task { if activityOn { await activity.refresh() } }
+    }
+
+    private func moveRow(_ symbol: String, _ title: Text, value: Text, detail: Text? = nil, trend: Int?) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Image(systemName: symbol).foregroundStyle(Palette.accentText).frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                title.font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                if let detail { detail.font(.footnote).foregroundStyle(Palette.muted) }
+            }
+            Spacer()
+            value.font(.subheadline.weight(.heavy)).foregroundStyle(Palette.ink)
+            if let trend {
+                // Neutral colour: more or less movement is not good or bad here, Dawnwell only shows it.
+                Image(systemName: trend > 0 ? "arrow.up" : "arrow.down")
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(Palette.muted)
+                    .accessibilityLabel(trend > 0 ? Text("More than the week before") : Text("Less than the week before"))
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Tablet

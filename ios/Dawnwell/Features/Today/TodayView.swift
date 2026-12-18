@@ -24,6 +24,10 @@ struct TodayView: View {
     @AppStorage(TravelTime.answeredKey) private var answeredZone = ""
     /// Bumped when the phone's time zone changes, so the card is worked out again.
     @State private var zoneTick = 0
+    @AppStorage(RoughDay.key) private var roughDays = ""
+    @AppStorage("roughOfferDismissedDay") private var roughOfferDismissed = ""
+    /// The last two months of meals, for the one-tap "usual" foods.
+    @Query private var foodHistory: [FoodEntry]
 
     private let key: String
     @State private var showFood = false
@@ -32,6 +36,8 @@ struct TodayView: View {
     init(day: String = DayKey.today()) {
         key = day
         _foods = Query(filter: #Predicate<FoodEntry> { $0.day == day }, sort: \.at)
+        let since = Calendar.current.date(byAdding: .day, value: -FoodHistory.windowDays, to: Date()) ?? .distantPast
+        _foodHistory = Query(filter: #Predicate<FoodEntry> { $0.at >= since }, sort: \.at, order: .reverse)
         _symptoms = Query(filter: #Predicate<SymptomEntry> { $0.day == day }, sort: \.at)
     }
 
@@ -39,6 +45,14 @@ struct TodayView: View {
     private var profile: Profile? { profiles.first }
     private var today: DayLog? { days.first { $0.day == key } }
     private var protein: Int { foods.reduce(0) { $0 + $1.protein } }
+    private var rough: Bool { RoughDay.contains(roughDays, day: key) }
+    private var offerRough: Bool {
+        roughOfferDismissed != key
+            && RoughDay.shouldOffer(severities: symptoms.filter { $0.kind != .good }.map(\.severity), isOn: rough)
+    }
+    private var usuals: [FoodHistory.Usual] {
+        FoodHistory.usuals(foodHistory.map { FoodHistory.Row(name: $0.name, protein: $0.protein, at: $0.at) })
+    }
 
     var body: some View {
         NavigationStack {
@@ -76,6 +90,7 @@ struct TodayView: View {
                         }
                     }
                     TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
+                    if rough { roughCard } else if offerRough { roughOffer }
                     if travelAsk { travelCard }
                     if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
                                                               doseChanges: doseChanges.filter { !EarlierMedicine.isEarlier($0.label) }.map(\.from)),
@@ -89,22 +104,23 @@ struct TodayView: View {
                     }
                     proteinCard(target: profile.proteinTarget)
                     HStack(spacing: 12) {
+                        // On a rough day only water stays: it is the one that helps with how you feel.
                         MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
                                     less: "Less water", more: "More water") { delta in
                             repo.updateDay(key) { $0.water = max(0, $0.water + delta) }
                             if delta > 0 { Analytics.send(.entryAdded, ["section": "water"]) }
                         }
-                        MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
+                        if !rough { MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
                                     less: "Less fiber", more: "More fiber", step: 5) { delta in
                             repo.updateDay(key) { $0.fiber = max(0, $0.fiber + delta) }
                             if delta > 0 { Analytics.send(.entryAdded, ["section": "fiber"]) }
-                        }
+                        } }
                     }
-                    MiniCounter(title: String(localized: "Strength"), value: today?.strength ?? 0, goal: nil, unit: String(localized: "min"),
+                    if !rough { MiniCounter(title: String(localized: "Strength"), value: today?.strength ?? 0, goal: nil, unit: String(localized: "min"),
                                 less: "Less strength training", more: "More strength training", step: 10) { delta in
                         repo.updateDay(key) { $0.strength = max(0, $0.strength + delta) }
                         if delta > 0 { Analytics.send(.entryAdded, ["section": "strength"]) }
-                    }
+                    } }
                     BowelCard(count: today?.bowel, daysSince: Bowel.daysSince(days.filter { ($0.bowel ?? 0) > 0 && $0.day < key }.map(\.day).max())) { n in
                         repo.setBowel(n, day: key)
                         Analytics.send(.entryAdded, ["section": "bowel"])
@@ -154,13 +170,16 @@ struct TodayView: View {
                 RingView(progress: Double(protein) / Double(max(1, target))) {
                     VStack(spacing: 0) {
                         Text("\(protein)").font(.system(size: 26, weight: .heavy)).foregroundStyle(Palette.ink)
-                        Text("of \(target) g").font(.caption).foregroundStyle(Palette.muted)
+                        if rough { Text("g so far").font(.caption).foregroundStyle(Palette.muted) }
+                        else { Text("of \(target) g").font(.caption).foregroundStyle(Palette.muted) }
                     }
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Protein today").font(.subheadline.weight(.bold)).foregroundStyle(Palette.inkSoft)
                     Group {
-                        if protein >= target {
+                        if rough {
+                            Text("Any protein counts today.")
+                        } else if protein >= target {
                             Text("Target reached. Nice work.")
                         } else {
                             Text("\(target - protein) g to go. Protein helps you keep muscle.")
@@ -170,7 +189,7 @@ struct TodayView: View {
                 }
             }
             FlowLayout {
-                ForEach(Catalog.quickFoods) { f in
+                ForEach(FoodHistory.chips(usuals)) { f in
                     Button {
                         repo.addFood(f, meal: Meal.at(Date()), day: key)
                         Analytics.send(.entryAdded, ["section": "meals"])
@@ -369,8 +388,64 @@ struct TodayView: View {
                     }
                 }
             }
+            if !rough, !offerRough, symptoms.contains(where: { $0.kind != .good }) {
+                Button("Mark today as a rough day") { setRough(true) }
+                    .font(.subheadline.weight(.bold))
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("rough-mark")
+            }
         }
         .card()
+    }
+
+    // MARK: Rough day
+
+    private var roughCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("A rough day", systemImage: "cloud.fill")
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(Palette.warmInk)
+            Text("Targets are paused today. Log what you can: any bit counts.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Back to normal") { setRough(false) }
+                .font(.subheadline.weight(.bold))
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("rough-off")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(Palette.warmSoft)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var roughOffer: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Is it a rough day?", systemImage: "cloud")
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(Palette.warmInk)
+            Text("Pause today's targets and the protein reminder. You can switch back any time.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button("Pause targets") { setRough(true) }
+                    .buttonStyle(FilledButtonStyle())
+                    .accessibilityIdentifier("rough-on")
+                Button("Not now") { roughOfferDismissed = key }
+                    .buttonStyle(FilledButtonStyle(kind: .secondary))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(Palette.warmSoft)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func setRough(_ on: Bool) {
+        roughDays = RoughDay.setting(on, day: key, in: roughDays)
+        if on { Analytics.send(.featureUsed, ["feature": "rough_day"]) }
+        let r = repo
+        Task { await ReminderScheduler.sync(repo: r) }
     }
 
     // MARK: Actions
