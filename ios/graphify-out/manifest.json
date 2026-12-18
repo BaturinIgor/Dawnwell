@@ -1,0 +1,1022 @@
+{
+  "AppStore/listing/da.json": {
+    "mtime": 1797543211.7400858,
+    "seen": 1797545739.166944,
+    "ast_hash": "da2fd12431333c88802d602282244b51",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/de-DE.json": {
+    "mtime": 1797543211.7402217,
+    "seen": 1797545739.166948,
+    "ast_hash": "7e2330dfc133921c53bd15029c74d4f1",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/en-AU.json": {
+    "mtime": 1797543211.7403295,
+    "seen": 1797545739.16695,
+    "ast_hash": "9f74313023bfa8a66c5cb6232aaef2bd",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/en-CA.json": {
+    "mtime": 1797543211.7404325,
+    "seen": 1797545739.16695,
+    "ast_hash": "674ba6ff4ba3423a6ba817c76af2ead3",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/en-GB.json": {
+    "mtime": 1797543211.740537,
+    "seen": 1797545739.166951,
+    "ast_hash": "9f74313023bfa8a66c5cb6232aaef2bd",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/en-US.json": {
+    "mtime": 1797543211.7406352,
+    "seen": 1797545739.166952,
+    "ast_hash": "674ba6ff4ba3423a6ba817c76af2ead3",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/es-ES.json": {
+    "mtime": 1797543211.7407384,
+    "seen": 1797545739.1669528,
+    "ast_hash": "de9a696a8d7bdce180d2c57195d0f3c6",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/es-MX.json": {
+    "mtime": 1797543211.7408297,
+    "seen": 1797545739.1669528,
+    "ast_hash": "95ebab27d1caf6da391059ddeedc5b9f",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/fi.json": {
+    "mtime": 1797543211.7409208,
+    "seen": 1797545739.166954,
+    "ast_hash": "9cc692a634f2e9e1e49c5d545b34f041",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/fr-CA.json": {
+    "mtime": 1797543211.7410145,
+    "seen": 1797545739.166954,
+    "ast_hash": "1b2449b62ef83e7b8958d2400ab7240b",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/fr-FR.json": {
+    "mtime": 1797543211.741111,
+    "seen": 1797545739.166955,
+    "ast_hash": "1b2449b62ef83e7b8958d2400ab7240b",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/it.json": {
+    "mtime": 1797543211.7412112,
+    "seen": 1797545739.166956,
+    "ast_hash": "eb23e4579ec1cf9c5a018d6944df6ee7",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/ja.json": {
+    "mtime": 1797543211.7413101,
+    "seen": 1797545739.166956,
+    "ast_hash": "9d4920df628729359fa6922ebdc5b28f",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/ko.json": {
+    "mtime": 1797543211.7415047,
+    "seen": 1797545739.1669571,
+    "ast_hash": "820ecc40c412c0f11b29edffe0330d92",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/nl-NL.json": {
+    "mtime": 1797543211.7416234,
+    "seen": 1797545739.1669571,
+    "ast_hash": "2f6d45cdd6a3242830a52c795f86ba63",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/no.json": {
+    "mtime": 1797543211.741727,
+    "seen": 1797545739.166958,
+    "ast_hash": "f107d45e6697119a1652b6a1c03f1a07",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/pl.json": {
+    "mtime": 1797543211.7418327,
+    "seen": 1797545739.166959,
+    "ast_hash": "269783d06a88e69f5fd7c8ceab6164ae",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/pt-BR.json": {
+    "mtime": 1797543211.7419336,
+    "seen": 1797545739.166959,
+    "ast_hash": "d9a6a711fa95909614541724b0e3d7f4",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/pt-PT.json": {
+    "mtime": 1797543211.7421193,
+    "seen": 1797545739.1669602,
+    "ast_hash": "a1038f1e0cdacbe715dc5e9c037689af",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/ru.json": {
+    "mtime": 1797543211.7422287,
+    "seen": 1797545739.1669602,
+    "ast_hash": "09962b0523dfb137ecf5270ce0fbf9cc",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/sv.json": {
+    "mtime": 1797543211.7423236,
+    "seen": 1797545739.166961,
+    "ast_hash": "4f577ccbadf5e8b5e862dbbcc1c8e5a8",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/tr.json": {
+    "mtime": 1797543211.7424183,
+    "seen": 1797545739.166961,
+    "ast_hash": "9d21eaf2212e05241c972da1686a6c6e",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/zh-Hans.json": {
+    "mtime": 1797543211.7425075,
+    "seen": 1797545739.166962,
+    "ast_hash": "c28f12fbda4c2b6b4988110dd3202aa4",
+    "semantic_hash": ""
+  },
+  "AppStore/listing/zh-Hant.json": {
+    "mtime": 1797543211.7425973,
+    "seen": 1797545739.1669629,
+    "ast_hash": "0aa98ed2a28b960d9fbabe0a7908e5aa",
+    "semantic_hash": ""
+  },
+  "AppStore/products.json": {
+    "mtime": 1795714736.8754392,
+    "seen": 1797545739.1669629,
+    "ast_hash": "259fd8042194a4c92f0dc149e53b00a1",
+    "semantic_hash": ""
+  },
+  "AppStore/whats-new.json": {
+    "mtime": 1797545731.5151894,
+    "seen": 1797545739.166964,
+    "ast_hash": "737fe9c25b349fe191a23b9de044766d",
+    "semantic_hash": ""
+  },
+  "Dawnwell/App/Analytics.swift": {
+    "mtime": 1797543211.743204,
+    "seen": 1797545739.166964,
+    "ast_hash": "df182fe56af00ac795873818746cdb98",
+    "semantic_hash": ""
+  },
+  "Dawnwell/App/DawnwellApp.swift": {
+    "mtime": 1796245929.8470964,
+    "seen": 1797545739.166965,
+    "ast_hash": "f42e9b33266d63b196d09bf2eadab327",
+    "semantic_hash": ""
+  },
+  "Dawnwell/App/DesignGallery.swift": {
+    "mtime": 1795718951.6193721,
+    "seen": 1797545739.166965,
+    "ast_hash": "acdb1b44ae06c2e12b0f55abcf354d58",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/Backup.swift": {
+    "mtime": 1796305190.1823292,
+    "seen": 1797545739.166966,
+    "ast_hash": "25bf469324fe4ce811f26847888db239",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/CloudSchema.swift": {
+    "mtime": 1796305190.182621,
+    "seen": 1797545739.1669672,
+    "ast_hash": "9b35e07a6c6fdd66aa09c44814d93b45",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/CloudStatus.swift": {
+    "mtime": 1795468744.8202338,
+    "seen": 1797545739.1669672,
+    "ast_hash": "c15fa8ee47bbd18ad2778ac814d9a08f",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/DataSafety.swift": {
+    "mtime": 1797543211.7434878,
+    "seen": 1797545739.166968,
+    "ast_hash": "73b18a7c108d1b6620f4cddef7c1869f",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/LocalCopies.swift": {
+    "mtime": 1797543211.743774,
+    "seen": 1797545739.166968,
+    "ast_hash": "3d58eae15fd43f58c6d21610fca192e6",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/Persistence.swift": {
+    "mtime": 1796305190.183011,
+    "seen": 1797545739.166969,
+    "ast_hash": "19851d57c41059ecad2c7fc05d1be5de",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/Repository.swift": {
+    "mtime": 1797543312.272044,
+    "seen": 1797545739.166969,
+    "ast_hash": "5aa666683fa8c7b2f732f87a604bf1a5",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/SchemaV1.swift": {
+    "mtime": 1796305190.1838002,
+    "seen": 1797545739.16697,
+    "ast_hash": "166b20984458f282a87495202b042e71",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Data/SchemaV2.swift": {
+    "mtime": 1796305190.1840162,
+    "seen": 1797545739.16697,
+    "ast_hash": "e926c0c77070bd2b7e7a8c3da550d5a5",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Body/BodyCard.swift": {
+    "mtime": 1796305190.1842942,
+    "seen": 1797545739.166971,
+    "ast_hash": "059b2bbd82c42189dc25d68cea5c04a1",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/DataSafety/DataView.swift": {
+    "mtime": 1797543211.7441308,
+    "seen": 1797545739.166972,
+    "ast_hash": "da7a2f5f13e09b8d4fba7a8c10ff47f3",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/DataSafety/SpreadsheetImportView.swift": {
+    "mtime": 1797543211.7443187,
+    "seen": 1797545739.166972,
+    "ast_hash": "5ddc27a5d9883dbdb8bc2886699e4a91",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Food/LogFoodView.swift": {
+    "mtime": 1797543759.3337882,
+    "seen": 1797545739.1669729,
+    "ast_hash": "4a77a412ba5104985c216715d1d943ce",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Learn/LearnView.swift": {
+    "mtime": 1796305190.1861618,
+    "seen": 1797545739.1669729,
+    "ast_hash": "8dafe576ead20945c109c26fe79f9c5b",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Medication/CostView.swift": {
+    "mtime": 1797543759.3329897,
+    "seen": 1797545739.166974,
+    "ast_hash": "cd3c972bd7c254a7913ea6fd159545d1",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Medication/MedicationView.swift": {
+    "mtime": 1797543747.9423327,
+    "seen": 1797545739.166975,
+    "ast_hash": "3f3d8b276c090d8f59365c1efb9c5e6a",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Onboarding/OnboardingView.swift": {
+    "mtime": 1796242869.7305427,
+    "seen": 1797545739.166975,
+    "ast_hash": "6d7a7265e0b5ace54bf609c240c6fc86",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/PastDays/PastDaysView.swift": {
+    "mtime": 1797543211.7450905,
+    "seen": 1797545739.166976,
+    "ast_hash": "7db32c39c600f8d7dc063a3bba8a924f",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Paywall/PaywallView.swift": {
+    "mtime": 1797543211.7454429,
+    "seen": 1797545739.166976,
+    "ast_hash": "f8288238c9328214bdfcb0fa56919236",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Progress/ProgressView.swift": {
+    "mtime": 1797545304.2333,
+    "seen": 1797545739.166977,
+    "ast_hash": "0069021c313fe63e11d4ee052308e8bf",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Reminders/CustomRemindersView.swift": {
+    "mtime": 1796305190.1875923,
+    "seen": 1797545739.166977,
+    "ast_hash": "9bbe40c1519dc0fd8252a71b3fee616c",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Report/ReportView.swift": {
+    "mtime": 1796305190.1877975,
+    "seen": 1797545739.1669781,
+    "ast_hash": "bd0bc21b27ffcd45e45a986bce77127d",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Shell/RootView.swift": {
+    "mtime": 1797543211.7457676,
+    "seen": 1797545739.1669781,
+    "ast_hash": "605f49807f58e738409b6e79cf1c6015",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Symptom/SymptomDetailView.swift": {
+    "mtime": 1796305190.188469,
+    "seen": 1797545739.166979,
+    "ast_hash": "3394b1621bd0d4e2255510d11e2c567a",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Features/Today/TodayView.swift": {
+    "mtime": 1797544106.3858838,
+    "seen": 1797545739.16698,
+    "ast_hash": "f0fdc5044c630f6c37b8dfc31d210f13",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Health/HealthActivity.swift": {
+    "mtime": 1797545218.4093037,
+    "seen": 1797545739.16698,
+    "ast_hash": "3723581373d572e87d030a51064dc152",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Health/HealthWeight.swift": {
+    "mtime": 1796305190.1889825,
+    "seen": 1797545739.1669812,
+    "ast_hash": "69564e80ea62435f7cb7f4fe6e2f1275",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Health/HealthWriter.swift": {
+    "mtime": 1796305190.189172,
+    "seen": 1797545739.1669812,
+    "ast_hash": "1a6b080a31b97b8aaa11f2bf7f3570a2",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Intents/QuickLog.swift": {
+    "mtime": 1796245929.8591566,
+    "seen": 1797545739.166982,
+    "ast_hash": "f0e55d04e1d8d8ffdfcb1239c669661d",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Intents/TabletIntents.swift": {
+    "mtime": 1796242869.7340364,
+    "seen": 1797545739.166982,
+    "ast_hash": "ce566e6491c7e023a252ca2cd1ee9d3a",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Acquisition.swift": {
+    "mtime": 1797543211.746349,
+    "seen": 1797545739.166983,
+    "ast_hash": "04b57a63bd804cabda5699c6afacd922",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Body.swift": {
+    "mtime": 1796305190.189861,
+    "seen": 1797545739.1669838,
+    "ast_hash": "ba618a67cc9f962e6e5423c9489cd2df",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/CSVImport.swift": {
+    "mtime": 1797543211.7465515,
+    "seen": 1797545739.1669838,
+    "ast_hash": "9ebd3fb580248159f5540cbbaba3af5c",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Catalog.swift": {
+    "mtime": 1796245929.8600924,
+    "seen": 1797545739.166985,
+    "ast_hash": "8c7cd5296ecbef55584983771e1f282e",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/CustomReminder.swift": {
+    "mtime": 1796305190.1900175,
+    "seen": 1797545739.166985,
+    "ast_hash": "7f8a0d858b452851a42324ddde2d54c2",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/DemoData.swift": {
+    "mtime": 1795733184.5932577,
+    "seen": 1797545739.166986,
+    "ast_hash": "459e258c3c5970bfd7184e6a26010a6f",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/EarlierMedicine.swift": {
+    "mtime": 1797543211.7468436,
+    "seen": 1797545739.166986,
+    "ast_hash": "a65ab99d31d0a19904cf8cabb6c8c603",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/FoodHistory.swift": {
+    "mtime": 1797543304.7492418,
+    "seen": 1797545739.166987,
+    "ast_hash": "d3539620b46ffb074f36edb912352d88",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/HealthExport.swift": {
+    "mtime": 1796305190.1901984,
+    "seen": 1797545739.1669881,
+    "ast_hash": "7674c11c0e695b70e629b6a0ad019e3c",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/HealthImport.swift": {
+    "mtime": 1795104755.088392,
+    "seen": 1797545739.1669881,
+    "ast_hash": "d1bed95ca56c59c414a3071ac2dbcf71",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Insights.swift": {
+    "mtime": 1797543211.7471874,
+    "seen": 1797545739.166989,
+    "ast_hash": "7955660f20f7dcc8a7e5b7ebddada2f6",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/LabelRules.swift": {
+    "mtime": 1796245929.8617058,
+    "seen": 1797545739.166989,
+    "ast_hash": "93707223e31e7c0e9837be9b1d827d4d",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/LearnContent.swift": {
+    "mtime": 1796305190.190858,
+    "seen": 1797545739.16699,
+    "ast_hash": "00ea7d32aa407a9cf2adf2688088bdb3",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Logic.swift": {
+    "mtime": 1796245929.8648255,
+    "seen": 1797545739.16699,
+    "ast_hash": "8ed3487385c4b8b6d2dcbb56d7b0a376",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/MedicationCost.swift": {
+    "mtime": 1797543297.3301294,
+    "seen": 1797545739.166991,
+    "ast_hash": "62d47f047147380cf0fb5f0383a3f872",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Movement.swift": {
+    "mtime": 1797545218.4028466,
+    "seen": 1797545739.166992,
+    "ast_hash": "d46a9185895148feed7c3eaa440f4208",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/PastDays.swift": {
+    "mtime": 1796305190.1910584,
+    "seen": 1797545739.166992,
+    "ast_hash": "42550c134f0f77cba5d40db4d16979e8",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Plus.swift": {
+    "mtime": 1797545240.668136,
+    "seen": 1797545739.166993,
+    "ast_hash": "98e97d83922d2a4a411c68817b126c47",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/PlusReports.swift": {
+    "mtime": 1796305190.1926074,
+    "seen": 1797545739.166993,
+    "ast_hash": "3d21f89442738d253dd6603c351c18ae",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/ProgressStats.swift": {
+    "mtime": 1796305190.1928217,
+    "seen": 1797545739.1669939,
+    "ast_hash": "83480531ffabe1768bd56e41e60e1339",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/ReminderPlan.swift": {
+    "mtime": 1797543312.2714393,
+    "seen": 1797545739.166995,
+    "ast_hash": "ad3786207fe3d8dfd75a8a52e2926df3",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/ReportCharts.swift": {
+    "mtime": 1796305190.1933265,
+    "seen": 1797545739.166995,
+    "ast_hash": "49a206eb56c9fcd49fd9ec17437d263d",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/ReportPDF.swift": {
+    "mtime": 1797543211.7480965,
+    "seen": 1797545739.166996,
+    "ast_hash": "99029603e560b574f30b7f8c2df1190e",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/RoughDay.swift": {
+    "mtime": 1797543583.8307118,
+    "seen": 1797545739.166996,
+    "ast_hash": "48c34bbeb5397e92ed05071d5c317e70",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/Support.swift": {
+    "mtime": 1797543312.2723842,
+    "seen": 1797545739.166997,
+    "ast_hash": "fec33b459dd2670ac966e1c2caca5446",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/TravelTime.swift": {
+    "mtime": 1797543211.7483492,
+    "seen": 1797545739.166998,
+    "ast_hash": "1151b275662740325c5526bca924bd53",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Model/VisitSummary.swift": {
+    "mtime": 1796245929.8714638,
+    "seen": 1797545739.166998,
+    "ast_hash": "913d108da6cd2d9bdb7bb6fe1f86706b",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Notifications/NotificationActions.swift": {
+    "mtime": 1796245929.8723962,
+    "seen": 1797545739.166999,
+    "ast_hash": "5b31697c364e72269d9f2fdae4d86827",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Notifications/ReminderScheduler.swift": {
+    "mtime": 1797543312.2716923,
+    "seen": 1797545739.167,
+    "ast_hash": "4049b8b7b0c2ebc43fd93234c7b99e0c",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Notifications/WaitActivityController.swift": {
+    "mtime": 1795104755.090324,
+    "seen": 1797545739.167,
+    "ast_hash": "c7f55941b5e6c13f7c13ee3e13e811a2",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Resources/Assets.xcassets/AccentColor.colorset/Contents.json": {
+    "mtime": 1795104755.090558,
+    "seen": 1797545739.167001,
+    "ast_hash": "5469a6885cc452a6ef9f5171e6051f35",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1795104755.0937514,
+    "seen": 1797545739.167001,
+    "ast_hash": "dd1951ea630e950f1c38b6fb8b53a716",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Resources/Assets.xcassets/Contents.json": {
+    "mtime": 1795104755.0938158,
+    "seen": 1797545739.1670022,
+    "ast_hash": "6f266f38436c1b8465f1c0b241ffd07e",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Store/PlusStore.swift": {
+    "mtime": 1796245929.8741884,
+    "seen": 1797545739.1670022,
+    "ast_hash": "6b9cfcfc4865a5333c98e710f7ce3693",
+    "semantic_hash": ""
+  },
+  "Dawnwell/UI/Components.swift": {
+    "mtime": 1795714736.8806567,
+    "seen": 1797545739.167003,
+    "ast_hash": "cfce26f66762ae8896a702418490d34f",
+    "semantic_hash": ""
+  },
+  "Dawnwell/UI/Theme.swift": {
+    "mtime": 1795104755.1020002,
+    "seen": 1797545739.1670039,
+    "ast_hash": "766fc88f7b57c44e174dc4cb37a0788e",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Widgets/WidgetSync.swift": {
+    "mtime": 1796245929.8761888,
+    "seen": 1797545739.1670039,
+    "ast_hash": "a2bf60111b4632dd751f2d4a4216e45b",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/AcquisitionTests.swift": {
+    "mtime": 1797543211.7491364,
+    "seen": 1797545739.1670048,
+    "ast_hash": "7b38156f76a506b16ae4b32d7a868415",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/AppIconTests.swift": {
+    "mtime": 1795104755.1021247,
+    "seen": 1797545739.1670048,
+    "ast_hash": "e7a170941a8726b36c71235143080c05",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/BodyTests.swift": {
+    "mtime": 1796305190.198098,
+    "seen": 1797545739.167006,
+    "ast_hash": "47a1e846f21735144464e04de2d63967",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/CSVImportTests.swift": {
+    "mtime": 1797543211.7493212,
+    "seen": 1797545739.167007,
+    "ast_hash": "03d7c5f0c992c721d44668cbd16257cc",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/CloudSchemaTests.swift": {
+    "mtime": 1796305190.198242,
+    "seen": 1797545739.167007,
+    "ast_hash": "6f90cefebed9e15dd6a1e3808a1f7755",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/CloudStatusTests.swift": {
+    "mtime": 1795104755.1022635,
+    "seen": 1797545739.167008,
+    "ast_hash": "318e5ff0f5d03bcbe5f89b421089598f",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/DataSafetyTests.swift": {
+    "mtime": 1795104755.1023421,
+    "seen": 1797545739.167008,
+    "ast_hash": "4485dcd780586fae30bfa12f296fbf26",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/DemoDataTests.swift": {
+    "mtime": 1795733184.5940268,
+    "seen": 1797545739.167009,
+    "ast_hash": "884ec3965601e11a50c2a533e5c88cda",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/EarlierMedicineTests.swift": {
+    "mtime": 1797543211.7495275,
+    "seen": 1797545739.167009,
+    "ast_hash": "6badeaf0ca03387f48b7deee1044fcd8",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/FoodHistoryTests.swift": {
+    "mtime": 1797543347.7175367,
+    "seen": 1797545739.16701,
+    "ast_hash": "09d27b2941d41defa6c3609e5c99f507",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/HealthImportTests.swift": {
+    "mtime": 1795104755.1026757,
+    "seen": 1797545739.167011,
+    "ast_hash": "005acd53a654536aa29d1f940d9df1c0",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/InsightsTests.swift": {
+    "mtime": 1795104755.1042,
+    "seen": 1797545739.167011,
+    "ast_hash": "d60781c2dd742b96dc9444b7fbc1e933",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/LabelRulesTests.swift": {
+    "mtime": 1796245929.877133,
+    "seen": 1797545739.1670122,
+    "ast_hash": "8e3f7ae4add16996e735443610c1e122",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/LocalizationTests.swift": {
+    "mtime": 1795104755.1043057,
+    "seen": 1797545739.1670122,
+    "ast_hash": "660c17be3528637a6ca25175ef984a91",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/LoggingTests.swift": {
+    "mtime": 1796305190.1987672,
+    "seen": 1797545739.1670132,
+    "ast_hash": "85bd3c974119b6bf94bfca7877339820",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/LogicTests.swift": {
+    "mtime": 1795104755.104504,
+    "seen": 1797545739.1670132,
+    "ast_hash": "e4066da0eb03f79dc3c5dd62fba06dba",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/MedicationCostTests.swift": {
+    "mtime": 1797543583.8311296,
+    "seen": 1797545739.167014,
+    "ast_hash": "758cdbc112679a6d2641c6476a6df471",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/MovementTests.swift": {
+    "mtime": 1797545218.4062004,
+    "seen": 1797545739.167014,
+    "ast_hash": "68b90a18c0aff9f3fdea55c8b94b1be6",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/PaletteTests.swift": {
+    "mtime": 1795104755.1045797,
+    "seen": 1797545739.1670148,
+    "ast_hash": "ea6061456220faddbf40bb4fe595962c",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/PastDaysTests.swift": {
+    "mtime": 1796305190.199046,
+    "seen": 1797545739.1670148,
+    "ast_hash": "8fa66a19b27778b2d8f93486b53b7b21",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/PlusInsightsTests.swift": {
+    "mtime": 1797543211.749756,
+    "seen": 1797545739.167016,
+    "ast_hash": "63bf82b13f71a1153d5e78d5064188e4",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/PlusReportsTests.swift": {
+    "mtime": 1795714736.8809185,
+    "seen": 1797545739.167016,
+    "ast_hash": "a44e4144f8729f9a3c41a81ac5d0124b",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/PlusTests.swift": {
+    "mtime": 1797545240.6684878,
+    "seen": 1797545739.167017,
+    "ast_hash": "d5c37f3fee57c92d493381fef63014df",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/QuickLogTests.swift": {
+    "mtime": 1796242869.742003,
+    "seen": 1797545739.167018,
+    "ast_hash": "bfb251bc977a09a05bb1b030d4000f78",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/ReleaseReadinessTests.swift": {
+    "mtime": 1797545731.5157034,
+    "seen": 1797545739.167018,
+    "ast_hash": "bfa1c7d7d59cdeecb147d8584e0e567f",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/ReminderPlanTests.swift": {
+    "mtime": 1796305190.1992674,
+    "seen": 1797545739.167019,
+    "ast_hash": "67873917eb8c0c2a8137496dd3325af1",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/RepositoryTests.swift": {
+    "mtime": 1796305190.1996098,
+    "seen": 1797545739.167019,
+    "ast_hash": "10b32ddb49137b55ae84dce29342399a",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/RoughDayTests.swift": {
+    "mtime": 1797543347.7128017,
+    "seen": 1797545739.16702,
+    "ast_hash": "5fbe92c38c76676a75eec9a0bab1e022",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/SupportTests.swift": {
+    "mtime": 1797543347.751194,
+    "seen": 1797545739.16702,
+    "ast_hash": "eadb352e3849b4778424116058afb21e",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/TravelTimeTests.swift": {
+    "mtime": 1797543211.7502165,
+    "seen": 1797545739.167021,
+    "ast_hash": "f2032bca5f0cb93588a4bdc9ef1cb4c3",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/WidgetSnapshotTests.swift": {
+    "mtime": 1796245929.8778508,
+    "seen": 1797545739.167022,
+    "ast_hash": "79c50c6336e1e2fc33a607bfbda0afd1",
+    "semantic_hash": ""
+  },
+  "DawnwellTests/ZeroWaitTests.swift": {
+    "mtime": 1797543211.7504454,
+    "seen": 1797545739.167022,
+    "ast_hash": "27fbf74d1fda22f7fd6117b0566c3fed",
+    "semantic_hash": ""
+  },
+  "DawnwellUITests/DesignCatalogUITests.swift": {
+    "mtime": 1795468744.8211706,
+    "seen": 1797545739.1670232,
+    "ast_hash": "d8f755c1fc4df194302545352cdd4847",
+    "semantic_hash": ""
+  },
+  "DawnwellUITests/PromoVideoTests.swift": {
+    "mtime": 1796245929.8785918,
+    "seen": 1797545739.1670232,
+    "ast_hash": "e6700c4227e6a3792f775b168b71961b",
+    "semantic_hash": ""
+  },
+  "DawnwellUITests/ScenarioUITests.swift": {
+    "mtime": 1797545735.6351373,
+    "seen": 1797545739.1670241,
+    "ast_hash": "4c5310bda00a05713a398656bec86fb3",
+    "semantic_hash": ""
+  },
+  "DawnwellUITests/ScreenshotTests.swift": {
+    "mtime": 1795729761.1480641,
+    "seen": 1797545739.1670241,
+    "ast_hash": "2cc5727a58bbc747f21fe753bed19fd8",
+    "semantic_hash": ""
+  },
+  "DawnwellWidgets/TodayWidgets.swift": {
+    "mtime": 1797543211.7507894,
+    "seen": 1797545739.1670249,
+    "ast_hash": "c7c748795dc77aa340b2df2994c5a2df",
+    "semantic_hash": ""
+  },
+  "DawnwellWidgets/WaitLiveActivity.swift": {
+    "mtime": 1796245929.8815894,
+    "seen": 1797545739.1670249,
+    "ast_hash": "d1caedcf5f137def8e0fcb7a2b965da3",
+    "semantic_hash": ""
+  },
+  "Localization/da.json": {
+    "mtime": 1797545294.3576345,
+    "seen": 1797545739.1670258,
+    "ast_hash": "cd76541801bf79d3ff4f861ccffe9ee9",
+    "semantic_hash": ""
+  },
+  "Localization/de.json": {
+    "mtime": 1797545294.3594832,
+    "seen": 1797545739.167027,
+    "ast_hash": "3e6a190de9253b719bd67243ac1f3451",
+    "semantic_hash": ""
+  },
+  "Localization/en.json": {
+    "mtime": 1797545294.35539,
+    "seen": 1797545739.167027,
+    "ast_hash": "35e2af0ca20edcc09eefc327fb138123",
+    "semantic_hash": ""
+  },
+  "Localization/es.json": {
+    "mtime": 1797545294.361325,
+    "seen": 1797545739.167028,
+    "ast_hash": "62dfeef84e3f40b3190a5f5e64ad00b0",
+    "semantic_hash": ""
+  },
+  "Localization/fi.json": {
+    "mtime": 1797545294.3630798,
+    "seen": 1797545739.167028,
+    "ast_hash": "35618fa0647f412f7e4190664be708df",
+    "semantic_hash": ""
+  },
+  "Localization/fr.json": {
+    "mtime": 1797545294.3650777,
+    "seen": 1797545739.167029,
+    "ast_hash": "c3888ad2f4868732c2867d35c780defd",
+    "semantic_hash": ""
+  },
+  "Localization/it.json": {
+    "mtime": 1797545294.366942,
+    "seen": 1797545739.16703,
+    "ast_hash": "c30f510a1a8a0705f288e7b40b87891e",
+    "semantic_hash": ""
+  },
+  "Localization/ja.json": {
+    "mtime": 1797545294.3690093,
+    "seen": 1797545739.16703,
+    "ast_hash": "7007feb33345088402964adf51cc90d0",
+    "semantic_hash": ""
+  },
+  "Localization/ko.json": {
+    "mtime": 1797545294.371237,
+    "seen": 1797545739.167031,
+    "ast_hash": "88028d3d92b0804c7f22c9884dd37434",
+    "semantic_hash": ""
+  },
+  "Localization/nb.json": {
+    "mtime": 1797545294.3728218,
+    "seen": 1797545739.167031,
+    "ast_hash": "6021e18451a7ddc53dff1a7135244292",
+    "semantic_hash": ""
+  },
+  "Localization/nl.json": {
+    "mtime": 1797545294.374807,
+    "seen": 1797545739.167032,
+    "ast_hash": "ca4d04e1742dad730e0e6bf80ab67e30",
+    "semantic_hash": ""
+  },
+  "Localization/pl.json": {
+    "mtime": 1797545294.3767886,
+    "seen": 1797545739.1670332,
+    "ast_hash": "74d219da87a1e4e145ab72d8432bf753",
+    "semantic_hash": ""
+  },
+  "Localization/pt-BR.json": {
+    "mtime": 1797545294.3782263,
+    "seen": 1797545739.1670332,
+    "ast_hash": "64780c69b74f02ebf59cebed1a806d95",
+    "semantic_hash": ""
+  },
+  "Localization/pt-PT.json": {
+    "mtime": 1797545294.3799357,
+    "seen": 1797545739.1670341,
+    "ast_hash": "1eb0077d3efc87ffe5bfd513c452a319",
+    "semantic_hash": ""
+  },
+  "Localization/ru.json": {
+    "mtime": 1797545294.3823729,
+    "seen": 1797545739.1670341,
+    "ast_hash": "b01c3430700aa120a3a91dddee0565d3",
+    "semantic_hash": ""
+  },
+  "Localization/sv.json": {
+    "mtime": 1797545294.3840706,
+    "seen": 1797545739.1670349,
+    "ast_hash": "a7aa7ecbe73ab65cf6c900d1a420d6d7",
+    "semantic_hash": ""
+  },
+  "Localization/tr.json": {
+    "mtime": 1797545294.3857157,
+    "seen": 1797545739.1670349,
+    "ast_hash": "1ab9eafafb5c076a287ffadcbd1aefb7",
+    "semantic_hash": ""
+  },
+  "Localization/zh-Hans.json": {
+    "mtime": 1797545294.3870313,
+    "seen": 1797545739.1670358,
+    "ast_hash": "50156cbc8d6a210e91e8261f1b63debc",
+    "semantic_hash": ""
+  },
+  "Localization/zh-Hant.json": {
+    "mtime": 1797545294.38799,
+    "seen": 1797545739.167037,
+    "ast_hash": "bd5037cd0209168d2cff61b0397ae207",
+    "semantic_hash": ""
+  },
+  "Shared/DayKey.swift": {
+    "mtime": 1796245929.9168575,
+    "seen": 1797545739.167037,
+    "ast_hash": "09ac991d9fe4405f111a38354372935f",
+    "semantic_hash": ""
+  },
+  "Shared/Loc.swift": {
+    "mtime": 1797543211.758621,
+    "seen": 1797545739.167038,
+    "ast_hash": "22942a04835e08c09b3308490c5d4284",
+    "semantic_hash": ""
+  },
+  "Shared/TabletState.swift": {
+    "mtime": 1796245929.9410343,
+    "seen": 1797545739.167038,
+    "ast_hash": "005d1c32eccc4e1cfe0f9c5ef8ae1264",
+    "semantic_hash": ""
+  },
+  "Shared/TakeTabletIntent.swift": {
+    "mtime": 1796245929.9417708,
+    "seen": 1797545739.167039,
+    "ast_hash": "15ed1aab7b69982c7ceb06d864075c26",
+    "semantic_hash": ""
+  },
+  "Shared/WaitActivity.swift": {
+    "mtime": 1795104755.120366,
+    "seen": 1797545739.167039,
+    "ast_hash": "f95e30ad60549112bf2265c56f9f197e",
+    "semantic_hash": ""
+  },
+  "Shared/WidgetSnapshot.swift": {
+    "mtime": 1796248423.0771663,
+    "seen": 1797545739.16704,
+    "ast_hash": "dbd7ac4ac8e7b73ab9f09fd64b215365",
+    "semantic_hash": ""
+  },
+  "scripts/add_firebase_config.sh": {
+    "mtime": 1795708408.0465572,
+    "seen": 1797545739.167041,
+    "ast_hash": "fa59691f8d61b36d1b0cbac39ab9484c",
+    "semantic_hash": ""
+  },
+  "scripts/appstore.py": {
+    "mtime": 1795715444.8675845,
+    "seen": 1797545739.167041,
+    "ast_hash": "35324fffe2741a9e4900b2136b377681",
+    "semantic_hash": ""
+  },
+  "scripts/boot_morning.sh": {
+    "mtime": 1795733184.5945446,
+    "seen": 1797545739.167042,
+    "ast_hash": "24b6001cdec061b8f55aaec71474b842",
+    "semantic_hash": ""
+  },
+  "scripts/extract_strings.py": {
+    "mtime": 1796305190.2264128,
+    "seen": 1797545739.167042,
+    "ast_hash": "b7120e03a8572b63cdd351f984a09b15",
+    "semantic_hash": ""
+  },
+  "scripts/localize.py": {
+    "mtime": 1796242869.7603652,
+    "seen": 1797545739.167043,
+    "ast_hash": "7c4835cefffca270dff0465145727221",
+    "semantic_hash": ""
+  },
+  "scripts/numbered_to_json.py": {
+    "mtime": 1795104755.1213295,
+    "seen": 1797545739.167043,
+    "ast_hash": "4189c90c7dc1abf20814a9fd1de347b7",
+    "semantic_hash": ""
+  },
+  "scripts/release.py": {
+    "mtime": 1795770256.7455723,
+    "seen": 1797545739.1670442,
+    "ast_hash": "90e805b287d74fb28b1e0fa9d08b05e2",
+    "semantic_hash": ""
+  },
+  "AppStore/review-notes.txt": {
+    "mtime": 1796245929.8432243,
+    "seen": 1797545739.167045,
+    "ast_hash": "4ded0b2fe81e3b62c1cfe43d5d1cb11a",
+    "semantic_hash": ""
+  },
+  "project.yml": {
+    "mtime": 1797545731.5154474,
+    "seen": 1797545739.167045,
+    "ast_hash": "a304a2a5465dc36975e31d48e91df75b",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png": {
+    "mtime": 1795104755.0925424,
+    "seen": 1797545739.1670458,
+    "ast_hash": "061a79d02b33cadedd6d832e86556997",
+    "semantic_hash": ""
+  },
+  "Dawnwell/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png": {
+    "mtime": 1795104755.0936506,
+    "seen": 1797545739.1670458,
+    "ast_hash": "916f303d00946f1702e34e0aeb10cef6",
+    "semantic_hash": ""
+  }
+}
