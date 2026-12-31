@@ -14,6 +14,7 @@ Parts:
                review notes, price (free) and availability
   products     the subscription group, both subscriptions with prices and the free week,
                and the Lifetime purchase with its price
+  duo          iPhone Duo screenshots per language from --duo-shots DIR/<app language>/*.png
   screenshots  6.9" iPhone screenshots per language from DIR/<app language>/*.png, and the paywall
                screenshot for each purchase's review from DIR/en/paywall.png
 """
@@ -33,6 +34,7 @@ PRIVACY_URL = "https://baturinigor.github.io/Dawnwell/privacy"
 # Mainland China needs a government licence for health apps, so Dawnwell is not offered there.
 EXCLUDED_TERRITORIES = {"CHN"}
 SCREENSHOT_TYPE = "APP_IPHONE_67"  # Apple's 6.7"/6.9" iPhone slot (1290x2796 and 1320x2868)
+DUO_TYPE = "APP_IPHONE_DUO"  # iPhone Duo, both displays in one set (2853x2007 inside, 1398x2034 outside)
 
 # App Store locale -> the app language its screenshots are taken in.
 SHOT_LANG = {
@@ -608,7 +610,7 @@ def upload_asset(asc, type_, parent_key, parent, path):
     return asset
 
 
-def sync_screenshots(asc, version_id, shots_dir):
+def sync_screenshots(asc, version_id, shots_dir, display=SCREENSHOT_TYPE):
     locs = {l["attributes"]["locale"]: l["id"] for l in asc.all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")}
     for loc, loc_id in sorted(locs.items()):
         lang = SHOT_LANG.get(loc)
@@ -617,12 +619,12 @@ def sync_screenshots(asc, version_id, shots_dir):
             print(f"  {loc}: no screenshots for {lang}, App Store shows the English ones")
             continue
         sets = asc.all(f"/v1/appStoreVersionLocalizations/{loc_id}/appScreenshotSets")
-        s = next((x for x in sets if x["attributes"]["screenshotDisplayType"] == SCREENSHOT_TYPE), None)
+        s = next((x for x in sets if x["attributes"]["screenshotDisplayType"] == display), None)
         if s:
             for old in asc.all(f"/v1/appScreenshotSets/{s['id']}/appScreenshots"):
                 asc.call("DELETE", f"/v1/appScreenshots/{old['id']}")
         else:
-            s = asc.create("appScreenshotSets", {"screenshotDisplayType": SCREENSHOT_TYPE},
+            s = asc.create("appScreenshotSets", {"screenshotDisplayType": display},
                            {"appStoreVersionLocalization": ref("appStoreVersionLocalizations", loc_id)})
         for f in files:
             upload_asset(asc, "appScreenshots", "appScreenshotSet", ref("appScreenshotSets", s["id"]), f)
@@ -655,6 +657,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--parts", default="read")
     ap.add_argument("--shots", type=Path)
+    ap.add_argument("--duo-shots", type=Path)
     args = ap.parse_args()
 
     problems = check()
@@ -667,7 +670,7 @@ def main():
 
     parts = {p.strip() for p in args.parts.split(",") if p.strip()}
     if "everything" in parts:
-        parts = {"texts", "products", "screenshots"}
+        parts = {"texts", "products", "screenshots", "duo"}
     key_id, issuer, key = (os.environ.get(k, "") for k in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"))
     if not (key_id and issuer and key):
         sys.exit("Add the ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY repository secrets first.")
@@ -738,6 +741,12 @@ def main():
                          "inAppPurchaseV2", ref("inAppPurchases", iap_id), life["localizations"])
                 run.step(f"{life['referenceName']}: availability", sync_lifetime_availability, asc, iap_id, ids)
                 run.step(f"{life['referenceName']}: price", sync_lifetime_price, asc, iap_id, life["usd"])
+
+    if "duo" in parts:
+        if not args.duo_shots or not args.duo_shots.is_dir():
+            run.failures.append("duo: no screenshot folder")
+        elif version:
+            run.step("iPhone Duo screenshots", sync_screenshots, asc, version["id"], args.duo_shots, DUO_TYPE)
 
     if "screenshots" in parts:
         if not args.shots or not args.shots.is_dir():

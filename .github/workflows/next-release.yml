@@ -50,7 +50,7 @@ jobs:
     needs: prepare
     uses: ./.github/workflows/appstore.yml
     with:
-      parts: texts,screenshots
+      parts: texts,screenshots,duo
     secrets: inherit
 
   submit:
