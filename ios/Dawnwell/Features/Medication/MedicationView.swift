@@ -459,6 +459,7 @@ struct MedicationView: View {
     private func labelled(_ title: LocalizedStringKey, _ sub: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text(sub).font(.footnote).foregroundStyle(Palette.muted)
         }
     }

@@ -29,6 +29,9 @@ struct FilledButtonStyle: ButtonStyle {
         return configuration.label
             .font(.system(size: 16, weight: .heavy))
             .foregroundStyle(fg)
+            // A long label in a narrow column wraps, centered and clear of the edges.
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: Metrics.control)
             .background(bg, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(border, lineWidth: 1.5))
