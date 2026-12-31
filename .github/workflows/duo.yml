@@ -93,4 +93,5 @@ jobs:
           git add design/duo
           git diff --cached --quiet && exit 0
           git commit -m "iPhone Duo screens"
+          git pull --rebase origin "$BRANCH"  # another picture job may have pushed meanwhile
           git push origin "HEAD:$BRANCH"
