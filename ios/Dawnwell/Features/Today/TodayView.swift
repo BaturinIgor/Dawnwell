@@ -152,13 +152,17 @@ struct TodayView: View {
                 Text(Date().formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.muted)
+                // One line: on iPhone Duo's outer display a long word ("Goedemorgen") broke in the middle.
                 Text(Logic.greeting()).font(.system(size: 28, weight: .heavy)).foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             Spacer()
             let streak = Logic.streak(takenDays: Set(days.filter { $0.takenAt != nil }.map(\.day)))
             Text("\(streak)-day streak")
                 .font(.system(size: 13, weight: .heavy))
                 .foregroundStyle(Palette.accentDark)
+                .fixedSize()
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(Palette.accentSoft, in: Capsule())

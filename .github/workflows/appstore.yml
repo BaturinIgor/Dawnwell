@@ -20,6 +20,9 @@ on:
       run:
         description: 'sheet: the run whose Duo screenshots to put on contact sheets in design/duo/store'
         type: string
+      langs:
+        description: 'duo: only these languages, like "nl:nl_NL de:de_DE" (empty: all)'
+        type: string
   # Called by the Next release workflow with a comma list, e.g. "texts,screenshots".
   workflow_call:
     inputs:
@@ -130,7 +133,9 @@ jobs:
       - name: Boot iPhone Duo
         uses: artemnovichkov/hinge@8dd901d7042e2235d94ec0476f027571147d4c10 # v0.4.1
       - name: Screenshots in every language
-        run: tools/duo_store_shots.sh ios/build/Build/Products/Debug-iphonesimulator/Dawnwell.app "$RUNNER_TEMP/duo"
+        env:
+          LANGS: ${{ inputs.langs }}
+        run: tools/duo_store_shots.sh ios/build/Build/Products/Debug-iphonesimulator/Dawnwell.app "$RUNNER_TEMP/duo" "$LANGS"
       - uses: actions/upload-artifact@v4
         with:
           name: duo-screenshots-all
