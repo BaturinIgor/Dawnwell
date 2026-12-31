@@ -1,0 +1,16 @@
+# Picture name, then launch arguments (ios/Dawnwell/App/DesignGallery.swift).
+store-wait -demo -design -design-plus -store-caption wait -design-tab 0
+store-week -demo -design -design-plus -store-caption week -design-tab 1 -design-scroll week
+store-visit -demo -design -design-plus -store-caption visit -design-tab 2
+store-learn -demo -design -design-plus -store-caption learn -design-tab 3
+store-protein -demo -design -design-plus -store-caption protein -design-tab 1 -design-scroll protein
+today -demo -design
+progress -demo -design -design-tab 1 -design-plus
+report -demo -design -design-tab 2 -design-plus
+learn -demo -design -design-tab 3
+onboarding -demo -design -design-onboarding
+goals -demo -design -design-onboarding -design-step 2
+medication -demo -design -design-screen medication
+data -demo -design -design-screen data
+food -demo -design -design-screen food
+paywall -demo -design -design-screen paywall

@@ -155,7 +155,8 @@ private struct StoreFrame<Content: View>: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
                     .minimumScaleFactor(0.5)
-                    .padding(.horizontal, 28)
+                    // iPhone Duo keeps the status bar at the side: the headline stays clear of it.
+                    .padding(.horizontal, max(28, insets.left + 12, insets.right + 12))
                     .frame(width: width, height: height * (1 - scale) - top)
                 // The app at full size, with room for its tab bar, scaled into a rounded card.
                 content()

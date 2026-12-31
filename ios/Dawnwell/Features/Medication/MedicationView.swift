@@ -49,119 +49,125 @@ struct MedicationView: View {
         ScrollView {
             if let p = profiles.first {
                 VStack(alignment: .leading, spacing: Metrics.gap) {
-                    hero(p)
-                    if editing { editor }
-                    schedule(p)
-                    labelRules(p)
-                    tablets(p)
-                    doseHistory
-                    nextStep
-                    sectionHeader(Text("Reminders"))
-                    reminders(p)
-                    Button { if store.isPlus { showCustom = true } else { paywall = .reminders } } label: {
-                        HStack {
-                            let count = CustomReminder.load().filter(\.on).count
-                            Group {
-                                if store.isPlus { labelled("Your reminders", count == 0 ? "Water, protein, vitamins, weigh-ins" : "\(count) on") }
-                                else { labelled("Your reminders · Plus", "Water, protein, vitamins, weigh-ins") }
+                    FoldColumns {
+                        VStack(alignment: .leading, spacing: Metrics.gap) {
+                            hero(p)
+                            if editing { editor }
+                            schedule(p)
+                            labelRules(p)
+                            tablets(p)
+                            doseHistory
+                            nextStep
+                            sectionHeader(Text("Reminders"))
+                            reminders(p)
+                            Button { if store.isPlus { showCustom = true } else { paywall = .reminders } } label: {
+                                HStack {
+                                    let count = CustomReminder.load().filter(\.on).count
+                                    Group {
+                                        if store.isPlus { labelled("Your reminders", count == 0 ? "Water, protein, vitamins, weigh-ins" : "\(count) on") }
+                                        else { labelled("Your reminders · Plus", "Water, protein, vitamins, weigh-ins") }
+                                    }
+                                    Spacer()
+                                    Image(systemName: store.isPlus ? "chevron.right" : "lock.fill").foregroundStyle(Palette.muted)
+                                }
+                                .card()
                             }
-                            Spacer()
-                            Image(systemName: store.isPlus ? "chevron.right" : "lock.fill").foregroundStyle(Palette.muted)
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("custom-reminders")
                         }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("custom-reminders")
-                    sectionHeader(Text("Your history"))
-                    Button { showPastDays = true } label: {
-                        HStack {
-                            labelled("Add earlier days", "Tablet days, doses and weight from before Dawnwell or days you missed")
-                            Spacer()
-                            Image(systemName: "calendar.badge.plus").foregroundStyle(Palette.accentText)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("past-days-medication")
-                    Button { showCost = true } label: {
-                        HStack {
-                            labelled("Cost of your tablets", "What a pack costs and what you have spent")
-                            Spacer()
-                            Image(systemName: "creditcard").foregroundStyle(Palette.muted)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("cost-row")
-                    NavigationLink(value: "data") {
-                        HStack {
-                            labelled("Your data", "Backup file and copies on this phone")
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    sectionHeader(Text("Help and feedback"))
-                    if let mail = supportMail {
-                        Button {
-                            openURL(mail) { opened in
-                                if opened { Analytics.send(.feedbackSent, ["channel": "mailto"]) }
+                        VStack(alignment: .leading, spacing: Metrics.gap) {
+                            sectionHeader(Text("Your history"))
+                            Button { showPastDays = true } label: {
+                                HStack {
+                                    labelled("Add earlier days", "Tablet days, doses and weight from before Dawnwell or days you missed")
+                                    Spacer()
+                                    Image(systemName: "calendar.badge.plus").foregroundStyle(Palette.accentText)
+                                }
+                                .card()
                             }
-                        } label: {
-                            HStack {
-                                labelled("Write to us", "\(Support.email)")
-                                Spacer()
-                                Image(systemName: "envelope").foregroundStyle(Palette.muted)
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("past-days-medication")
+                            Button { showCost = true } label: {
+                                HStack {
+                                    labelled("Cost of your tablets", "What a pack costs and what you have spent")
+                                    Spacer()
+                                    Image(systemName: "creditcard").foregroundStyle(Palette.muted)
+                                }
+                                .card()
                             }
-                            .card()
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    if let missing = mail(subject: "Dawnwell: what is missing?") {
-                        Button {
-                            openURL(missing) { opened in
-                                if opened { Analytics.send(.feedbackSent, ["channel": "missing"]) }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("cost-row")
+                            NavigationLink(value: "data") {
+                                HStack {
+                                    labelled("Your data", "Backup file and copies on this phone")
+                                    Spacer()
+                                    Image(systemName: "chevron.right").foregroundStyle(Palette.muted)
+                                }
+                                .card()
                             }
-                        } label: {
-                            HStack {
-                                labelled("What is missing?", "Tell us what you would like Dawnwell to do")
-                                Spacer()
-                                Image(systemName: "lightbulb").foregroundStyle(Palette.muted)
+                            .buttonStyle(.plain)
+                            sectionHeader(Text("Help and feedback"))
+                            if let mail = supportMail {
+                                Button {
+                                    openURL(mail) { opened in
+                                        if opened { Analytics.send(.feedbackSent, ["channel": "mailto"]) }
+                                    }
+                                } label: {
+                                    HStack {
+                                        labelled("Write to us", "\(Support.email)")
+                                        Spacer()
+                                        Image(systemName: "envelope").foregroundStyle(Palette.muted)
+                                    }
+                                    .card()
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .card()
+                            if let missing = mail(subject: "Dawnwell: what is missing?") {
+                                Button {
+                                    openURL(missing) { opened in
+                                        if opened { Analytics.send(.feedbackSent, ["channel": "missing"]) }
+                                    }
+                                } label: {
+                                    HStack {
+                                        labelled("What is missing?", "Tell us what you would like Dawnwell to do")
+                                        Spacer()
+                                        Image(systemName: "lightbulb").foregroundStyle(Palette.muted)
+                                    }
+                                    .card()
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("missing-row")
+                            }
+                            Link(destination: ReviewPrompt.writeReviewURL) {
+                                HStack {
+                                    labelled("Rate Dawnwell", "A review helps other people on GLP-1 tablets find the app")
+                                    Spacer()
+                                    Image(systemName: "star").foregroundStyle(Palette.muted)
+                                }
+                                .card()
+                            }
+                            .buttonStyle(.plain)
+                            ShareLink(item: Support.appStore, message: Text(Support.shareMessage)) {
+                                HStack {
+                                    labelled("Share Dawnwell", "Know someone on a GLP-1 tablet? Send them the app")
+                                    Spacer()
+                                    Image(systemName: "square.and.arrow.up").foregroundStyle(Palette.muted)
+                                }
+                                .card()
+                            }
+                            .buttonStyle(.plain)
+                            .simultaneousGesture(TapGesture().onEnded { Analytics.send(.appShared) })
+                            Link(destination: Support.privacyPolicy) {
+                                HStack {
+                                    labelled("Privacy policy", "Your data stays on your phone and in your iCloud")
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right").foregroundStyle(Palette.muted)
+                                }
+                                .card()
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("missing-row")
                     }
-                    Link(destination: ReviewPrompt.writeReviewURL) {
-                        HStack {
-                            labelled("Rate Dawnwell", "A review helps other people on GLP-1 tablets find the app")
-                            Spacer()
-                            Image(systemName: "star").foregroundStyle(Palette.muted)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    ShareLink(item: Support.appStore, message: Text(Support.shareMessage)) {
-                        HStack {
-                            labelled("Share Dawnwell", "Know someone on a GLP-1 tablet? Send them the app")
-                            Spacer()
-                            Image(systemName: "square.and.arrow.up").foregroundStyle(Palette.muted)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    .simultaneousGesture(TapGesture().onEnded { Analytics.send(.appShared) })
-                    Link(destination: Support.privacyPolicy) {
-                        HStack {
-                            labelled("Privacy policy", "Your data stays on your phone and in your iCloud")
-                            Spacer()
-                            Image(systemName: "arrow.up.right").foregroundStyle(Palette.muted)
-                        }
-                        .card()
-                    }
-                    .buttonStyle(.plain)
                     Text("Dawnwell only records what your prescriber set. Talk to them before changing anything.")
                         .font(.footnote)
                         .foregroundStyle(Palette.muted)
@@ -453,6 +459,7 @@ struct MedicationView: View {
     private func labelled(_ title: LocalizedStringKey, _ sub: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.system(size: 15, weight: .heavy)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text(sub).font(.footnote).foregroundStyle(Palette.muted)
         }
     }

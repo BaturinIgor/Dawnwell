@@ -123,6 +123,7 @@ struct ReportView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .padding(Metrics.gutter)
+                .readableColumn()
             }
             .background(Palette.bg)
             .toolbar(.hidden, for: .navigationBar)

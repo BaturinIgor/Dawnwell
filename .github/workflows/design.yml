@@ -95,4 +95,5 @@ jobs:
           git add "design/$VERSION/screens"
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Design screens $VERSION: $(ls design/$VERSION/screens/*.png | wc -l | tr -d ' ') screenshots [skip ci]"
+          git pull --rebase origin ${{ github.head_ref || github.ref_name }}  # another picture job may have pushed meanwhile
           git push origin HEAD:${{ github.head_ref || github.ref_name }}

@@ -28,6 +28,7 @@ struct OnboardingView: View {
                 }
             }
             .padding(Metrics.gutter)
+            .readableColumn()
         }
         .scrollDismissesKeyboard(.interactively)
         .onChange(of: step) { _, now in
