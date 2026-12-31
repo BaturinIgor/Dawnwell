@@ -34,15 +34,21 @@ struct ProgressScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Metrics.gap) {
                     Text("Progress").font(.system(size: 28, weight: .heavy)).foregroundStyle(Palette.ink)
-                    weekCard(week).id("week")
-                    weightCard(stats)
-                    BodyCard(paywall: $paywall).id("body")
-                    proteinCard(stats).id("protein")
-                    movementCard().id("movement")
-                    doseCard(doses).id("doses")
-                    insightsCard(insights).id("insights")
-                    tabletCard(stats)
-                    noiseCard(stats)
+                    FoldColumns {
+                        VStack(alignment: .leading, spacing: Metrics.gap) {
+                            weekCard(week).id("week")
+                            weightCard(stats)
+                            BodyCard(paywall: $paywall).id("body")
+                            proteinCard(stats).id("protein")
+                        }
+                        VStack(alignment: .leading, spacing: Metrics.gap) {
+                            movementCard().id("movement")
+                            doseCard(doses).id("doses")
+                            insightsCard(insights).id("insights")
+                            tabletCard(stats)
+                            noiseCard(stats)
+                        }
+                    }
                 }
                 .padding(Metrics.gutter)
             }

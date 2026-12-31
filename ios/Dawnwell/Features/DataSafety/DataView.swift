@@ -152,6 +152,7 @@ struct DataView: View {
                 }
             }
             .padding(Metrics.gutter)
+            .readableColumn()
         }
         .background(Palette.bg)
         .navigationTitle("Your data")

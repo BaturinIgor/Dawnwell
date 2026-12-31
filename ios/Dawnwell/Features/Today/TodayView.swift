@@ -89,45 +89,55 @@ struct TodayView: View {
                             .background(Palette.warmSoft, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                     }
-                    TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
-                    if rough { roughCard } else if offerRough { roughOffer }
-                    if travelAsk { travelCard }
-                    if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
-                                                              doseChanges: doseChanges.filter { !EarlierMedicine.isEarlier($0.label) }.map(\.from)),
-                       birthControlSeen != note.from {
-                        birthControlCard(note)
-                    }
-                    if offerPastDays {
-                        pastDaysCard
-                    } else if Acquisition.shouldAsk(onboarded: profile.onboarded, createdAt: profile.createdAt, done: acquisitionDone) {
-                        acquisitionCard
-                    }
-                    proteinCard(target: profile.proteinTarget)
-                    HStack(spacing: 12) {
-                        // On a rough day only water stays: it is the one that helps with how you feel.
-                        MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
-                                    less: "Less water", more: "More water") { delta in
-                            repo.updateDay(key) { $0.water = max(0, $0.water + delta) }
-                            if delta > 0 { Analytics.send(.entryAdded, ["section": "water"]) }
+                }
+                FoldColumns {
+                    VStack(alignment: .leading, spacing: Metrics.gap) {
+                        if let profile {
+                            TabletCard(profile: profile, day: today, onTake: take, onUndo: undo, onSkip: skip)
+                            if rough { roughCard } else if offerRough { roughOffer }
+                            if travelAsk { travelCard }
+                            if let note = LabelRules.birthControlNote(medication: profile.medication, started: profile.createdAt,
+                                                                      doseChanges: doseChanges.filter { !EarlierMedicine.isEarlier($0.label) }.map(\.from)),
+                               birthControlSeen != note.from {
+                                birthControlCard(note)
+                            }
+                            if offerPastDays {
+                                pastDaysCard
+                            } else if Acquisition.shouldAsk(onboarded: profile.onboarded, createdAt: profile.createdAt, done: acquisitionDone) {
+                                acquisitionCard
+                            }
+                            proteinCard(target: profile.proteinTarget)
                         }
-                        if !rough { MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
-                                    less: "Less fiber", more: "More fiber", step: 5) { delta in
-                            repo.updateDay(key) { $0.fiber = max(0, $0.fiber + delta) }
-                            if delta > 0 { Analytics.send(.entryAdded, ["section": "fiber"]) }
-                        } }
                     }
-                    if !rough { MiniCounter(title: String(localized: "Strength"), value: today?.strength ?? 0, goal: nil, unit: String(localized: "min"),
-                                less: "Less strength training", more: "More strength training", step: 10) { delta in
-                        repo.updateDay(key) { $0.strength = max(0, $0.strength + delta) }
-                        if delta > 0 { Analytics.send(.entryAdded, ["section": "strength"]) }
-                    } }
-                    BowelCard(count: today?.bowel, daysSince: Bowel.daysSince(days.filter { ($0.bowel ?? 0) > 0 && $0.day < key }.map(\.day).max())) { n in
-                        repo.setBowel(n, day: key)
-                        Analytics.send(.entryAdded, ["section": "bowel"])
+                    VStack(alignment: .leading, spacing: Metrics.gap) {
+                        if let profile {
+                            HStack(spacing: 12) {
+                                // On a rough day only water stays: it is the one that helps with how you feel.
+                                MiniCounter(title: String(localized: "Water"), value: today?.water ?? 0, goal: profile.waterTarget, unit: String(localized: "glasses"),
+                                            less: "Less water", more: "More water") { delta in
+                                    repo.updateDay(key) { $0.water = max(0, $0.water + delta) }
+                                    if delta > 0 { Analytics.send(.entryAdded, ["section": "water"]) }
+                                }
+                                if !rough { MiniCounter(title: String(localized: "Fiber"), value: today?.fiber ?? 0, goal: profile.fiberTarget, unit: String(localized: "g"),
+                                            less: "Less fiber", more: "More fiber", step: 5) { delta in
+                                    repo.updateDay(key) { $0.fiber = max(0, $0.fiber + delta) }
+                                    if delta > 0 { Analytics.send(.entryAdded, ["section": "fiber"]) }
+                                } }
+                            }
+                            if !rough { MiniCounter(title: String(localized: "Strength"), value: today?.strength ?? 0, goal: nil, unit: String(localized: "min"),
+                                        less: "Less strength training", more: "More strength training", step: 10) { delta in
+                                repo.updateDay(key) { $0.strength = max(0, $0.strength + delta) }
+                                if delta > 0 { Analytics.send(.entryAdded, ["section": "strength"]) }
+                            } }
+                            BowelCard(count: today?.bowel, daysSince: Bowel.daysSince(days.filter { ($0.bowel ?? 0) > 0 && $0.day < key }.map(\.day).max())) { n in
+                                repo.setBowel(n, day: key)
+                                Analytics.send(.entryAdded, ["section": "bowel"])
+                            }
+                        }
+                        noiseCard
+                        symptomsCard
                     }
                 }
-                noiseCard
-                symptomsCard
             }
             .padding(Metrics.gutter)
         }
